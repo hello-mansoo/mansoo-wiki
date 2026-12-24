@@ -78,12 +78,18 @@ html:has(.wiki-print) body {
 }
 
 /* Small boxes stay whole; a figure of many steps may run onto the next page between its step cards. */
-.wiki-print :is(.wiki-code, .wiki-sketch__grid > figure, .artifact-mermaid, .wiki-callout, .wiki-check, .wiki-predict, .wiki-steps__all > li, tr) {
+.wiki-print :is(.wiki-sketch__grid > figure, .artifact-mermaid, .wiki-callout, .wiki-check, .wiki-predict, .wiki-steps__all > li, tr) {
   break-inside: avoid;
 }
 
-.wiki-print :is(h2, h3, h4) {
+.wiki-print :is(h2, h3, h4, .wiki-code figcaption) {
   break-after: avoid;
+}
+
+/* Long code may run on, but never leaves a line or two behind. */
+.wiki-print pre {
+  orphans: 4;
+  widows: 4;
 }
 
 .wiki-print .wiki-sketch__grid {
