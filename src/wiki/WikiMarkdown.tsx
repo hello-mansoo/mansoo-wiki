@@ -2,12 +2,15 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 // Korean particles right after **bold** (e.g. "**잎(Leaf)**은") break plain CommonMark emphasis; this keeps them bold.
 import remarkCjkFriendly from "remark-cjk-friendly";
-import { Children, createContext, isValidElement, useContext, useMemo, useState, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
+import { Children, createContext, isValidElement, useContext, useMemo, useState, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 import { MermaidDiagram } from "@/ui/MermaidDiagram";
 import { WikiLink } from "./WikiLink";
 import { parseWikiBlocks, wikiHeadingId, wikiSketchSource, WikiFormatError, type WikiNode } from "./wikiDomain";
 import { WikiSketch, WikiSketchPrint } from "./WikiFigure";
 import type { WikiFigure, WikiLang } from "./wikiView";
+
+// One "~" is a range (0~255), not a strike-through; only "~~" strikes.
+const PLUGINS: ComponentProps<typeof ReactMarkdown>["remarkPlugins"] = [[remarkGfm, { singleTilde: false }], remarkCjkFriendly];
 
 /**
  * The page's language and figure look, plus which number each picture gets ("그림 N"). `print` lays the page out for a
@@ -141,7 +144,7 @@ function Chunks({ nodes }: { nodes: WikiNode[] }) {
     <>
       {nodes.map((node, index) =>
         node.kind === "markdown" ? (
-          <ReactMarkdown key={index} remarkPlugins={[remarkGfm, remarkCjkFriendly]} components={components}>
+          <ReactMarkdown key={index} remarkPlugins={PLUGINS} components={components}>
             {node.text}
           </ReactMarkdown>
         ) : (

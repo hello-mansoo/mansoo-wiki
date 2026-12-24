@@ -11,7 +11,8 @@ import { searchDoc } from '../src/wiki/wikiSearch.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const content = path.join(root, 'content');
-const read = (name) => readFileSync(path.join(content, name), 'utf8');
+// The site's fonts have 「 」 but not their half-width twins.
+const read = (name) => readFileSync(path.join(content, name), 'utf8').replace(/｢/g, '「').replace(/｣/g, '」');
 const has = (name) => existsSync(path.join(content, name));
 const hash = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex').slice(0, 12);
 

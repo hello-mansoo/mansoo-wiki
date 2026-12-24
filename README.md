@@ -64,4 +64,4 @@ npx vercel --prod
 
 ## 글꼴
 
-Pretendard(`public/fonts/pretendard/`), 나눔명조, 나눔펜 글씨체를 SIL Open Font License로 써요.
+Pretendard(`public/fonts/pretendard/`), 나눔명조, 나눔펜 글씨체를 SIL Open Font License로 써요. PDF의 기호와 코드에는 DejaVu(`public/fonts/dejavu/`)를 써요. PDF를 만드는 서버에는 글꼴이 거의 없어서, 인쇄용 화면의 글자는 모두 이 파일들에서 나와야 해요.

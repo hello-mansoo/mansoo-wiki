@@ -3,17 +3,30 @@
 @font-face { font-family: Pretendard; font-weight: 600; src: url(/fonts/pretendard/Pretendard-SemiBold.woff2) format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 700; src: url(/fonts/pretendard/Pretendard-Bold.woff2) format("woff2"); }
 
+/* The computer that prints has no Korean and no fixed-width font of its own, so every letter comes from a file here. */
+@font-face { font-family: "DejaVu Sans Mono"; src: url(/fonts/dejavu/DejaVuSansMono.ttf) format("truetype"); }
+/* Arrows, ticks, circled numbers and mathematics that the text fonts lack. */
+@font-face { font-family: "DejaVu Sans"; src: url(/fonts/dejavu/DejaVuSans.ttf) format("truetype"); }
+
 html:has(.wiki-print),
 html:has(.wiki-print) body {
   background: #fff;
-  font-family: Pretendard, sans-serif;
+  font-family: Pretendard, "DejaVu Sans", sans-serif;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 @page {
-  @bottom-left { color: #8793a4; font: 400 8pt Pretendard, sans-serif; white-space: nowrap; }
-  @bottom-right { color: #8793a4; font: 400 8pt Pretendard, sans-serif; }
+  @bottom-left { color: #8793a4; font: 400 8pt Pretendard, "DejaVu Sans", sans-serif; white-space: nowrap; }
+  @bottom-right { color: #8793a4; font: 400 8pt Pretendard, "DejaVu Sans", sans-serif; }
+}
+
+.wiki-print :is(code, pre, kbd, .wiki-sketch__state) {
+  font-family: "DejaVu Sans Mono", Pretendard, "DejaVu Sans", monospace;
+}
+
+.wiki-print .wiki-sketch--hand svg text {
+  font-family: "Nanum Pen Script", Pretendard, "DejaVu Sans", sans-serif;
 }
 
 .wiki-print button {

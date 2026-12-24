@@ -178,6 +178,29 @@ test('PDF downloads under the page title', async ({ page }) => {
   expect((await download).suggestedFilename()).toBe('너비 우선 탐색.pdf');
 });
 
+test('the PDF layout draws every letter with a font from this site', async ({ page }) => {
+  // The computer that makes the PDF has almost no fonts, so one borrowed from this one would vanish there.
+  const cdp = await page.context().newCDPSession(page);
+  for (const at of ['algorithms/bfs/ko-lecture', 'cs/oauth-oidc/ko-lecture', 'physics/quantities-units-vectors/ko-hand', 'algorithms/bfs/en-hand']) {
+    await page.goto('about:blank');
+    await page.goto(`/print#${at}`);
+    await page.locator('html[data-print=ready]').waitFor({ state: 'attached' });
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+    const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '.wiki-print, .wiki-print *' });
+    const borrowed = new Set<string>();
+    for (const nodeId of nodeIds) for (const font of (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts) if (!font.isCustomFont) borrowed.add(font.familyName);
+    expect([...borrowed], at).toEqual([]);
+  }
+});
+
+test('a range such as 0~1023 is not struck out', async ({ page }) => {
+  await page.goto('/cs/ip-port-cidr');
+  await expect(page.locator('.wiki-body')).toContainText('0~1023');
+  await expect(page.locator('.wiki-body del')).toHaveCount(0);
+});
+
 test.describe('without a network', () => {
   test.use({ serviceWorkers: 'allow' });
   test('saved topics open, unsaved ones say so', async ({ page, context }) => {
