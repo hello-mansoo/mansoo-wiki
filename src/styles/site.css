@@ -1,0 +1,115 @@
+/* What this site adds around the wiki: its top bar, the alpaca, and the cover. */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  height: var(--ui-topbar-height);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-glass);
+  -webkit-backdrop-filter: blur(var(--ui-glass-blur));
+  backdrop-filter: blur(var(--ui-glass-blur));
+}
+
+.site-bar__home {
+  display: inline-flex;
+  min-height: var(--ui-touch-target);
+  align-items: center;
+  gap: 9px;
+  color: var(--ui-text);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The page scrolls under the bar, so what used to stick to the top of the screen sticks to the bar. */
+.ui-floating-dock {
+  top: var(--ui-topbar-height);
+}
+
+.alpaca {
+  display: block;
+  flex: none;
+}
+
+.alpaca svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.alpaca--small {
+  width: 168px;
+}
+
+.wiki-cover {
+  container-type: inline-size;
+  position: relative;
+  align-items: stretch;
+  margin: 46px 0 8px;
+  padding: 22px 24px;
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  background: var(--ui-surface) radial-gradient(#e4ebf4 1.1px, transparent 1.3px) 0 0 / 22px 22px;
+}
+
+.wiki-cover__text {
+  display: flex;
+  max-width: 560px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wiki-cover__text p {
+  margin: 0;
+  color: var(--ui-muted);
+  line-height: 1.65;
+}
+
+.wiki-cover__alpaca {
+  width: 168px;
+  margin: 4px auto -6px;
+}
+
+@container (min-width: 600px) {
+  .wiki-cover__text {
+    padding-right: 220px;
+    max-width: 760px;
+  }
+
+  .wiki-cover__alpaca {
+    position: absolute;
+    right: 28px;
+    bottom: 10px;
+    width: 190px;
+    margin: 0;
+  }
+}
+
+.wiki-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 0;
+  color: var(--ui-muted);
+}
+
+.wiki-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1b64da;
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  font-size: var(--ui-font-lede);
+  text-decoration: none;
+}
+
+/* The page was written in Korean and this reader reads English: blank for the moment it takes to change (bootScript.ts). */
+html[data-wait] .wiki {
+  visibility: hidden;
+}

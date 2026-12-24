@@ -1,0 +1,30 @@
+import { printPdf } from '@/lib/printPdf';
+import { findPage } from '@/wiki/tree';
+
+export const maxDuration = 60;
+
+/**
+ * One page as an A4 PDF. The address says everything (page, language, figure style), so each file is made once per
+ * deployment and then comes from the CDN; anything else in the address is refused before a browser starts.
+ */
+export async function GET(request: Request, { params }: { params: Promise<{ topic: string; slug: string; variant: string }> }) {
+  const { topic, slug, variant } = await params;
+  const found = findPage(`${topic}/${slug}`);
+  if (!found || !/^(ko|en)-(lecture|hand)$/.test(variant) || new URL(request.url).search) return new Response(null, { status: 404 });
+  const { page } = found;
+  try {
+    const bytes = await printPdf(`${page.id}/${variant}`);
+    const name = `${variant.startsWith('en') && page.hasEn ? page.titleEn : page.title}.pdf`;
+    return new Response(bytes as BodyInit, {
+      headers: {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `attachment; filename="wiki.pdf"; filename*=UTF-8''${encodeURIComponent(name)}`,
+        'Cache-Control': 'public, max-age=3600, s-maxage=31536000',
+        'X-Robots-Tag': 'noindex',
+      },
+    });
+  } catch (error) {
+    console.error('pdf failed', page.id, variant, error);
+    return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  }
+}

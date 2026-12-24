@@ -1,0 +1,11 @@
+.env*
+.next*
+node_modules
+test-results
+playwright-report
+tests
+.DS_Store
+# Built on the server from content/
+src/generated
+public/data
+public/fonts/nanum-*

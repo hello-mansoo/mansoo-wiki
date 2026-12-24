@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-e2e/
+out/
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.DS_Store
+# Built from content/ by scripts/build-content.mjs
+src/generated/
+public/data/
+# Copied from node_modules by the same script
+public/fonts/nanum-*/

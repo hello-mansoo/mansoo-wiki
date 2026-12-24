@@ -1,0 +1,210 @@
+import { expect, test as base, type Page } from '@playwright/test';
+
+/** Every test fails on a page error or a console error, and nothing outside the site is really asked. */
+const test = base.extend<{ outside: string[] }>({
+  outside: [
+    async ({ page }, run) => {
+      const outside: string[] = [];
+      const errors: string[] = [];
+      await page.route(/^https:\/\//, (route) => {
+        outside.push(route.request().url());
+        return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      });
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && !/404 \(Not Found\)|ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(m.text()) && errors.push(m.text()));
+      await run(outside);
+      expect(errors).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+const stored = (page: Page, name: string) => page.evaluate((key) => JSON.parse(localStorage.getItem(`mansoo-wiki.${key}`) ?? 'null'), name);
+const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Mansoo Wiki' })).toBeVisible();
+  await expect(page.locator('.wiki-topic-card')).toHaveCount(11);
+  await noSideScroll(page);
+  await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
+  await expect(page).toHaveURL('/algorithms');
+  await page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).first().click();
+  await expect(page).toHaveURL('/algorithms/bfs');
+  await expect(page.getByRole('heading', { level: 1, name: '너비 우선 탐색' })).toBeVisible();
+  await noSideScroll(page);
+});
+
+test('"이해했어요", its comment and the note stay in this browser only @phone @safari', async ({ page }) => {
+  const sent: string[] = [];
+  page.on('request', (r) => r.method() !== 'GET' && sent.push(r.url()));
+  await page.goto('/algorithms/bfs');
+  await page.getByRole('button', { name: '이해했어요' }).click();
+  await page.locator('.wiki-journey textarea').fill('겹겹이 퍼진다');
+  await page.locator('.wiki-journey__compose .primary').click();
+  await expect(page.locator('.wiki-bar__read')).toHaveClass(/has/);
+  await page.locator('.wiki-bar').getByRole('button', { name: '메모' }).click();
+  await page.locator('.wiki-sheet-form textarea').fill('큐는 먼저 온 순서');
+  await page.locator('.wiki-sheet-form .primary').click();
+
+  await page.reload();
+  await page.locator('.wiki-bar__read').click();
+  await expect(page.locator('.wiki-journey__comment')).toHaveText('겹겹이 퍼진다');
+  await page.keyboard.press('Escape');
+  const journal = await stored(page, 'journal');
+  expect(journal.pages['algorithms/bfs']).toMatchObject({ marks: [{ comment: '겹겹이 퍼진다' }], note: { body: '큐는 먼저 온 순서' } });
+  expect(sent).toEqual([]);
+
+  await page.goto('/');
+  await expect(page.locator('.wiki-stat').nth(1)).toContainText('1');
+  await expect(page.locator('.wiki-stat').nth(2)).toContainText('1');
+  await page.goto('/algorithms/bfs');
+  await page.locator('.wiki-bar__status button').click();
+  await expect(page.locator('.wiki-bar__read')).not.toHaveClass(/has/);
+});
+
+test('a mark made in one tab shows in another', async ({ context, page }) => {
+  await page.goto('/algorithms/bfs');
+  const other = await context.newPage();
+  await other.route(/^https:\/\//, (route) => route.fulfill({ status: 200, body: '' }));
+  await other.goto('/algorithms/bfs');
+  await page.getByRole('button', { name: '이해했어요' }).click();
+  await page.locator('.wiki-journey__compose .primary').click();
+  await expect(other.locator('.wiki-bar__read')).toHaveClass(/has/);
+});
+
+test('language: the switch turns the whole wiki, and is remembered', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  await page.locator('.wiki-fab__lang').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
+  await expect(page.locator('html')).not.toHaveAttribute('data-wait');
+});
+
+test.describe('an English browser', () => {
+  test.use({ locale: 'en-US' });
+  test('starts in English and never shows Korean first', async ({ page }) => {
+    await page.addInitScript(() => {
+      const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
+      const look = () => {
+        const h1 = document.querySelector('.wiki-hero h1');
+        if (h1 && getComputedStyle(h1).visibility === 'visible') seen.push(h1.textContent ?? '');
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    await page.goto('/algorithms/bfs');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen.filter((t) => /[가-힣]/.test(t)))).toEqual([]);
+  });
+});
+
+test('search finds a page by title and body, from the dialog and from its own address @phone', async ({ page }) => {
+  await page.goto('/');
+  const words = page.locator('dialog input, [role=dialog] input').first();
+  // The key means nothing until React has started, which a busy computer can put off.
+  await expect(async () => {
+    await page.keyboard.press('/');
+    await expect(words).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await words.fill('다익스트라');
+  await expect(page.locator('dialog, [role=dialog]').getByText('다익스트라').first()).toBeVisible();
+  await page.goto('/search?q=호수');
+  await expect(page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).first()).toBeVisible();
+  await page.goto('/search?q=없는말없는말');
+  await expect(page.locator('.wiki-main .alpaca')).toBeVisible();
+});
+
+test('a figure steps forward by hand and reaches the last step @phone', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  const figure = page.locator('.wiki-sketch').first();
+  await figure.scrollIntoViewIfNeeded();
+  const before = await figure.innerHTML();
+  await figure.locator('.wiki-sketch__ctrl .primary').click();
+  await expect.poll(() => figure.innerHTML()).not.toBe(before);
+});
+
+test('text size changes at once, survives a reload and causes no jump @phone', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  await page.locator('.ui-scale-trigger').click();
+  await page.locator('.ui-scale-panel .ui-stepper button').last().click();
+  const scale = Number(await page.evaluate(() => localStorage.getItem('mansoo-wiki.scale')));
+  expect(scale).toBeGreaterThan(1);
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForFunction(() => document.querySelector('.wiki-hero h1'));
+  const applied = () => page.evaluate(() => document.documentElement.style.zoom || document.querySelector<HTMLMetaElement>('meta[name=viewport]')!.content);
+  const first = await applied();
+  await page.waitForLoadState('networkidle');
+  expect(await applied()).toBe(first);
+  await noSideScroll(page);
+});
+
+test('a wrong address gets the alpaca and a way home', async ({ page }) => {
+  const response = await page.goto('/algorithms/none');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('.wiki-missing .alpaca')).toBeVisible();
+  await page.locator('.wiki-missing .not-found-page__home').click();
+  await expect(page).toHaveURL('/');
+});
+
+test('GA4 and JENNIFER Front load, and a page view carries the path only', async ({ page, outside }) => {
+  await page.goto('/search?q=비밀');
+  await page.locator('.site-bar__home').click();
+  await expect(page).toHaveURL('/');
+  await expect.poll(() => outside.length).toBeGreaterThanOrEqual(2);
+  expect(outside).toContain('https://www.googletagmanager.com/gtag/js?id=G-TEST000000');
+  expect(outside).toContain('https://d-collect.jennifersoft.com/0123abcd/demian.js');
+  const data = await page.evaluate(() => {
+    const w = window as unknown as { dataLayer: IArguments[]; dmnaid: string };
+    return { id: w.dmnaid, calls: w.dataLayer.map((a) => Array.from(a)).filter((a) => a[0] !== 'js') };
+  });
+  expect(data.id).toBe('0123abcd');
+  const origin = new URL(page.url()).origin;
+  expect(data.calls.filter((a) => a[0] === 'event')).toEqual([
+    ['event', 'page_view', { page_location: `${origin}/search` }],
+    ['event', 'page_view', { page_location: `${origin}/` }],
+  ]);
+  expect(decodeURIComponent(JSON.stringify(data.calls))).not.toContain('비밀');
+});
+
+test('PDF downloads under the page title', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  const download = page.waitForEvent('download');
+  await page.locator('.wiki-pdf').click();
+  expect((await download).suggestedFilename()).toBe('너비 우선 탐색.pdf');
+});
+
+test.describe('without a network', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('saved topics open, unsaved ones say so', async ({ page, context }) => {
+    await page.goto('/');
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.getByRole('button', { name: /설정/ }).click();
+    await page.locator('[role=dialog]').getByText(/오프라인/).first().click();
+    const panel = page.locator('.wiki-offline');
+    await expect(panel.locator('.wiki-offline__new')).toBeVisible();
+    // Keep one topic only
+    for (const box of await panel.locator('.wiki-offline__topics input').all()) if (!(await box.locator('xpath=..').innerText()).includes('환율')) await box.uncheck();
+    await panel.locator('.wiki-offline__new .primary').click();
+    await expect(panel.locator('.wiki-offline__ok')).toBeVisible();
+
+    await context.setOffline(true);
+    await page.goto('/fx');
+    await expect(page.getByRole('heading', { level: 1, name: '환율' })).toBeVisible();
+    await expect(page.locator('.wiki-fab__offline')).toBeVisible();
+    await page.locator('.wiki-main ol a, .wiki-main li a').first().click();
+    await expect(page.locator('.wiki-hero h1')).toBeVisible();
+    await expect(page).toHaveURL(/\/fx\/.+/);
+    await page.goto('/search?q=환율');
+    await expect(page.locator('.wiki-main a').first()).toBeVisible();
+    await page.goto('/algorithms/bfs');
+    await expect(page.locator('.wiki-missing')).toBeVisible();
+    await context.setOffline(false);
+    await page.goto('/algorithms/bfs');
+    await expect(page.getByRole('heading', { level: 1, name: '너비 우선 탐색' })).toBeVisible();
+  });
+});

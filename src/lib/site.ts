@@ -1,0 +1,9 @@
+export const SITE = {
+  name: 'Mansoo Wiki',
+  description: '컴퓨터 과학부터 경제까지, 한 칸씩 따라가며 이해하는 위키예요. 그림을 한 단계씩 넘기고, 이해한 것과 메모는 내 브라우저에만 남겨요.',
+};
+
+/** The address people open. Vercel gives its own when none is set. */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+).replace(/\/+$/, '');

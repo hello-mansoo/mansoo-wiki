@@ -1,0 +1,95 @@
+/* The ground every screen stands on: type, scrollbars, and plain buttons and fields. */
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 138, 150, 0.45) transparent;
+}
+
+/* Korean breaks at spaces, not inside a word; a long address may still break when it would leave its box. */
+html {
+  min-width: 320px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body {
+  margin: 0;
+}
+
+code,
+pre,
+kbd {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+strong,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 560;
+}
+
+/* A link or a code word may carry an address longer than its box. */
+:where(.wiki, .drawer) :where(a, code) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+:where(.wiki) :where(section, article, aside, div, header, footer, form, fieldset, dl, dt, dd, p, small, span, strong, h1, h2, h3, h4, label) {
+  min-inline-size: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  display: inline-flex;
+  min-height: var(--ui-control-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  padding: var(--ui-control-padding);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-weight: 520;
+  line-height: 1.4;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+:where(button > svg.lucide) {
+  display: block;
+  flex: 0 0 auto;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}

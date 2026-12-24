@@ -1,0 +1,103 @@
+/* One page on A4 (src/wiki/WikiPrintView.tsx), read by /api/pdf. The paper size and its footer are in the page itself. */
+@font-face { font-family: Pretendard; font-weight: 400; src: url(/fonts/pretendard/Pretendard-Regular.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 600; src: url(/fonts/pretendard/Pretendard-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 700; src: url(/fonts/pretendard/Pretendard-Bold.woff2) format("woff2"); }
+
+html:has(.wiki-print),
+html:has(.wiki-print) body {
+  background: #fff;
+  font-family: Pretendard, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page {
+  @bottom-left { color: #8793a4; font: 400 8pt Pretendard, sans-serif; white-space: nowrap; }
+  @bottom-right { color: #8793a4; font: 400 8pt Pretendard, sans-serif; }
+}
+
+.wiki-print button {
+  display: none;
+}
+
+/* The print copy is laid out off screen at the A4 text width, then sent to the server (WikiPdf.tsx, wikiPdf.ts). */
+
+.wiki-print {
+  container-type: inline-size;
+  background: #fff;
+  color: var(--ui-text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.wiki-print__head {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.wiki-print__meta {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+}
+
+.wiki-print h1 {
+  margin: 6px 0 2px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wiki-print__url {
+  display: block;
+  color: var(--ui-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wiki-print-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+  font-weight: 600;
+}
+
+/* Small boxes stay whole; a figure of many steps may run onto the next page between its step cards. */
+.wiki-print :is(.wiki-code, .wiki-sketch__grid > figure, .artifact-mermaid, .wiki-callout, .wiki-check, .wiki-predict, .wiki-steps__all > li, tr) {
+  break-inside: avoid;
+}
+
+.wiki-print :is(h2, h3, h4) {
+  break-after: avoid;
+}
+
+.wiki-print .wiki-sketch__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wiki-print .artifact-mermaid figcaption {
+  display: none;
+}
+
+/* On paper nothing scrolls: long code lines and wide tables wrap instead of being cut at the edge. */
+.wiki-print :is(pre, pre code) {
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wiki-print .wiki-table {
+  overflow: visible;
+}
+
+.wiki-print .wiki-table table {
+  width: 100%;
+}
+
+.wiki-print .wiki-sketch--print {
+  padding: 0;
+  border: 0;
+  background: none;
+}

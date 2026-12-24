@@ -1,0 +1,76 @@
+/* Colours, sizes and spacing every screen draws from. */
+:root {
+  --ui-bg: #f6f8fb;
+  --ui-surface: #fff;
+  --ui-surface-soft: #f1f5f9;
+  --ui-text: #111827;
+  --ui-muted: #5f6b7a;
+  --ui-faint: #8793a4;
+  --ui-border: #dbe3ee;
+  --ui-border-strong: #b8c6d8;
+  --ui-accent: #3182f6;
+  --ui-accent-soft: #e9f0ff;
+  --ui-accent-hover: #2563eb;
+  --ui-on-accent: #fff;
+  --ui-success: #12805c;
+  --ui-success-soft: #e7f7ef;
+  --ui-warning: #a15c00;
+  --ui-warning-soft: #fff4dd;
+  --ui-danger: #be123c;
+  --ui-danger-soft: #ffe7ee;
+  --ui-running: #6d28d9;
+  --ui-running-soft: #f1e9ff;
+    --ui-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    --ui-shadow-raised: 0 1px 2px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.06);
+    --ui-motion-duration: 220ms;
+  --ui-motion-ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --ui-glass: rgba(255, 255, 255, 0.86);
+  --ui-glass-blur: 16px;
+  --ui-layer-dialog: 120;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-section-gap: 18px;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius: var(--ui-radius-md);
+  --ui-radius-control: var(--ui-radius-sm);
+  --ui-radius-section: 14px;
+  --ui-font-eyebrow: 11px;
+  --ui-font-caption: 12px;
+  --ui-font-body: 13.5px;
+  --ui-font-lede: 14.5px;
+  --ui-font-title: 17px;
+  --ui-font-display: 22px;
+  --ui-font-input: 16px;
+  --ui-control-height: 32px;
+  --ui-control-height-compact: 28px;
+  --ui-control-padding: 4px 10px;
+  --ui-control-padding-compact: 3px 8px;
+  --ui-touch-target: 44px;
+  --ui-control-height-touch: var(--ui-control-height);
+  --ui-control-hit-slop: 6px;
+  --ui-topbar-height: 48px;
+  --ui-option-height: 40px;
+  --ui-sheet-radius: 18px;
+  --ui-overlay: rgba(15, 23, 42, 0.24);
+  --ui-popover-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+  --ui-panel-padding: var(--ui-space-4);
+  --ui-panel-padding-mobile: var(--ui-space-3);
+  --ui-row-padding: var(--ui-space-3);
+  --ui-page-padding: 16px 22px 28px;
+  --ui-tab-height-stacked: 44px;
+  --ui-tab-height-inline: 32px;
+  --ui-tab-height-compact: 28px;
+  --ui-tab-padding-stacked: 6px 10px;
+  --ui-tab-padding-inline: 0 10px;
+  --ui-tab-padding-compact: 0 8px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ui-page-padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    --ui-option-height: 44px;
+  }
+}
