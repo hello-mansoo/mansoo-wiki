@@ -24,7 +24,8 @@ const config: NextConfig = {
   // The PDF browser is a binary next to its package, so it stays outside the bundle
   serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
   outputFileTracingIncludes: {
-    '/api/pdf/[topic]/[slug]/[variant]': ['node_modules/@sparticuz/chromium/bin/**'],
+    // A glob, so the route's own [brackets] would be read as sets of letters
+    '/api/pdf/**': ['node_modules/@sparticuz/chromium/bin/**'],
     '/api/search': ['src/generated/search.json'],
   },
   headers: async () => [

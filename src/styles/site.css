@@ -49,11 +49,15 @@
   container-type: inline-size;
   position: relative;
   align-items: stretch;
-  margin: 46px 0 8px;
+  margin: 54px 0 8px;
   padding: 22px 24px;
   border: 1px solid var(--ui-border);
   border-radius: 20px;
-  background: var(--ui-surface) radial-gradient(#e4ebf4 1.1px, transparent 1.3px) 0 0 / 22px 22px;
+  /* Dots behind the alpaca only, so they never run under the words. */
+  background:
+    linear-gradient(var(--ui-surface) 55%, transparent 75%),
+    radial-gradient(#d5dfec 1.1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--ui-surface);
 }
 
 .wiki-cover__text {
@@ -73,6 +77,16 @@
 .wiki-cover__alpaca {
   width: 168px;
   margin: 4px auto -6px;
+}
+
+@media (min-width: 768px) {
+  .wiki-cover {
+    margin-top: 46px;
+    background:
+      linear-gradient(90deg, var(--ui-surface) 60%, transparent 80%),
+      radial-gradient(#d5dfec 1.1px, transparent 1.3px) 0 0 / 22px 22px,
+      var(--ui-surface);
+  }
 }
 
 @container (min-width: 600px) {
