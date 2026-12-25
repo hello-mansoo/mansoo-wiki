@@ -23,6 +23,7 @@ flowchart LR
 - **One pull request, one purpose.** Say what changes for the reader and how you checked it. Add before and after pictures for visual changes.
 - **Commit messages** say what is different now, in plain words: `Keep the outline open on tablets`.
 - **Fixing a bug?** Add a test that fails without the fix.
+- **Licence.** Code you contribute is under the [MIT License](LICENSE). Text you contribute to a document may be edited and published as part of this wiki.
 
 ## Changing a document
 

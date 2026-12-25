@@ -89,6 +89,10 @@ Found a mistake, or want to improve something? Start with [CONTRIBUTING.md](CONT
 
 ## Licence and credits
 
-No open-source licence has been chosen yet, so the code, documents and character are all rights reserved for now.
-
-Fonts are used under their own licences: Pretendard, Nanum Myeongjo and Nanum Pen Script (SIL Open Font License), and DejaVu ([licence](public/fonts/dejavu/LICENSE.txt)).
+| Part | Licence |
+|---|---|
+| Code | [MIT](LICENSE) |
+| Documents in `content/` | All rights reserved. Read, link and quote them; please ask before republishing |
+| The alpaca and the images made from it (`src/alpaca/`, icons, share image) | All rights reserved. Please use your own character in a fork |
+| Pretendard, Nanum Myeongjo, Nanum Pen Script | SIL Open Font License |
+| DejaVu | [Its own licence](public/fonts/dejavu/LICENSE.txt) |
