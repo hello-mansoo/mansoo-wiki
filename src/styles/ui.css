@@ -434,20 +434,21 @@
   color: var(--ui-accent-hover);
 }
 
+/* A popover's own padding is thin, because the rows of a list bring theirs. This panel brings its own, in line with the header. */
 .ui-scale-panel {
   display: grid;
   gap: var(--ui-space-3);
-  min-width: 240px;
+  padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-2);
 }
 
-.ui-scale-panel__row {
-  display: flex;
-  justify-content: center;
-}
+.ui-scale-panel .ui-stepper { display: flex; }
+.ui-scale-panel .ui-stepper button { width: 48px; height: 40px; }
+.ui-scale-panel .ui-stepper output { flex: 1; }
 
 .ui-scale-panel__steps {
   display: flex;
   justify-content: space-between;
+  padding: 0 var(--ui-space-2);
   color: var(--ui-muted);
   font-size: var(--ui-font-caption);
   font-variant-numeric: tabular-nums;
@@ -470,6 +471,7 @@
 
 .ui-scale-panel__reset {
   min-height: 36px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--ui-accent-hover);
@@ -479,6 +481,13 @@
 
 .ui-scale-panel__reset:disabled {
   color: var(--ui-faint);
+}
+
+@media (min-width: 768px) {
+  .ui-scale-popover { padding: var(--ui-space-2); }
+}
+@media (max-width: 767px) {
+  .ui-scale-panel { padding-inline: var(--ui-space-1); }
 }
 
 

@@ -113,6 +113,36 @@ test.describe('an English browser', () => {
   });
 });
 
+test('the text size panel fits its content, and the page behind it keeps scrolling', async ({ page }) => {
+  await page.goto('/');
+  const button = page.locator('.ui-scale-trigger');
+  const panel = page.locator('.ui-scale-popover');
+  await expect(async () => {
+    await button.click();
+    await expect(panel).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  for (const step of ['글자 크게', '100%로 되돌리기']) {
+    await panel.getByRole('button', { name: step }).click();
+    await expect(panel.locator('output')).toHaveText(step === '글자 크게' ? '110%' : '100%');
+    const { outside, over, left, right } = await panel.evaluate((dialog) => {
+      const box = dialog.getBoundingClientRect();
+      const inner = Array.from(dialog.querySelectorAll('.ui-stepper, .ui-scale-panel__steps, .ui-scale-panel__foot > *'), (e) => e.getBoundingClientRect());
+      return { outside: Math.max(0, box.right - document.documentElement.clientWidth), over: dialog.scrollWidth - dialog.clientWidth, left: Math.min(...inner.map((r) => r.left)) - box.left, right: box.right - Math.max(...inner.map((r) => r.right)) };
+    });
+    expect(outside).toBe(0);
+    expect(over).toBe(0);
+    expect(left).toBeGreaterThanOrEqual(12);
+    expect(right).toBeGreaterThanOrEqual(12);
+  }
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflowY)).not.toBe('hidden');
+  await page.mouse.move(400, 600);
+  await page.mouse.wheel(0, 500);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  const gap = async () => (await panel.boundingBox())!.y - ((await button.boundingBox())!.y + (await button.boundingBox())!.height);
+  await expect.poll(gap).toBeGreaterThanOrEqual(0);
+  expect(await gap()).toBeLessThan(12);
+});
+
 test('search finds a page by title and body, and its page survives reload and back @phone @safari', async ({ page }) => {
   await page.goto('/');
   let words = await openSearch(page);

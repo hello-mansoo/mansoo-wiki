@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { layoutPx, layoutRect } from "./uiScale";
+import { layoutPx, layoutRect, subscribeUiScale } from "./uiScale";
 
 type PopoverProps = {
   open: boolean;
@@ -11,11 +11,13 @@ type PopoverProps = {
   closeLabel: string;
   children: ReactNode;
   className?: string;
+  /** Least width on a wide screen. Lists fit in 240; a panel with its own controls may need more. */
+  minWidth?: number;
 };
 
 /** Top-layer dialog: anchored on desktop, a safe-area sheet on phones.
  * Native modality owns focus/inertness even when opened inside another drawer. */
-export function Popover({ open, onClose, anchorRef, title, closeLabel, children, className = "" }: PopoverProps) {
+export function Popover({ open, onClose, anchorRef, title, closeLabel, children, className = "", minWidth = 240 }: PopoverProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const composingRef = useRef(false);
   const closeRef = useRef(onClose);
@@ -27,14 +29,20 @@ export function Popover({ open, onClose, anchorRef, title, closeLabel, children,
     if (!dialog || !anchor) return;
     composingRef.current = false;
     const viewport = window.visualViewport;
+    // Same width as the sheet rules in the stylesheet
+    const sheet = window.matchMedia?.("(max-width: 767px)");
+    const previousOverflow = document.body.style.overflow;
     const position = () => {
+      // Only the phone sheet, which dims the page, holds it still. Beside a small panel the page keeps its scroll bar
+      // (without it everything shifts sideways) and the panel follows its button.
+      document.body.style.overflow = sheet?.matches ? "hidden" : previousOverflow;
       const box = layoutRect(anchor);
       const viewportWidth = layoutPx(viewport?.width ?? window.innerWidth);
       const viewportHeight = layoutPx(viewport?.height ?? window.innerHeight);
       const left = layoutPx(viewport?.offsetLeft ?? 0);
       const top = layoutPx(viewport?.offsetTop ?? 0);
       const right = left + viewportWidth, bottom = top + viewportHeight;
-      const width = Math.min(Math.max(box.width, 240), Math.max(1, viewportWidth - 24));
+      const width = Math.min(Math.max(box.width, minWidth), Math.max(1, viewportWidth - 24));
       dialog.style.setProperty("--popover-width", `${width}px`);
       dialog.style.setProperty("--popover-left", `${Math.max(left + 12, Math.min(box.left, right - width - 12))}px`);
       const belowTop = Math.max(top + 12, box.bottom + 6);
@@ -58,13 +66,17 @@ export function Popover({ open, onClose, anchorRef, title, closeLabel, children,
     // showModal is unavailable in jsdom; the browser path always uses the top layer.
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const follow = (event: Event) => { if (!dialog.contains(event.target as Node)) position(); };
     window.addEventListener("resize", position);
+    // A new text size moves the button and changes what a pixel is
+    const stopScale = subscribeUiScale(position);
+    window.addEventListener("scroll", follow, { capture: true, passive: true });
     viewport?.addEventListener("resize", position);
     viewport?.addEventListener("scroll", position);
     return () => {
+      stopScale();
       window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", follow, { capture: true });
       viewport?.removeEventListener("resize", position);
       viewport?.removeEventListener("scroll", position);
       document.body.style.overflow = previousOverflow;
@@ -73,7 +85,7 @@ export function Popover({ open, onClose, anchorRef, title, closeLabel, children,
       const returnTarget = closedMenu?.querySelector<HTMLElement>("summary") ?? anchor;
       returnTarget.focus({ preventScroll: true });
     };
-  }, [open, anchorRef]);
+  }, [open, anchorRef, minWidth]);
 
   if (!open) return null;
   return createPortal(<dialog ref={dialogRef} className={`ui-popover ${className}`} aria-label={title}

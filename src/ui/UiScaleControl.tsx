@@ -32,20 +32,18 @@ export function UiScaleControl() {
       >
         <span aria-hidden="true">가</span>
       </button>
-      <Popover open={open} onClose={() => setOpen(false)} anchorRef={anchor} title={sheet.textSize} closeLabel={words.scale.close} className="ui-scale-popover">
+      <Popover open={open} onClose={() => setOpen(false)} anchorRef={anchor} title={sheet.textSize} closeLabel={words.scale.close} className="ui-scale-popover" minWidth={296}>
         <div className="ui-scale-panel">
-          <div className="ui-scale-panel__row">
-            <Stepper
-              label={sheet.textSize}
-              value={percent}
-              decreaseLabel={sheet.smaller}
-              increaseLabel={sheet.larger}
-              onDecrease={() => stepUiScale(-1)}
-              onIncrease={() => stepUiScale(1)}
-              canDecrease={index > 0}
-              canIncrease={index < steps.length - 1}
-            />
-          </div>
+          <Stepper
+            label={sheet.textSize}
+            value={percent}
+            decreaseLabel={sheet.smaller}
+            increaseLabel={sheet.larger}
+            onDecrease={() => stepUiScale(-1)}
+            onIncrease={() => stepUiScale(1)}
+            canDecrease={index > 0}
+            canIncrease={index < steps.length - 1}
+          />
           <div className="ui-scale-panel__steps" aria-hidden="true">
             {steps.map((step) => (
               <span key={step} className={step === scale ? "active" : undefined}>
