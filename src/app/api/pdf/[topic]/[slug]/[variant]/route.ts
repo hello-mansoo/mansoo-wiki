@@ -5,12 +5,14 @@ export const maxDuration = 60;
 
 /**
  * One page as an A4 PDF. The address says everything (page, language, figure style), so each file is made once per
- * deployment and then comes from the CDN; anything else in the address is refused before a browser starts.
+ * deployment and then comes from the CDN; anything else in the address is refused before a browser starts. That includes
+ * the same address spelled differently (`%63s` for `cs`): the CDN keeps each spelling apart, so each would start a browser.
  */
 export async function GET(request: Request, { params }: { params: Promise<{ topic: string; slug: string; variant: string }> }) {
   const { topic, slug, variant } = await params;
+  const { pathname, search } = new URL(request.url);
   const found = findPage(`${topic}/${slug}`);
-  if (!found || !/^(ko|en)-(lecture|hand)$/.test(variant) || new URL(request.url).search) return new Response(null, { status: 404 });
+  if (!found || !/^(ko|en)-(lecture|hand)$/.test(variant) || search || pathname !== `/api/pdf/${found.page.id}/${variant}`) return new Response(null, { status: 404 });
   const { page } = found;
   try {
     const bytes = await printPdf(`${page.id}/${variant}`);
