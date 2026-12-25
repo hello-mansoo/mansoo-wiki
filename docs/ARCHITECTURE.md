@@ -84,7 +84,7 @@ flowchart LR
 
 ## Settings and deployment
 
-The site runs on Vercel, in Seoul (`icn1`). All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
+The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch gets a private preview. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
 
 | Variable | Meaning |
 |---|---|

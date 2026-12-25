@@ -6,7 +6,7 @@
 
 <p align="center">
   A public wiki that explains one idea at a time, step by step.<br>
-  <a href="https://mansoo-wiki.vercel.app">Open the site</a> ·
+  <a href="https://wiki.teddy-kim.com">Open the site</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/DESIGN.md">Design</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
