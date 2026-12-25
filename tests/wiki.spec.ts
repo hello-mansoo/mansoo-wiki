@@ -242,6 +242,11 @@ test('PDF downloads under the page title', async ({ page }) => {
   expect((await download).suggestedFilename()).toBe('너비 우선 탐색.pdf');
 });
 
+test('a PDF has one address: any other spelling is refused before a browser starts', async ({ request }) => {
+  for (const address of ['%63s/ip-port-cidr/ko-lecture', 'cs/ip-port-cid%72/ko-lecture', 'cs/ip-port-cidr/ko-lectur%65', 'cs/ip-port-cidr/ko-lecture?x=1', 'cs/nope/ko-lecture', 'cs/ip-port-cidr/fr-lecture'])
+    expect((await request.get(`/api/pdf/${address}`)).status(), address).toBe(404);
+});
+
 test('the PDF layout draws every letter with a font from this site', async ({ page }) => {
   // The computer that makes the PDF has almost no fonts, so one borrowed from this one would vanish there.
   const cdp = await page.context().newCDPSession(page);

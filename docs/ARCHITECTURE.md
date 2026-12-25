@@ -46,7 +46,7 @@ sequenceDiagram
   F-->>B: A4 PDF, kept by the CDN
 ```
 
-An address that is not in the page tree is a 404. The PDF function also refuses any unknown page, language, style or query string before it starts a browser, so nobody can make it open another site.
+An address that is not in the page tree is a 404. The PDF function also refuses any unknown page, language, style, query string or respelled address (`%63s` for `cs`) before it starts a browser. So nobody can make it open another site, and each PDF is made once per deployment and region. A firewall rule in Vercel (`Limit the two functions`) also stops an address that calls the PDF and search functions more than 200 times in ten minutes, so one visitor cannot use up the free allowance.
 
 ## What the browser keeps
 
