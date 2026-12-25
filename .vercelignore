@@ -1,4 +1,5 @@
 .env*
+content.private.mjs
 .next*
 node_modules
 test-results

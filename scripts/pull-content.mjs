@@ -1,22 +1,29 @@
 #!/usr/bin/env node
 // npm run content:pull
-// Copies the wiki from the private database (one read-only transaction over ssh) into content/, leaving out what
-// content.config.mjs holds back. Private text never reaches this repository: exclusions and rewrites run before
+// Copies the wiki from the private database (one read-only transaction) into content/, leaving out what
+// content.private.mjs holds back. Private text never reaches this repository: exclusions and rewrites run before
 // anything is written, and a leftover private word stops the pull with nothing written.
 // .env.local: WIKI_DB_COMMAND = the shell command that runs psql on stdin; PRIVATE_WORDS = extra words, comma separated.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { publish } from './publish.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const command = process.env.WIKI_DB_COMMAND;
 if (!command) {
-  console.error('.env.local에 WIKI_DB_COMMAND(표준 입력으로 psql을 돌리는 명령)를 적어 주세요. README의 "문서 가져오기"를 보세요.');
+  console.error('.env.local에 WIKI_DB_COMMAND(표준 입력으로 psql을 돌리는 명령)를 적어 주세요. CONTRIBUTING.md를 보세요.');
   process.exit(1);
 }
+
+const rulesFile = path.join(root, 'content.private.mjs');
+if (!existsSync(rulesFile)) {
+  console.error('content.private.mjs가 없어서 멈췄어요. 이 파일이 비공개 문서를 막아요. content.private.example.mjs를 복사해 채워 주세요.');
+  process.exit(1);
+}
+const rules = await import(pathToFileURL(rulesFile).href);
 
 const SQL = `
 BEGIN READ ONLY;
@@ -41,7 +48,7 @@ if (raw.assets > 0) {
   process.exit(1);
 }
 
-const { files, report } = publish(raw, (process.env.PRIVATE_WORDS ?? '').split(',').map((w) => w.trim()).filter(Boolean));
+const { files, report } = publish(raw, rules, (process.env.PRIVATE_WORDS ?? '').split(',').map((w) => w.trim()).filter(Boolean));
 
 // Written beside the old copy first, then swapped in, so a stop halfway leaves content/ as it was.
 const staging = mkdtempSync(path.join(tmpdir(), 'wiki-content-'));

@@ -1,8 +1,8 @@
 // Database rows → the files of the public copy. Pure: no network, no disk, so the rules can be tested on their own.
-import { PRIVATE_PAGES, PRIVATE_PATTERNS, PRIVATE_SOURCE_KINDS, PRIVATE_TOPICS, REWRITES } from '../content.config.mjs';
+// `rules` is content.private.mjs (its shape: content.private.example.mjs).
 
 /** Apply one file's rewrite rules; every rule must hit. */
-export function rewrite(name, text, rules = REWRITES[name] ?? []) {
+function rewrite(name, text, rules = []) {
   let out = text;
   for (const rule of rules) {
     const label = rule.line ?? rule.from ?? rule.text;
@@ -21,7 +21,7 @@ export function rewrite(name, text, rules = REWRITES[name] ?? []) {
         })
         .join('\n');
     }
-    if (out === before) throw new Error(`${name}: 바꿀 문장을 찾지 못했어요 → "${label}". 원문이 바뀌었는지 보고 content.config.mjs를 고쳐 주세요.`);
+    if (out === before) throw new Error(`${name}: 바꿀 문장을 찾지 못했어요 → "${label}". 원문이 바뀌었는지 보고 content.private.mjs를 고쳐 주세요.`);
   }
   return out;
 }
@@ -38,7 +38,8 @@ function pageFile(front, body) {
   return `---\n{\n${lines.join(',\n')}\n}\n---\n${body.trim()}\n`;
 }
 
-export function publish(raw, extraWords = []) {
+export function publish(raw, rules, extraWords = []) {
+  const { PRIVATE_PAGES, PRIVATE_PATTERNS, PRIVATE_SOURCE_KINDS, PRIVATE_TOPICS, REWRITES } = rules;
   const files = new Map();
   const topics = raw.topics.filter((t) => !PRIVATE_TOPICS.includes(t.slug));
   const topicById = new Map(topics.map((t) => [t.id, t]));
@@ -73,8 +74,8 @@ export function publish(raw, extraWords = []) {
   files.set('catalog.json', `${JSON.stringify(catalog, null, 2)}\n`);
 
   for (const t of topics) {
-    files.set(`topics/${t.slug}.md`, `${rewrite(`topics/${t.slug}.md`, t.overview).trim()}\n`);
-    if (t.overviewEn) files.set(`topics/${t.slug}.en.md`, `${rewrite(`topics/${t.slug}.en.md`, t.overviewEn).trim()}\n`);
+    files.set(`topics/${t.slug}.md`, `${rewrite(`topics/${t.slug}.md`, t.overview, REWRITES[`topics/${t.slug}.md`]).trim()}\n`);
+    if (t.overviewEn) files.set(`topics/${t.slug}.en.md`, `${rewrite(`topics/${t.slug}.en.md`, t.overviewEn, REWRITES[`topics/${t.slug}.en.md`]).trim()}\n`);
   }
 
   let droppedLinks = 0;
@@ -100,11 +101,11 @@ export function publish(raw, extraWords = []) {
       enStale: en && en.sourceRevision < p.revision ? true : null,
       links: kept.map((l) => ({ to: keyOf(pageById.get(l.to)), kind: l.kind, reason: l.reason })),
       sources: open.map((s) => compact({ title: s.title, url: s.url, publisher: s.publisher, kind: s.kind, accessed: s.accessed })),
-    }), rewrite(`pages/${key}.md`, p.body)));
-    if (en) files.set(`pages/${key}.en.md`, pageFile({ title: en.title, summary: en.summary }, rewrite(`pages/${key}.en.md`, en.body)));
+    }), rewrite(`pages/${key}.md`, p.body, REWRITES[`pages/${key}.md`])));
+    if (en) files.set(`pages/${key}.en.md`, pageFile({ title: en.title, summary: en.summary }, rewrite(`pages/${key}.en.md`, en.body, REWRITES[`pages/${key}.en.md`])));
   }
 
-  for (const name of Object.keys(REWRITES)) if (!files.has(name)) throw new Error(`content.config.mjs의 ${name} 규칙에 맞는 파일이 없어요.`);
+  for (const name of Object.keys(REWRITES)) if (!files.has(name)) throw new Error(`content.private.mjs의 ${name} 규칙에 맞는 파일이 없어요.`);
 
   const escaped = extraWords.map((word) => new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
   const hidden = [...PRIVATE_PAGES, ...PRIVATE_TOPICS.map((slug) => `/wiki/${slug}`)];
