@@ -38,9 +38,8 @@ sequenceDiagram
   participant F as Function
   B->>C: Open a page
   C-->>B: Prebuilt HTML
-  B->>C: /api/search?q=…
-  C->>F: Only for words nobody searched recently
-  F-->>B: Results, kept by the CDN for a day
+  B->>F: POST /api/search, with the words in the body
+  F-->>B: Results
   B->>C: /api/pdf/…
   C->>F: Only the first time after a deployment
   F->>C: Headless Chromium opens /print
@@ -57,6 +56,7 @@ An address that is not in the page tree is a 404. The PDF function also refuses 
 | | `mansoo-wiki.view` | Language, reading font, figure style |
 | | `mansoo-wiki.scale` | Text size |
 | | `mansoo-wiki.recent` | The last eight pages |
+| `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
 | IndexedDB | `mansoo-wiki` | Topics saved for offline reading |
 | Cache Storage | `shell-…`, `files-v1` | The offline screen and the files it needs |
 
@@ -78,7 +78,8 @@ flowchart LR
 
 ## Privacy and security
 
-- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. GA4 page views carry the page path only: no search words, comments or notes.
+- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. GA4 page views carry the page path only.
+- **What a reader types never goes into an address.** JENNIFER Front records the full address of the page and of every request. So search sends its words in a request body, and the search page is `/search?s=<number>`, with the words kept in the tab.
 - The Content Security Policy in `next.config.ts` lists every outside host. A new outside request fails until it is added there, on purpose.
 - `content.private.mjs` and `.env.local` say what is private. Git ignores both.
 

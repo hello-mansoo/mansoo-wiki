@@ -3,6 +3,7 @@ import { useSearchParams } from 'next/navigation';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { AlpacaLost } from '@/alpaca/Alpaca';
+import { searchAddress, searchWordsAt } from './searchAddress';
 import { searchOffline } from './wikiOffline';
 import { OfflineContext, useWikiNavigate, WikiLink } from './WikiLink';
 import { Column, useWikiLabel } from './WikiShell';
@@ -14,7 +15,7 @@ import { useWikiWords } from './wikiWords';
 async function search(query: string, lang: WikiLang, offline: boolean): Promise<WikiSearchView> {
   if (!offline)
     try {
-      const response = await fetch(`/api/search?${new URLSearchParams({ q: query, lang })}`);
+      const response = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: query, lang }) });
       if (response.ok) return response.json();
     } catch {
       /* no network: the copy below */
@@ -76,7 +77,7 @@ function Results({ results, onPick }: { results: WikiSearchView['results']; onPi
 
 export function WikiSearchPage() {
   const w = useWikiWords();
-  const q = useSearchParams().get('q') ?? '';
+  const q = searchWordsAt(useSearchParams().get('s'));
   const found = useSearch(q, 0);
   return (
     <Column>
@@ -128,7 +129,7 @@ export function WikiSearchDialog({ onClose }: { onClose: () => void }) {
           e.preventDefault();
           if (!q.trim()) return;
           onClose();
-          navigate(`/search?q=${encodeURIComponent(q.trim())}`);
+          navigate(searchAddress(q.trim()));
         }}
       >
         <Search size={18} aria-hidden="true" />

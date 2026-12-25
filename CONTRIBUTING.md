@@ -4,7 +4,7 @@ Thank you for helping. Small, focused changes are the easiest to accept. For any
 
 ## Ground rules
 
-1. **Reader data stays in the browser.** No account, tracking, or request that carries marks, comments, notes or search words.
+1. **Reader data stays in the browser.** No account, tracking, or request that carries marks, comments or notes. Search words go in a request body, never in an address, because monitoring records addresses.
 2. **Korean and English move together.** Every visible string and every document has both.
 3. **Do not break saved records.** Readers have notes under the current storage keys. See [what the browser keeps](docs/ARCHITECTURE.md#what-the-browser-keeps).
 4. **Nothing secret in git.** No keys, no `.env.local`, no `content.private.mjs`, no personal details in examples or screenshots.

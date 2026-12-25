@@ -4,10 +4,10 @@ import { searchWiki, type WikiSearchDoc } from '@/wiki/wikiSearch';
 
 let docs: WikiSearchDoc[] | undefined;
 
-/** The same words give the same answer until the next deployment, which also empties the CDN. */
-export function GET(request: Request) {
-  const params = new URL(request.url).searchParams;
+/** POST, so the words travel in the body: addresses end up in logs and in monitoring. */
+export async function POST(request: Request) {
+  const body = (await request.json().catch(() => null)) as { q?: unknown; lang?: unknown } | null;
   docs ??= JSON.parse(readFileSync(path.join(process.cwd(), 'src/generated/search.json'), 'utf8')) as WikiSearchDoc[];
-  const view = searchWiki(docs, params.get('q') ?? '', params.get('lang') === 'en' ? 'en' : 'ko');
-  return Response.json(view, { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=86400' } });
+  const view = searchWiki(docs, typeof body?.q === 'string' ? body.q : '', body?.lang === 'en' ? 'en' : 'ko');
+  return Response.json(view, { headers: { 'Cache-Control': 'no-store' } });
 }

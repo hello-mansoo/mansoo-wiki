@@ -20,6 +20,16 @@ const test = base.extend<{ outside: string[] }>({
 });
 
 const stored = (page: Page, name: string) => page.evaluate((key) => JSON.parse(localStorage.getItem(`mansoo-wiki.${key}`) ?? 'null'), name);
+/** Opens the search dialog with the / key and returns its text box. */
+async function openSearch(page: Page) {
+  const words = page.locator('dialog input, [role=dialog] input').first();
+  // The key means nothing until React has started, which a busy computer can put off.
+  await expect(async () => {
+    await page.keyboard.press('/');
+    await expect(words).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  return words;
+}
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
 test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
@@ -103,20 +113,44 @@ test.describe('an English browser', () => {
   });
 });
 
-test('search finds a page by title and body, from the dialog and from its own address @phone', async ({ page }) => {
+test('search finds a page by title and body, and its page survives reload and back @phone @safari', async ({ page }) => {
   await page.goto('/');
-  const words = page.locator('dialog input, [role=dialog] input').first();
-  // The key means nothing until React has started, which a busy computer can put off.
-  await expect(async () => {
-    await page.keyboard.press('/');
-    await expect(words).toBeVisible({ timeout: 500 });
-  }).toPass({ timeout: 10_000 });
+  let words = await openSearch(page);
   await words.fill('다익스트라');
   await expect(page.locator('dialog, [role=dialog]').getByText('다익스트라').first()).toBeVisible();
-  await page.goto('/search?q=호수');
-  await expect(page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).first()).toBeVisible();
-  await page.goto('/search?q=없는말없는말');
+  await words.fill('호수');
+  await words.press('Enter');
+  const summary = page.locator('.wiki-main .wiki-summary');
+  const lake = page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).first();
+  await expect(summary).toHaveText('“호수”');
+  await expect(lake).toBeVisible();
+  await page.reload();
+  await expect(summary).toHaveText('“호수”');
+  await expect(lake).toBeVisible();
+  words = await openSearch(page);
+  await words.fill('없는말없는말');
+  await words.press('Enter');
   await expect(page.locator('.wiki-main .alpaca')).toBeVisible();
+  await page.goBack();
+  await expect(summary).toHaveText('“호수”');
+  await expect(lake).toBeVisible();
+});
+
+test('search words never appear in an address, which is what monitoring records @safari', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => asked.push(r.url()));
+  await page.goto('/');
+  const words = await openSearch(page);
+  await words.fill('zebra');
+  await expect.poll(() => asked.filter((u) => u.includes('/api/search')).length).toBeGreaterThan(0);
+  await words.press('Enter');
+  await expect(page.locator('.wiki-main .wiki-summary')).toHaveText('“zebra”');
+  await page.reload();
+  await expect(page.locator('.wiki-main .wiki-summary')).toHaveText('“zebra”');
+  await page.goto('/algorithms/bfs');
+  // What a script on the page can read: its address, where it came from, and the address of every request it made
+  const seen = await page.evaluate(() => [location.href, document.referrer, ...performance.getEntries().map((e) => e.name)]);
+  expect([...asked, ...seen].filter((u) => u.includes('zebra'))).toEqual([]);
 });
 
 test('a figure steps forward by hand and reaches the last step @phone', async ({ page }) => {
@@ -152,7 +186,7 @@ test('a wrong address gets the alpaca and a way home', async ({ page }) => {
 });
 
 test('GA4 and JENNIFER Front load, and a page view carries the path only', async ({ page, outside }) => {
-  await page.goto('/search?q=비밀');
+  await page.goto('/search?s=비밀');
   await page.locator('.site-bar__home').click();
   await expect(page).toHaveURL('/');
   await expect.poll(() => outside.length).toBeGreaterThanOrEqual(2);
@@ -222,8 +256,11 @@ test.describe('without a network', () => {
     await page.locator('.wiki-main ol a, .wiki-main li a').first().click();
     await expect(page.locator('.wiki-hero h1')).toBeVisible();
     await expect(page).toHaveURL(/\/fx\/.+/);
-    await page.goto('/search?q=환율');
-    await expect(page.locator('.wiki-main a').first()).toBeVisible();
+    const words = await openSearch(page);
+    await words.fill('환율');
+    await words.press('Enter');
+    await expect(page.locator('.wiki-main .wiki-summary')).toHaveText('“환율”');
+    await expect(page.locator('.wiki-main .wiki-results a').first()).toBeVisible();
     await page.goto('/algorithms/bfs');
     await expect(page.locator('.wiki-missing')).toBeVisible();
     await context.setOffline(false);
