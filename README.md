@@ -37,7 +37,7 @@ flowchart LR
 
 1. **Fork and run it.** `npm install`, then `npm run dev`. You need Node 24 or newer.
 2. **Ask for a page.** Claude Code, Codex and Cursor find the house rules in [AGENTS.md](AGENTS.md), so a short request works:
-   > Write a page about TCP's three-way handshake in the network topic, in Korean and English, with a step figure. Then run the content build and fix what it reports.
+   > Write a page about how NAT lets a whole home share one address, in the Networks section of Computer Science, in Korean and English, with a step figure. Then run the content build and fix what it reports.
 3. **Read it yourself.** The build finds broken pages, not wrong facts.
 4. **Push.** On [Vercel](https://vercel.com/new), importing the fork is enough. No settings are required.
 

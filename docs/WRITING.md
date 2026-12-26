@@ -176,6 +176,6 @@ Need an algorithm or a block that is not here? See [how the code grows](ARCHITEC
 
 `AGENTS.md` sends an assistant to this guide, so a short request is enough:
 
-> Write a page about TCP's three-way handshake in the network topic, in Korean and English, with a step figure. Then run the content build and fix what it reports.
+> Write a page about how NAT lets a whole home share one address, in the Networks section of Computer Science, in Korean and English, with a step figure. Then run the content build and fix what it reports.
 
 Then read it as a reader would: open it with `npm run dev`, step through every figure, and check each fact against its source. The build finds broken pages, not wrong ones.
