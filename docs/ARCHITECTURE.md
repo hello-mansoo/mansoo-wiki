@@ -78,8 +78,8 @@ flowchart LR
   text["Page text"] --> rules["<b>blocks/rules.ts</b><br/>which blocks exist, and where"]
   rules --> views["<b>blocks/views.tsx</b><br/>what each one looks like"]
   views -->|sketch| kinds["<b>sketch/registry.ts</b><br/>graph · array · frames"]
-  kinds --> graph["<b>sketch/graph/index.ts</b><br/>bfs · dfs · dijkstra"]
-  kinds --> array["<b>sketch/array/index.ts</b><br/>binary-search · insertion-sort · two-pointers"]
+  kinds --> graphs["<b>sketch/graph/index.ts</b><br/>bfs · dfs · dijkstra"]
+  kinds --> arrays["<b>sketch/array/index.ts</b><br/>binary-search · insertion-sort · two-pointers"]
 ```
 
 | To add | Do this | What catches a mistake |
