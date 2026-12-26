@@ -10,6 +10,14 @@ export const marks = (list: string[]) => list.map((n) => `==${n}==`).join(", ");
 
 /** How far a word's letters reach from its middle line. Handwriting is set 1.15 times larger than the size says. */
 export const reach = (size: number) => size * 0.6 * 1.15;
+/**
+ * A word's width at size 1. The reader's font is not known here, so each letter counts as wide as in the widest of the
+ * reading fonts (system, Noto Sans, Pretendard, Nanum Myeongjo, handwriting).
+ */
+export const widthOf = (word: string) =>
+  Array.from(word).reduce((sum, c) => sum + (/[MW@%mw]/.test(c) ? 0.95 : /[A-Z]/.test(c) ? 0.78 : c === " " ? 0.35 : /[!-~]/.test(c) ? 0.6 : 1), 0);
+/** On a phone the whole picture is small, so its words grow, by 1.15 at most and only as far as there is `room`. */
+export const phoneSize = (word: string, size: number, room: number) => size * Math.min(1.15, Math.max(1, (room - 4) / (widthOf(word) * size)));
 /** The board's height, or more when a word in any step would be cut off at the bottom. */
 export function heightFor(frames: SketchFrame[], height: number) {
   const words = frames.flatMap((f) => f.els).filter((el): el is Extract<SketchEl, { type: "text" }> => el.type === "text");
