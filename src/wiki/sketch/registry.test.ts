@@ -7,7 +7,7 @@ import type { ArrayAlgorithm } from "./array/board";
 import { ARRAY_ALGORITHMS } from "./array/index";
 import type { GraphAlgorithm } from "./graph/board";
 import { GRAPH_ALGORITHMS } from "./graph/index";
-import { reach } from "./helpers";
+import { reach, widthOf } from "./helpers";
 import type { BuiltSketch } from "./model";
 import { SKETCH_KINDS } from "./registry";
 
@@ -111,6 +111,29 @@ describe("words at the edge of a picture are not cut off", () => {
     const edges: Array<[string, string]> = [["A", "B"], ["B", "C"], ["C", "F"], ["F", "E"], ["E", "D"], ["D", "G"], ["G", "H"], ["H", "I"]];
     for (const { id: start } of nodes) for (const screen of SCREENS) wordsFit(buildWikiSketch({ kind: "graph", algorithm: "bfs", nodes, edges, start }, screen));
   });
+});
+
+it("on a phone a word grows only as far as there is room, and never gets smaller", () => {
+  const long = "agrees to sell 10,000 dollars next year";
+  const add = [
+    { id: "free", type: "text", x: 20, y: 40, label: "short", size: 20 },
+    { id: "edge", type: "text", x: 300, y: 80, label: long, size: 14 },
+    { id: "boxed", type: "box", x: 20, y: 110, w: 150, h: 40, label: "inside the box", size: 18 },
+    { id: "ring", type: "circle", x: 370, y: 200, r: 25, label: "ring", size: 22 },
+    { id: "way", type: "arrow", x: 578, y: 160, x2: 618, y2: 160, label: "along the way", size: 10 },
+  ];
+  const spec = parseWikiSketch(JSON.stringify({ kind: "frames", frames: [{ add, note: "a" }, { note: "b" }] }));
+  const [wide, phone] = [false, true].map((narrow) => {
+    const { frames, width } = buildWikiSketch(spec, { lang: "en", narrow });
+    return { width, words: Object.fromEntries(frames[0].els.filter((el) => el.type === "text").map((el) => [el.id.split("~")[0], el])) };
+  });
+  const grown = Object.fromEntries(add.map(({ id }) => [id, phone.words[id].size / wide.words[id].size]));
+  expect(grown.free).toBeCloseTo(1.15);
+  expect(grown.ring).toBeCloseTo(1.15);
+  for (const id of ["edge", "boxed", "way"]) expect(grown[id], id).toBeGreaterThanOrEqual(1);
+  for (const id of ["edge", "boxed", "way"]) expect(grown[id], id).toBeLessThan(1.15);
+  expect(300 + widthOf(long) * phone.words.edge.size).toBeLessThanOrEqual(phone.width);
+  expect(widthOf("inside the box") * phone.words.boxed.size).toBeLessThanOrEqual(150);
 });
 
 describe("what an algorithm says it needs is checked", () => {
