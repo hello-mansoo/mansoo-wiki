@@ -48,6 +48,68 @@ sequenceDiagram
 
 An address that is not in the page tree is a 404. The PDF function also refuses any unknown page, language, style, query string or respelled address (`%63s` for `cs`) before it starts a browser. So nobody can make it open another site, and each PDF is made once per deployment and region. A firewall rule in Vercel (`Limit the two functions`) also stops an address that calls the PDF and search functions more than 200 times in ten minutes, so one visitor cannot use up the free allowance.
 
+## Layers
+
+```mermaid
+flowchart TB
+  app["<b>src/app</b><br/>routes"] --> wiki["<b>src/wiki</b><br/>everything about pages"]
+  wiki --> ui["<b>src/ui</b><br/>shared parts"]
+  wiki --> offline["<b>src/offline</b><br/>saved copy"]
+  wiki --> alpaca["<b>src/alpaca</b><br/>the character"]
+  app --> analytics["<b>src/analytics</b><br/>statistics"]
+  ui --> lib["<b>src/lib</b><br/>storage, site name"]
+  offline --> lib
+  analytics --> lib
+```
+
+A folder may use the ones below it, never the ones above. `src/ui` does not know there is a wiki: it gets its words and data as props, so its parts can be used on any screen. The list is `MAY_USE` in `eslint.config.mjs`, and `npm run lint` fails on an import that goes the wrong way.
+
+Two smaller rules live there too:
+
+- **Page rules are pure.** `wikiDomain.ts`, `wikiSketch.ts`, `sketch/`, `blocks/rules.ts` and `wikiSearch.ts` use no packages, no React and no Node APIs, because the content build, the server and the browser all run them.
+- **A block does not know the other blocks.** It gets a `render` function for whatever is written inside it.
+
+## How it grows
+
+What changes often has a registry: one list, one file per entry, one type each entry must match. Code that used to ask "which one is it?" in many places asks the registry instead.
+
+```mermaid
+flowchart LR
+  text["Page text"] --> rules["<b>blocks/rules.ts</b><br/>which blocks exist, and where"]
+  rules --> views["<b>blocks/views.tsx</b><br/>what each one looks like"]
+  views -->|sketch| kinds["<b>sketch/registry.ts</b><br/>graph · array · frames"]
+  kinds --> graphs["<b>sketch/graph/index.ts</b><br/>bfs · dfs · dijkstra"]
+  kinds --> arrays["<b>sketch/array/index.ts</b><br/>binary-search · insertion-sort · two-pointers"]
+```
+
+| To add | Do this | What catches a mistake |
+|---|---|---|
+| **A page or topic** | Files in `content/` and a line in `catalog.json`. No code. [Guide](WRITING.md) | The content build |
+| **A figure on any subject** | `"kind": "frames"` in the page. No code | The content build |
+| **A graph or array algorithm** | One file in `src/wiki/sketch/graph/` or `array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures) | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
+| **A kind of figure** | A `SketchKind` (`check` and `build`) in `src/wiki/sketch/`, its spec type and one line in `registry.ts`, examples in `registry.test.ts` | The same |
+| **A block** | Its rule in `blocks/rules.ts`, its view in one file in `src/wiki/blocks/`, one line in `views.tsx`, one example in `views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
+| **A shared part** | A component in `src/ui/` that takes its words as props | Lint |
+
+An algorithm file holds only the algorithm, its words and its guesses. The board draws, so a new one looks and behaves like the rest without extra work:
+
+```ts
+export const bfs: GraphAlgorithm = {
+  weighted: false,
+  run({ lang, ids, start, neighbours, draw }) {
+    // return one frame per step: { els: draw(…), title, note, state, guess }
+  },
+};
+```
+
+**When is a registry or an interface worth it?** When a second case is already there. One implementation behind an interface is only more to read. That is why these have none, and what it would take:
+
+| Fixed on purpose | If you need it |
+|---|---|
+| Marks, notes and settings in `localStorage` (`src/lib/localStore.ts`, `wikiJournal.ts`) | Every screen reads them through hooks, so an account version starts there. It also changes the privacy promise |
+| Two languages, Korean and English | Words sit beside what uses them, as `{ ko, en }`. A third language adds a key to each, and a file and a field per page |
+| Documents from files | Only `scripts/build-content.mjs` reads `content/`. Another source can write the same files |
+
 ## What the browser keeps
 
 | Where | Key | What |

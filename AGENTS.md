@@ -1,0 +1,79 @@
+# For AI assistants (and people in a hurry)
+
+Mansoo Wiki is a static, bilingual wiki that explains one idea at a time, step by step. Documents are Markdown files in `content/`; there is no database and no login. What a reader writes stays in their browser.
+
+Follow the patterns below so that everyone's work, human or not, fits together. Read the linked document before the work it covers.
+
+| Work | Read first |
+|---|---|
+| Write or change a page | [docs/WRITING.md](docs/WRITING.md) |
+| Add a block, a figure or an algorithm; move code | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Change a screen | [docs/DESIGN.md](docs/DESIGN.md) |
+| Open a pull request | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Use a Next.js API | `node_modules/next/dist/docs/`, which matches the installed version |
+
+## Commands
+
+```bash
+npm run dev            # http://localhost:3000
+npm run content:build  # checks every page; lists all problems at once
+npm test               # unit tests, about 2 seconds
+npm run verify         # everything a pull request must pass
+npm run test:e2e       # real browsers; run it when a screen changes
+```
+
+## Rules that must hold
+
+1. **Reader data never leaves the browser.** No request carries marks, comments, notes or search words in an address.
+2. **Korean and English change together**, on screen and in documents.
+3. **Do not rename a key in `src/lib/storageKeys.ts`** or change the shape of what it holds. Readers have notes there.
+4. **Never commit** `.env.local`, `content.private.mjs`, keys or personal details.
+5. **Do not edit build output**: `src/generated/`, `public/data/`, `public/fonts/nanum-*`.
+6. **Work on a branch.** A merge to `main` goes live by itself.
+
+## Where things go
+
+- Imports point one way: `app` → `wiki` → `ui`, `offline`, `alpaca` → `lib`. Something lower needs something higher? Pass it in as an argument or a prop. Lint fails otherwise; fix the import, do not silence the rule.
+- Page rules (`wikiDomain.ts`, `wikiSketch.ts`, `sketch/`, `blocks/rules.ts`, `wikiSearch.ts`) are pure TypeScript that plain Node can run: relative imports **with `.ts`**, no packages, no `enum`, no constructor parameter properties.
+- Look in `src/ui/` and `src/styles/tokens.css` before making a part, a colour or a size.
+- A component's words sit next to it as `{ ko, en }`. Words several screens share are in `src/wiki/wikiWords.ts`.
+- Tests sit next to the code they test.
+
+## Adding something
+
+Try them in this order. The first ones need no code.
+
+1. **A page** → files in `content/` and a line in `catalog.json`.
+2. **A figure on any subject** → `"kind": "frames"` in the page. Most figures here are this kind.
+3. **An algorithm** → one file next to `sketch/graph/bfs.ts` or `sketch/array/binarySearch.ts`, one line in the `index.ts` there, one example in `sketch/registry.test.ts`, its name in `docs/WRITING.md`.
+4. **A block** → a rule in `blocks/rules.ts`, a view in its own file, one line in `blocks/views.tsx`, an example in `blocks/views.test.tsx`, a row in `docs/WRITING.md`.
+5. **A kind of figure** → a `SketchKind` in `sketch/`, one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in `docs/WRITING.md`.
+
+Forget one and the types or `npm test` say which.
+
+If you find yourself writing `if (name === "…")` for a block, a kind or an algorithm outside its own file, the registry entry is missing a field. Add the field.
+
+Add an interface or a registry when a second case exists, not before. A single implementation stays a plain function.
+
+## Changing code without changing behaviour
+
+Prove it; do not assume it.
+
+1. Before you start, keep the old output: `npm run content:build`, then copy `public/data/` and `src/generated/` somewhere outside the repository.
+2. After the change, the new output is the same, byte for byte, and `npm test` passes **without** `-u`.
+3. Run `npm run test:e2e`.
+4. Anything a reader could notice goes in a separate pull request.
+
+## Writing documents
+
+- Follow the page order: why, names, start, steps, reason, limits, comparison, check.
+- Do not invent facts, numbers, results or sources. Run the example. Open the source and note the date you checked it.
+- Write in your own words, for someone meeting the idea for the first time.
+- Finish with `npm run content:build`, then look at the page in a browser and step through its figures.
+
+## Before you say it is done
+
+- [ ] `npm run verify` passes
+- [ ] A changed screen was looked at on a phone (412), a foldable or tablet (884) and a desktop (1470), in both languages
+- [ ] The document that describes what you changed is up to date
+- [ ] You say plainly what you checked and what you did not

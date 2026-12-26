@@ -1,6 +1,7 @@
 // Search over the whole wiki, as one pure function: the API runs it on the built index, and the offline copy runs it on
 // the pages saved in the browser. A word matches from the start of a word ("큐" finds "큐를"), every word must appear,
 // and titles weigh more than summaries, summaries more than text.
+import { PICTURE_BLOCKS } from './blocks/rules.ts';
 import type { WikiPageView, WikiSearchView } from './wikiTypes.ts';
 
 export type WikiSearchDoc = {
@@ -14,10 +15,12 @@ export type WikiSearchDoc = {
   en: { title: string; summary: string; text: string } | null;
 };
 
+const PICTURE = new RegExp(`^:{3,}\\s*(?:${PICTURE_BLOCKS.join('|')})\\s*\\n\`\`\`json\\n([\\s\\S]*?)\\n\`\`\`\\n:{3,}\\s*$`, 'gm');
+
 /** The words a reader sees: no figure data, no Markdown marks, link text without its address. */
 export function plainText(body: string) {
   return body
-    .replace(/^:{3,}\s*sketch\s*\n```json\n([\s\S]*?)\n```\n:{3,}\s*$/gm, (_, json: string) => /"caption":\s*"((?:[^"\\]|\\.)*)"/.exec(json)?.[1] ?? '')
+    .replace(PICTURE, (_, json: string) => /"caption":\s*"((?:[^"\\]|\\.)*)"/.exec(json)?.[1] ?? '')
     .replace(/^(:{3,}.*|\s{0,3}(`{3,}|~{3,}).*)$/gm, ' ')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^\s*\|?[\s:|-]+\|\s*$/gm, ' ')

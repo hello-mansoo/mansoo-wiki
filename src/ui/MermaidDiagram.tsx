@@ -1,11 +1,8 @@
 import { useMemo } from "react";
-import { WIKI_WORDS } from "@/wiki/wikiWords";
-import type { WikiLang } from "@/wiki/wikiView";
 import { parseMermaid } from "./parseMermaid";
-import { SystemDiagramCanvas } from "./SystemDiagramCanvas";
+import { SystemDiagramCanvas, type DiagramWords } from "./SystemDiagramCanvas";
 
-export function MermaidDiagram({ source, lang }: { source: string; lang: WikiLang }) {
-  const words = WIKI_WORDS[lang].diagram;
+export function MermaidDiagram({ source, words }: { source: string; words: DiagramWords & { caption: string } }) {
   const diagram = useMemo(() => parseMermaid(source), [source]);
   if (!diagram) {
     return (

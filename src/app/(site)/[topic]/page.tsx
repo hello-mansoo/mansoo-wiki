@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { readTopic } from '@/lib/content';
+import { readTopic } from '@/wiki/readContent';
 import { topics } from '@/wiki/tree';
 import { WikiTopic } from '@/wiki/WikiTopic';
 
