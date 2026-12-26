@@ -1,5 +1,5 @@
 // The board every graph algorithm draws on: dots and lines, a number beside each dot, and a strip of boxes underneath.
-import { T } from "../helpers.ts";
+import { reach, T } from "../helpers.ts";
 import type { SketchEl, SketchFrame, SketchOptions, WikiLang } from "../model.ts";
 
 type NodeInput = string | { id: string; x: number; y: number };
@@ -166,12 +166,26 @@ function drawGraph(spec: GraphInput, weighted: boolean, L: GLayout, lang: WikiLa
     const [cx, cy] = corner[id];
     if (s.label[id] != null) els.push({ id: `d${id}-${s.label[id]}`, type: "text", x: x + cx * L.d * 0.62, y: y + cy * L.d * 0.58, text: s.label[id], size: 24 * L.ts, tone: "blue", anchor: cx > 0 ? "start" : "end", order: ord(id) + 0.7 });
   }
-  // "출발" goes on the corner opposite the number.
+  // "출발" goes on the corner opposite the number. At the edge of the board there is no room beside the dot, so it goes
+  // below, or above when the strip is right underneath.
   const [sx, sy] = pos[start];
   const [scx, scy] = corner[start];
+  const size = 21 * L.ts;
+  const long = size * 1.15 * 2.5 + 4;
   const tx = sx - scx * L.d * 0.62;
-  const anchor = scx > 0 ? "end" : "start";
-  els.push({ id: `s${start}`, type: "text", x: Math.min(L.W - 4, Math.max(4, tx)), y: Math.max(14, sy + scy * L.d * 0.58), text: T(lang, "출발", "start"), size: 21 * L.ts, tone: "red", anchor });
+  const beside = scx > 0 ? tx >= long : tx <= L.W - long;
+  const away = L.d * 0.69 + reach(size);
+  const below = sy + away + reach(size) < L.Y - 15 - reach(18 * L.ts);
+  els.push({
+    id: `s${start}`,
+    type: "text",
+    x: beside ? tx : scx > 0 ? long : L.W - long,
+    y: beside ? Math.max(14, sy + scy * L.d * 0.58) : sy + (below ? away : -away),
+    text: T(lang, "출발", "start"),
+    size,
+    tone: "red",
+    anchor: scx > 0 ? "end" : "start",
+  });
   if (s.cur != null) {
     const [x, y] = pos[s.cur];
     els.push({ id: `c${s.cur}`, type: "ellipse", x, y, w: L.d * 1.5, h: L.d * 1.38, tone: "red", width: 2.6, layer: "top" });

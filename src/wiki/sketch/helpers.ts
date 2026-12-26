@@ -1,4 +1,4 @@
-import type { WikiLang } from "./model.ts";
+import type { SketchEl, SketchFrame, WikiLang } from "./model.ts";
 
 export const ID = /^[A-Za-z0-9가-힣_-]{1,24}$/;
 export const num = (v: unknown, min: number, max: number) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
@@ -7,6 +7,14 @@ export const text = (v: unknown, max: number) => typeof v === "string" && v.trim
 /** A picture's words, in the page's language. */
 export const T = (lang: WikiLang, ko: string, en: string) => (lang === "en" ? en : ko);
 export const marks = (list: string[]) => list.map((n) => `==${n}==`).join(", ");
+
+/** How far a word's letters reach from its middle line. Handwriting is set 1.15 times larger than the size says. */
+export const reach = (size: number) => size * 0.6 * 1.15;
+/** The board's height, or more when a word in any step would be cut off at the bottom. */
+export function heightFor(frames: SketchFrame[], height: number) {
+  const words = frames.flatMap((f) => f.els).filter((el): el is Extract<SketchEl, { type: "text" }> => el.type === "text");
+  return Math.max(height, ...words.map((el) => Math.ceil(el.y + reach(el.size)) + 2));
+}
 
 /** The entry a page names in a registry. Names come from JSON, so only the registry's own names count. */
 export const entryOf = <Entry>(registry: Record<string, Entry>, name: unknown): Entry | undefined =>
