@@ -1,5 +1,5 @@
 // `kind: "array"`: an algorithm running on one row of numbers.
-import { entryOf, namesOf, num } from "../helpers.ts";
+import { entryOf, heightFor, namesOf, num } from "../helpers.ts";
 import type { SketchKind } from "../model.ts";
 import { binarySearch } from "./binarySearch.ts";
 import { arrayBoard, type ArrayAlgorithm } from "./board.ts";
@@ -32,6 +32,7 @@ export const array: SketchKind<ArraySpec> = {
     const target = options.target ?? spec.target ?? 0; // checked: an algorithm that needs one always has it
     const { board, width, height } = arrayBoard(values, target, options);
     const algorithm: ArrayAlgorithm = ARRAY_ALGORITHMS[spec.algorithm];
-    return { width, height, frames: algorithm.run(board), controls: { values, target } };
+    const frames = algorithm.run(board);
+    return { width, height: heightFor(frames, height), frames, controls: { values, target } };
   },
 };

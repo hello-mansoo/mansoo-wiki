@@ -7,6 +7,7 @@ import type { ArrayAlgorithm } from "./array/board";
 import { ARRAY_ALGORITHMS } from "./array/index";
 import type { GraphAlgorithm } from "./graph/board";
 import { GRAPH_ALGORITHMS } from "./graph/index";
+import { reach } from "./helpers";
 import type { BuiltSketch } from "./model";
 import { SKETCH_KINDS } from "./registry";
 
@@ -40,6 +41,18 @@ const problemsOf = (spec: unknown) => {
   }
 };
 
+/** No word is cut off at an edge. Its width is a guess, a little generous: this runs without a browser. */
+function wordsFit({ frames, width, height }: BuiltSketch) {
+  for (const frame of frames)
+    for (const el of frame.els) {
+      if (el.type !== "text") continue;
+      const long = Array.from(el.text).reduce((sum, c) => sum + (/[가-힣]/.test(c) ? 1 : 0.5), 0) * el.size * 1.15;
+      const left = el.anchor === "start" ? el.x : el.x - (el.anchor === "end" ? long : long / 2);
+      const [top, bottom] = [el.y - el.size / 2, el.y + reach(el.size)]; // letters reach less far up than down
+      expect(left >= 0 && left + long <= width && top >= 0 && bottom <= height, `${frame.title}: "${el.text}" ${Math.round(left)}..${Math.round(left + long)} × ${Math.round(top)}..${Math.round(bottom)} in ${width} × ${height}`).toBe(true);
+    }
+}
+
 describe.each(ALL.map((spec) => [nameOf(spec), spec] as const))("%s", (_, spec) => {
   it("passes its own check and draws the same picture every time", () => {
     expect(problemsOf(spec)).toEqual([]);
@@ -50,14 +63,12 @@ describe.each(ALL.map((spec) => [nameOf(spec), spec] as const))("%s", (_, spec) 
     for (const screen of SCREENS) {
       const { frames, width, height } = buildWikiSketch(spec, screen);
       expect(frames.length).toBeGreaterThan(1);
+      wordsFit({ frames, width, height, controls: {} });
       for (const frame of frames) {
         expect(frame.title.trim() && frame.note.trim()).toBeTruthy();
         expect(frame.els.length).toBeGreaterThan(0);
         expect(new Set(frame.els.map((el) => el.id)).size).toBe(frame.els.length);
-        for (const el of frame.els) {
-          const inside = el.x >= 0 && el.x <= width && el.y >= 0 && el.y <= height;
-          expect(inside, `${frame.title}: ${el.id} at ${el.x},${el.y}`).toBe(true);
-        }
+        for (const el of frame.els) expect(el.x >= 0 && el.x <= width && el.y >= 0 && el.y <= height, `${frame.title}: ${el.id} at ${el.x},${el.y}`).toBe(true);
       }
     }
   });
@@ -87,6 +98,18 @@ describe.each(ALL.map((spec) => [nameOf(spec), spec] as const))("%s", (_, spec) 
     const summary = ({ frames }: BuiltSketch) => frames.map((f) => [f.title, f.state, f.guess?.answer.join(", ")].filter(Boolean).join(" | "));
     const hash = (lang: WikiLang) => createHash("sha256").update(JSON.stringify([false, true].map((narrow) => buildWikiSketch(spec, { lang, narrow })))).digest("hex").slice(0, 12);
     expect({ steps: summary(buildWikiSketch(spec, { lang: "ko", narrow: false })), drawing: { ko: hash("ko"), en: hash("en") } }).toMatchSnapshot();
+  });
+});
+
+describe("words at the edge of a picture are not cut off", () => {
+  it("lo and hi on the same cell, one under the other", () => {
+    for (const target of [2, 38, 3, 40]) for (const screen of SCREENS) wordsFit(buildWikiSketch({ kind: "array", algorithm: "binary-search", values: [2, 5, 8, 12, 16, 23, 38], target }, screen));
+  });
+
+  it("the start of a graph in any corner", () => {
+    const nodes = [["A", 0, 0], ["B", 1, 0], ["C", 2, 0], ["D", 0, 1], ["E", 1, 1], ["F", 2, 1], ["G", 0, 2], ["H", 1, 2], ["I", 2, 2]].map(([id, x, y]) => ({ id: String(id), x: Number(x), y: Number(y) }));
+    const edges: Array<[string, string]> = [["A", "B"], ["B", "C"], ["C", "F"], ["F", "E"], ["E", "D"], ["D", "G"], ["G", "H"], ["H", "I"]];
+    for (const { id: start } of nodes) for (const screen of SCREENS) wordsFit(buildWikiSketch({ kind: "graph", algorithm: "bfs", nodes, edges, start }, screen));
   });
 });
 

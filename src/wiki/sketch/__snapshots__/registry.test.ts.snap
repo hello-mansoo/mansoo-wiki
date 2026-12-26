@@ -3,8 +3,8 @@
 exports[`array binary-search > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "8ec4ca1f8ec5",
-    "ko": "ee7d3a5d1518",
+    "en": "ddbde7279a20",
+    "ko": "72323fca4e33",
   },
   "steps": [
     "출발 | lo=0 hi=6 | 3",
@@ -60,8 +60,8 @@ exports[`frames > keeps its steps and its drawing 1`] = `
 exports[`graph bfs > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "7b0818486ed4",
-    "ko": "bbac99002d2b",
+    "en": "e1b5dc16aed4",
+    "ko": "9bb60e975be8",
   },
   "steps": [
     "출발 | 줄: [A]   거리표: {A: 0} | B, C",
@@ -76,8 +76,8 @@ exports[`graph bfs > keeps its steps and its drawing 1`] = `
 exports[`graph dfs > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "96db821b90fc",
-    "ko": "7a808f06c402",
+    "en": "67aef77c90c8",
+    "ko": "9a99cc4648b9",
   },
   "steps": [
     "A 들어감 | 지금 경로: [A]   방문 순서: A | B",
@@ -95,8 +95,8 @@ exports[`graph dfs > keeps its steps and its drawing 1`] = `
 exports[`graph dijkstra > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "ce96c3deb2b1",
-    "ko": "ff7f3b065e50",
+    "en": "4722fe6c44e8",
+    "ko": "76e2d818b7f3",
   },
   "steps": [
     "출발 | 확정: []   후보: {A: 0} | A",

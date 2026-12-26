@@ -1,5 +1,5 @@
 // `kind: "graph"`: an algorithm running on dots and lines.
-import { entryOf, ID, namesOf, num } from "../helpers.ts";
+import { entryOf, heightFor, ID, namesOf, num } from "../helpers.ts";
 import type { SketchKind } from "../model.ts";
 import { bfs } from "./bfs.ts";
 import { graphBoard, type GraphAlgorithm, type GraphInput } from "./board.ts";
@@ -41,6 +41,7 @@ export const graph: SketchKind<GraphSpec> = {
   build(spec, options) {
     const algorithm: GraphAlgorithm = GRAPH_ALGORITHMS[spec.algorithm];
     const { board, width, height } = graphBoard(spec, algorithm.weighted, options);
-    return { width, height, frames: algorithm.run(board), controls: { starts: board.ids, start: board.start } };
+    const frames = algorithm.run(board);
+    return { width, height: heightFor(frames, height), frames, controls: { starts: board.ids, start: board.start } };
   },
 };
