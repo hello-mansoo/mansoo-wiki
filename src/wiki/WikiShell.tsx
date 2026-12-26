@@ -103,7 +103,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
           <AlpacaMark size={30} />
           <span>{SITE.name}</span>
         </WikiLink>
-        <UiScaleControl />
+        <UiScaleControl words={w} />
       </header>
       <main className="wiki" aria-label={SITE.name} data-wiki-font={view.font}>
         <FloatingToolbar label={w.tools} className="wiki-fab">

@@ -1,0 +1,109 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`array binary-search > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "8ec4ca1f8ec5",
+    "ko": "ee7d3a5d1518",
+  },
+  "steps": [
+    "출발 | lo=0 hi=6 | 3",
+    "mid = 3 | lo=4 hi=6 | 5",
+    "mid = 5 | lo=4 mid=5 hi=6",
+  ],
+}
+`;
+
+exports[`array insertion-sort > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "c7cb89f6c468",
+    "ko": "f2201b258a2f",
+  },
+  "steps": [
+    "출발 | [5, 2, 4, 1] | 0",
+    "2 넣기 | [2, 5, 4, 1] | 1",
+    "4 넣기 | [2, 4, 5, 1] | 0",
+    "1 넣기 | [1, 2, 4, 5]",
+  ],
+}
+`;
+
+exports[`array two-pointers > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "a78c88a15da8",
+    "ko": "c9d4fc893057",
+  },
+  "steps": [
+    "출발 | L=0 R=4 | R이 왼쪽으로",
+    "합 10 | L=0 R=3 | L이 오른쪽으로",
+    "합 7 | L=1 R=3 | 찾음",
+    "합 9 | L=1 R=3",
+  ],
+}
+`;
+
+exports[`frames > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "66d5ccca8c66",
+    "ko": "66d5ccca8c66",
+  },
+  "steps": [
+    "A | B",
+    "B",
+  ],
+}
+`;
+
+exports[`graph bfs > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "7b0818486ed4",
+    "ko": "bbac99002d2b",
+  },
+  "steps": [
+    "출발 | 줄: [A]   거리표: {A: 0} | B, C",
+    "A 꺼냄 | 줄: [B, C]   거리표: {A: 0, B: 1, C: 1} | D",
+    "B 꺼냄 | 줄: [C, D]   거리표: {A: 0, B: 1, C: 1, D: 2} | 없음",
+    "C 꺼냄 | 줄: [D]   거리표: {A: 0, B: 1, C: 1, D: 2} | 없음",
+    "D 꺼냄 | 줄: []   거리표: {A: 0, B: 1, C: 1, D: 2}",
+  ],
+}
+`;
+
+exports[`graph dfs > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "96db821b90fc",
+    "ko": "7a808f06c402",
+  },
+  "steps": [
+    "A 들어감 | 지금 경로: [A]   방문 순서: A | B",
+    "B 들어감 | 지금 경로: [A → B]   방문 순서: A, B | D",
+    "D 들어감 | 지금 경로: [A → B → D]   방문 순서: A, B, D | 되돌아가기",
+    "D에서 돌아옴 | 지금 경로: [A → B]   방문 순서: A, B, D | 되돌아가기",
+    "B에서 돌아옴 | 지금 경로: [A]   방문 순서: A, B, D | C",
+    "C 들어감 | 지금 경로: [A → C]   방문 순서: A, B, D, C | 되돌아가기",
+    "C에서 돌아옴 | 지금 경로: [A]   방문 순서: A, B, D, C | 되돌아가기",
+    "A에서 돌아옴 | 지금 경로: []   방문 순서: A, B, D, C",
+  ],
+}
+`;
+
+exports[`graph dijkstra > keeps its steps and its drawing 1`] = `
+{
+  "drawing": {
+    "en": "ce96c3deb2b1",
+    "ko": "ff7f3b065e50",
+  },
+  "steps": [
+    "출발 | 확정: []   후보: {A: 0} | A",
+    "A 확정 | 확정: [A]   후보: {C: 1, B: 4} | C",
+    "C 확정 | 확정: [A, C]   후보: {B: 3, D: 9} | B",
+    "B 확정 | 확정: [A, C, B]   후보: {D: 8} | D",
+    "D 확정 | 확정: [A, C, B, D]   후보: {}",
+  ],
+}
+`;

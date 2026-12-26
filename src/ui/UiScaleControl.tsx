@@ -1,5 +1,4 @@
 import { useRef, useState, useSyncExternalStore } from "react";
-import { useWikiWords } from "@/wiki/wikiWords";
 import { Popover } from "./Popover";
 import { Stepper } from "./Settings";
 import { getUiScaleState, setUiScale, stepUiScale, subscribeUiScale } from "./uiScale";
@@ -9,9 +8,13 @@ export function useUiScale() {
   return useSyncExternalStore(subscribeUiScale, getUiScaleState, () => first);
 }
 
+export type UiScaleWords = {
+  sheet: { textSize: string; smaller: string; larger: string };
+  scale: { size: (percent: string) => string; close: string; device: string; reset: string };
+};
+
 /** Top bar "가" button: A− / A+ for every screen, remembered on this device only. */
-export function UiScaleControl() {
-  const words = useWikiWords();
+export function UiScaleControl({ words }: { words: UiScaleWords }) {
   const { sheet } = words;
   const anchor = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);

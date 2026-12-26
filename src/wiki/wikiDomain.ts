@@ -1,6 +1,6 @@
 // Wiki rules shared by the content build and the screen. No React, no DOM, no Node APIs.
 // A page file is a JSON front matter between two `---` lines, then GitHub-flavoured Markdown with `:::` blocks.
-import { parseWikiSketch, WikiSketchError } from "./wikiSketch.ts";
+import { blockRule, type WikiBlockName } from "./blocks/rules.ts";
 
 export const WIKI_PAGE_KINDS = ["concept", "problem", "case", "note"] as const;
 export type WikiPageKind = (typeof WIKI_PAGE_KINDS)[number];
@@ -11,15 +11,6 @@ export type WikiLinkKind = (typeof WIKI_LINK_KINDS)[number];
 
 export const WIKI_SOURCE_KINDS = ["book", "official", "paper", "data", "article", "course"] as const;
 export type WikiSourceKind = (typeof WIKI_SOURCE_KINDS)[number];
-
-/**
- * Blocks a page may use; anything else is rejected on import so the screen never meets an unknown block.
- * `sketch` holds one hand-drawn step picture (a ```json spec, wikiSketch.ts); `fold` is a folded box whose first bold
- * line is its label, e.g. "**JavaScript를 안다면**".
- */
-export const WIKI_BLOCKS = ["steps", "step", "predict", "check", "compare", "col", "why", "edge", "assume", "sketch", "fold"] as const;
-export type WikiBlockName = (typeof WIKI_BLOCKS)[number];
-const BLOCK_PARENT: Partial<Record<WikiBlockName, WikiBlockName>> = { step: "steps", col: "compare", predict: "step" };
 
 export const WIKI_SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
 export const WIKI_BODY_MAX = 200_000;
@@ -179,8 +170,9 @@ export function parseWikiBlocks(body: string): WikiNode[] {
       }
       return;
     }
-    if (!WIKI_BLOCKS.includes(name)) problems.push(`${index + 1}행: 모르는 블록 ${name}`);
-    const parent = BLOCK_PARENT[name];
+    const rule = blockRule(name);
+    if (!rule) problems.push(`${index + 1}행: 모르는 블록 ${name}`);
+    const parent = rule?.inside;
     if (parent && stack[stack.length - 1]?.name !== parent) problems.push(`${index + 1}행: ${name} 블록은 ${parent} 안에만`);
     stack.push({ name, children: [] });
   });
@@ -191,7 +183,7 @@ export function parseWikiBlocks(body: string): WikiNode[] {
   return root;
 }
 
-/** The JSON source inside a `::: sketch` block. */
+/** The JSON source inside a picture block such as `::: sketch`. */
 export function wikiSketchSource(node: Extract<WikiNode, { kind: "block" }>) {
   return node.children.map((c) => (c.kind === "markdown" ? c.text : "")).join("\n");
 }
@@ -200,18 +192,14 @@ export function wikiSketchSource(node: Extract<WikiNode, { kind: "block" }>) {
 export function validateWikiBody(body: string) {
   if (body.length > WIKI_BODY_MAX) throw new WikiFormatError([`본문이 ${WIKI_BODY_MAX.toLocaleString()}자를 넘습니다`]);
   const problems: string[] = [];
-  let sketches = 0;
+  let pictures = 0;
   const walk = (nodes: WikiNode[]) => {
     for (const node of nodes) {
       if (node.kind !== "block") continue;
-      if (node.name === "sketch") {
-        sketches += 1;
-        try {
-          parseWikiSketch(wikiSketchSource(node));
-        } catch (error) {
-          if (error instanceof WikiSketchError) problems.push(...error.problems.map((p) => `그림 ${sketches}: ${p}`));
-          else throw error;
-        }
+      const { picture } = blockRule(node.name)!;
+      if (picture) {
+        pictures += 1;
+        problems.push(...picture(wikiSketchSource(node)).map((p) => `그림 ${pictures}: ${p}`));
       } else walk(node.children);
     }
   };

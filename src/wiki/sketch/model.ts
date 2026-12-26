@@ -1,0 +1,41 @@
+// What every picture is made of, whichever kind or algorithm drew it.
+
+export type WikiLang = "ko" | "en";
+export type SketchTone = "ink" | "blue" | "red" | "yellow" | "gray" | "done" | "mute";
+export const TONES: readonly SketchTone[] = ["ink", "blue", "red", "yellow", "gray", "done", "mute"];
+
+/** One drawn thing. `id` keeps it the same thing across steps; a new id (or a new look) is drawn in with a pen stroke. */
+export type SketchEl =
+  | { id: string; type: "circle"; x: number; y: number; d: number; tone: SketchTone; fill?: "hachure" | "solid"; stroke?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: "ellipse"; x: number; y: number; w: number; h: number; tone: SketchTone; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: "rect"; x: number; y: number; w: number; h: number; tone: SketchTone; fill?: "hachure" | "solid"; stroke?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: "line"; x: number; y: number; x2: number; y2: number; tone: SketchTone; arrow?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: "text"; x: number; y: number; text: string; size: number; tone: SketchTone; anchor?: "start" | "middle" | "end"; layer?: Layer; order?: number };
+type Layer = "under" | "mid" | "top";
+
+export type SketchGuess = { ask: string; choices: string[]; answer: string[]; multi: boolean };
+/** `note` may use **bold** (red) and ==mark== (highlighter). */
+export type SketchFrame = { els: SketchEl[]; note: string; title: string; state?: string; guess?: SketchGuess };
+export type SketchControls = { starts?: string[]; start?: string; values?: number[]; target?: number | null };
+export type BuiltSketch = { width: number; height: number; frames: SketchFrame[]; controls: SketchControls };
+
+/** What the reader (or the width of the page) asks for on top of the spec. */
+export type SketchOptions = { lang: WikiLang; narrow: boolean; start?: string; values?: number[]; target?: number };
+
+/**
+ * A kind of picture. The `kind` of a spec picks one of these (registry.ts). `check` adds one line per problem and never
+ * throws; `build` may assume the spec passed it.
+ */
+export interface SketchKind<Spec> {
+  check(spec: Record<string, unknown>, problems: string[]): void;
+  build(spec: Spec, options: SketchOptions): BuiltSketch;
+}
+
+export class WikiSketchError extends Error {
+  readonly problems: string[];
+  constructor(problems: string[]) {
+    super(problems.join("; "));
+    this.problems = problems;
+    this.name = "WikiSketchError";
+  }
+}

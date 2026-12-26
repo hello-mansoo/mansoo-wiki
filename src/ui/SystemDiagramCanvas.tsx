@@ -1,9 +1,9 @@
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { WIKI_WORDS } from "@/wiki/wikiWords";
 import { systemDiagramBounds, type SystemDiagram, type SystemNode } from "./systemDiagram";
 import { layoutPx, layoutRect } from "./uiScale";
 
+export type DiagramWords = { title: string; zoom: string; zoomIn: string; zoomOut: string; fit: string; hint: string };
 type View = { x: number; y: number; k: number };
 const MIN_K = 0.1;
 const MAX_K = 3;
@@ -67,7 +67,7 @@ function diagramEdges(diagram: SystemDiagram) {
  * layer, both inside one transformed surface. Wheel = zoom at cursor, drag = pan, two fingers = pinch, buttons
  * for keyboard/mobile. No library; mobile Safari safe (no foreignObject).
  */
-export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram; words: (typeof WIKI_WORDS)["ko"]["diagram"] }) {
+export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram; words: DiagramWords }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const bounds = useMemo(() => systemDiagramBounds(diagram), [diagram]);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });

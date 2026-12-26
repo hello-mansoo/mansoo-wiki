@@ -9,7 +9,8 @@ Thank you for helping. Small, focused changes are the easiest to accept. For any
 3. **Do not break saved records.** Readers have notes under the current storage keys. See [what the browser keeps](docs/ARCHITECTURE.md#what-the-browser-keeps).
 4. **Nothing secret in git.** No keys, no `.env.local`, no `content.private.mjs`, no personal details in examples or screenshots.
 5. **Use what is there.** Look in `src/ui/` and `src/styles/tokens.css` before adding a component, colour or size.
-6. **New dependencies need a reason.** Say in the pull request what it saves and what it costs the reader to download.
+6. **Dependencies point one way.** `app` uses `wiki`, `wiki` uses the shared folders, never back. Lint checks it.
+7. **New dependencies need a reason.** Say in the pull request what it saves and what it costs the reader to download.
 
 ## Workflow
 
@@ -27,62 +28,19 @@ flowchart LR
 
 ## Changing a document
 
-Documents are written in a private wiki and copied here, and the next copy **replaces all of `content/`**. Your pull request is still welcome: a maintainer carries an accepted change back to the source so it is not lost.
+[Writing a page](docs/WRITING.md) explains the files, the blocks and the figures.
 
-A page is two files: `content/pages/<topic>/<page>.md` (Korean, with all the details) and `<page>.en.md` (English, title and summary only at the top).
+Documents here are copied from a private wiki, and the next copy **replaces all of `content/`**. Your pull request is still welcome: a maintainer carries an accepted change back to the source so it is not lost.
 
-````markdown
----
-{
-  "title": "너비 우선 탐색",
-  "titleEn": "Breadth-First Search (BFS)",
-  "summary": "가까운 곳부터 한 겹씩 둘러보는 방법이에요",
-  "kind": "concept",
-  "difficulty": 2,
-  "tags": ["graph", "queue"],
-  "links": [
-    {"to": "algorithms/queue-deque", "kind": "builds_on", "reason": "One sentence on why they are connected."}
-  ],
-  "sources": [
-    {"title": "…", "url": "https://…", "publisher": "…", "kind": "official", "accessed": "2026-12-21"}
-  ]
-}
----
-## 왜 필요해요?
-…
-````
+## Changing the code
 
-| Field | Allowed values |
-|---|---|
-| `kind` | `concept` `problem` `case` `note` |
-| `difficulty` | `1` `2` `3` |
-| link `kind` | `builds_on` `then` `applies` `contrasts` `related` |
-| source `kind` | `book` `official` `paper` `data` `article` `course` |
+Read [layers](docs/ARCHITECTURE.md#layers) and [how it grows](docs/ARCHITECTURE.md#how-it-grows) first. A new block, algorithm or kind of figure is one new file and one line in a registry, and the types and tests tell you what is still missing.
 
-A new page also needs its address in `content/catalog.json`, in the section where it belongs. Link to other pages as `/wiki/<topic>/<page>`.
+**Tidying up without changing behaviour?** Then the output must stay the same:
 
-### Blocks
-
-Blocks open with `::: name` and close with `:::`.
-
-| Block | For |
-|---|---|
-| `sketch` | A step-by-step figure, written as JSON |
-| `check` | A question with its answer |
-| `compare` with `col` inside | Two things side by side |
-| `why` · `edge` · `assume` | The reason · where it breaks · what is taken for granted |
-| `fold` | Extra detail, folded; the first bold line is its label |
-| `steps` with `step` inside | A worked procedure; `predict` inside a step asks before it tells |
-
-The build stops at an unknown block, a broken figure or a link to a missing page, and lists every problem. Its messages are in Korean for now.
-
-### Writing
-
-- Follow the [page order](docs/DESIGN.md#how-a-page-teaches): why, names, start, steps, reason, limits, comparison, check.
-- Give the official term before an analogy.
-- Run every example and paste the real result.
-- Cite a source for each fact that could be wrong, with the date you checked it.
-- Write in your own words. Do not paste text, problem statements or figures from books and paid courses.
+- `npm test` passes without updating a snapshot. The snapshots hold the steps and the drawing of every built-in figure.
+- `npm run content:build` before and after writes the same `public/data/` and `src/generated/`.
+- Keep it in its own pull request, apart from any change a reader can see.
 
 ## For maintainers
 

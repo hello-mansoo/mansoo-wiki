@@ -8,6 +8,7 @@
   A public wiki that explains one idea at a time, step by step.<br>
   <a href="https://wiki.teddy-kim.com">Open the site</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/WRITING.md">Writing a page</a> ·
   <a href="docs/DESIGN.md">Design</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -20,7 +21,29 @@ Most notes tell you *what* the answer is. These pages show *how it gets there*: 
 
 - **For readers.** 300+ pages on computer science, economics, finance and more, each in Korean and English. No account.
 - **Yours stays yours.** What you mark as understood, your comments and your notes are saved in your own browser and never sent to a server.
-- **Small on purpose.** No database and no login. The documents are files in this repository.
+- **Small on purpose.** No database and no login. The documents are Markdown files in this repository.
+
+## Make your own
+
+The documents live next to the code. So you can fork this, ask an AI coding assistant for a page, and publish it by pushing. There is nothing else to set up.
+
+```mermaid
+flowchart LR
+  ask["<b>Ask</b><br/>Write a page about…"] --> files["<b>Files</b><br/>content/…/*.md"]
+  files --> check["<b>Check</b><br/>npm run content:build"]
+  check -->|a figure, link or block is broken| files
+  check --> push["<b>Push</b><br/>your host builds the site"]
+```
+
+1. **Fork and run it.** `npm install`, then `npm run dev`. You need Node 24 or newer.
+2. **Ask for a page.** Claude Code, Codex and Cursor find the house rules in [AGENTS.md](AGENTS.md), so a short request works:
+   > Write a page about TCP's three-way handshake in the network topic, in Korean and English, with a step figure. Then run the content build and fix what it reports.
+3. **Read it yourself.** The build finds broken pages, not wrong facts.
+4. **Push.** On [Vercel](https://vercel.com/new), importing the fork is enough. No settings are required.
+
+**Starting from an empty wiki?** Replace what is in `content/` with your own `catalog.json`, one topic and one page: [Writing a page](docs/WRITING.md) shows the files. Then change the name in `src/lib/site.ts` and the character in `src/alpaca/draw.ts`, and run `npm run images`. The browser tests in `tests/` open pages of this wiki, so point them at yours. The documents and the alpaca here are not covered by the MIT licence ([details](#licence-and-credits)).
+
+**Want to improve this one instead?** Pull requests are welcome, for a typo as much as for a feature. See [Contributing](#contributing).
 
 ## What you can do on it
 
@@ -49,6 +72,18 @@ Every page is built ahead of time. Only search and PDF run on a server, and the 
 
 **Stack:** Next.js (App Router) · React · TypeScript · plain CSS · Vitest · Playwright · Vercel
 
+## Built to grow
+
+What changes often has one place to add to. Everything else about it follows, and a forgotten step does not compile.
+
+| To add | You write |
+|---|---|
+| A page, a topic, or a step figure on any subject | Files in `content/`. No code |
+| An algorithm that computes its own figure | One file and one line in a registry |
+| A new kind of block or figure | One rule, one view, one line in a registry |
+
+Folders depend on each other in one direction, `app` → `wiki` → `ui` → `lib`, and lint keeps it that way. [How it grows](docs/ARCHITECTURE.md#how-it-grows) has the details, and what is fixed on purpose.
+
 ## Run it
 
 You need Node 24 or newer.
@@ -60,6 +95,7 @@ npm run dev        # http://localhost:3000
 
 | Command | What it does |
 |---|---|
+| `npm run content:build` | Checks every page and lists all problems. Runs by itself before `dev` and `build` |
 | `npm run verify` | Content check, lint, types, unit tests and a production build. Run it before every pull request |
 | `npm run test:e2e` | Real browsers: desktop, an Android phone and Safari's engine. First time: `npx playwright install chromium webkit` |
 | `npm run images` | Redraws the favicon, app icons and share image from the alpaca |
@@ -72,7 +108,9 @@ No environment variables are needed to run it. The optional ones are listed in [
 content/          The documents: catalog.json, topics/, pages/<topic>/<page>.md and .en.md
 scripts/          Content build, content pull, image drawing
 src/app/          Routes
-src/wiki/         The wiki itself: article, figures, search, journal, offline, PDF
+src/wiki/         The wiki itself: article, search, journal, offline, PDF
+  blocks/         The ::: blocks a page can use, one file each
+  sketch/         The figures, one file per kind and algorithm
 src/ui/           Shared parts: sheet, popover, segmented control, settings rows
 src/styles/       Design tokens and CSS
 src/alpaca/       The character, drawn once as SVG
@@ -81,7 +119,7 @@ tests/            Browser tests (unit tests sit next to the code)
 
 ## Contributing
 
-Found a mistake, or want to improve something? Start with [CONTRIBUTING.md](CONTRIBUTING.md). Three things matter most:
+Found a mistake, or want to improve something? Start with [CONTRIBUTING.md](CONTRIBUTING.md). AI assistants read [AGENTS.md](AGENTS.md). Three things matter most:
 
 1. **Korean and English change together**, in documents and on screen.
 2. **Reader data never leaves the browser.**

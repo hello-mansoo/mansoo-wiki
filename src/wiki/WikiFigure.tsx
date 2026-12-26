@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { drawSketchFrame, type SketchStyle } from "./sketchDraw";
-import { buildWikiSketch, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "./wikiSketch";
+import { ARRAY_ALGORITHMS, buildWikiSketch, canRunOn, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "./wikiSketch";
 
 /** Words of the picture's own controls, in the page's language (not the screen's). */
 const WORDS = {
@@ -255,7 +255,7 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
     const list = draft.values.split(/[,\s]+/).filter(Boolean).map(Number);
     const ok = list.length >= 2 && list.length <= 10 && list.every((v) => Number.isInteger(v) && Math.abs(v) <= 999);
     if (!ok) return setDraft((d) => ({ ...d, error: w.badValues }));
-    if (spec.kind === "array" && spec.algorithm !== "insertion-sort" && list.some((v, i) => i > 0 && v < list[i - 1])) return setDraft((d) => ({ ...d, error: w.sorted }));
+    if (spec.kind === "array" && !canRunOn(ARRAY_ALGORITHMS[spec.algorithm], list)) return setDraft((d) => ({ ...d, error: w.sorted }));
     const t = Number(draft.target);
     setDraft((d) => ({ ...d, error: "" }));
     mode.current = "fresh";
