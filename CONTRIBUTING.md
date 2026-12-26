@@ -30,7 +30,7 @@ flowchart LR
 
 [Writing a page](docs/WRITING.md) explains the files, the blocks and the figures.
 
-Documents here are copied from a private wiki, and the next copy **replaces all of `content/`**. Your pull request is still welcome: a maintainer carries an accepted change back to the source so it is not lost.
+Documents here are copied from a private wiki now and then. An accepted change is kept when that happens, and a maintainer carries it back to the source.
 
 ## Changing the code
 
@@ -58,5 +58,14 @@ This reads the private wiki without changing it. It needs two files that git ign
 | `content.private.mjs` | Pages to hold back and sentences to reword | `content.private.example.mjs` |
 
 The pull refuses to run without either file, and writes nothing if a private word is left. Read `git diff content/` before you commit.
+
+`content/.pulled.json` remembers what the last pull brought, so a pull knows who changed what. Commit it with the documents.
+
+| A file changed | The pull |
+|---|---|
+| only at the source | Updates it |
+| only here | Keeps it, and lists it so you can carry it to the source |
+| in both places, on different lines | Joins the two, and lists it |
+| in both places, on the same lines | Writes nothing and says which file. Carry the change to the source, then name the file: `npm run content:pull -- pages/<topic>/<page>.md` |
 
 **Review with extra care:** `public/sw.js`, `src/lib/storageKeys.ts`, `src/lib/bootScript.ts`, the headers in `next.config.ts`, and anything that adds an outside request.
