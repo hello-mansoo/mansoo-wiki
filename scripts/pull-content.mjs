@@ -3,12 +3,13 @@
 // Copies the wiki from the private database (one read-only transaction) into content/, leaving out what
 // content.private.mjs holds back. Private text never reaches this repository: exclusions and rewrites run before
 // anything is written, and a leftover private word stops the pull with nothing written.
+// A change contributed here is kept (merge-content.mjs). `npm run content:pull -- <file>` takes the source for that file.
 // .env.local: WIKI_DB_COMMAND = the shell command that runs psql on stdin; PRIVATE_WORDS = extra words, comma separated.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { blobId, blobText, planPull } from './merge-content.mjs';
 import { publish } from './publish.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,15 +51,34 @@ if (raw.assets > 0) {
 
 const { files, report } = publish(raw, rules, (process.env.PRIVATE_WORDS ?? '').split(',').map((w) => w.trim()).filter(Boolean));
 
-// Written beside the old copy first, then swapped in, so a stop halfway leaves content/ as it was.
-const staging = mkdtempSync(path.join(tmpdir(), 'wiki-content-'));
-for (const [name, text] of files) {
-  const file = path.join(staging, name);
+const target = path.join(root, 'content');
+const here = new Map();
+if (existsSync(target))
+  for (const entry of readdirSync(target, { recursive: true, withFileTypes: true }))
+    if (entry.isFile() && !entry.name.startsWith('.')) {
+      const file = path.join(entry.parentPath, entry.name);
+      here.set(path.relative(target, file).split(path.sep).join('/'), readFileSync(file, 'utf8'));
+    }
+const memory = path.join(target, '.pulled.json');
+const pulled = existsSync(memory) ? JSON.parse(readFileSync(memory, 'utf8')) : {};
+const useSource = new Set(process.argv.slice(2).filter((name) => !name.startsWith('-')).map((name) => name.replace(/^content\//, '')));
+
+const plan = planPull({ pulled, here, source: files, useSource, baseText: (id) => blobText(id, root) });
+if (plan.clashes.length) {
+  console.error(`여기와 원본에서 같은 곳이 함께 바뀌어서 멈췄어요. 아무것도 쓰지 않았어요.\n${plan.clashes.map((name) => `  content/${name}`).join('\n')}`);
+  console.error(`여기서 바뀐 내용을 원본에 옮긴 뒤, 원본을 쓸 파일을 적어 다시 돌려 주세요.\n  npm run content:pull -- ${plan.clashes.join(' ')}`);
+  process.exit(1);
+}
+for (const name of plan.remove) rmSync(path.join(target, name));
+for (const [name, text] of plan.write) {
+  const file = path.join(target, name);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, text);
 }
-const target = path.join(root, 'content');
-if (existsSync(target)) rmSync(target, { recursive: true });
-cpSync(staging, target, { recursive: true });
-rmSync(staging, { recursive: true });
+// Last, so a stop halfway is finished by the next pull.
+mkdirSync(target, { recursive: true });
+writeFileSync(memory, `${JSON.stringify(Object.fromEntries([...files].map(([name, text]) => [name, blobId(text)]).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1)}\n`);
 console.log(report.join('\n'));
+console.log(`파일 ${plan.write.size}개를 쓰고 ${plan.remove.length}개를 지웠어요.`);
+const waiting = [...plan.kept, ...plan.merged].sort();
+if (waiting.length) console.log(`여기서 바뀐 ${waiting.length}개는 지켰어요. 원본에도 옮겨 주세요.\n${waiting.map((name) => `  content/${name}`).join('\n')}`);
