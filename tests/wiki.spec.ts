@@ -1,5 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { READING_FONTS } from '../src/lib/readingFonts.ts';
 import { widthOf } from '../src/wiki/sketch/helpers.ts';
 
@@ -307,6 +309,32 @@ for (const [who, { locale, keep }] of Object.entries(READERS))
     }
     await context.close();
   });
+
+// A page is painted while it is still coming in. Cut between the picture and the word of a button, one would push the other.
+test('a page that comes in two pieces is shown when it is whole @phone', async ({ page, baseURL }) => {
+  const slow = createServer(async (request, response) => {
+    const answer = await fetch(baseURL + request.url!, { headers: { 'accept-language': 'ko-KR' } });
+    const body = Buffer.from(await answer.arrayBuffer());
+    response.writeHead(answer.status, { 'content-type': answer.headers.get('content-type') ?? '' });
+    const cut = body.indexOf('<span>메모</span>');
+    if (request.url === '/cs/process-thread') {
+      response.write(body.subarray(0, cut));
+      await new Promise((done) => setTimeout(done, 600));
+      response.end(body.subarray(cut));
+    } else response.end(body);
+  });
+  await new Promise<void>((done) => slow.listen(0, done));
+  await page.addInitScript(() => {
+    const moved: string[] = [];
+    Object.assign(window, { moved });
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => moved.push(JSON.stringify(e)))).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(`http://localhost:${(slow.address() as AddressInfo).port}/cs/process-thread`);
+  await expect(page.locator('.wiki-bar').getByText('메모')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
+  slow.closeAllConnections();
+  slow.close();
+});
 
 test('a page comes in the language of the cookie, else of the browser, and an English file has no address of its own', async ({ request }) => {
   const title = async (path: string, headers: Record<string, string>) => (await (await request.get(path, { headers })).text()).match(/<title>([^<]*)/)?.[1];

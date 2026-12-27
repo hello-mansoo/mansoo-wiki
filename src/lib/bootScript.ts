@@ -13,6 +13,9 @@ export const FONT_EVENT = 'wiki:font';
  * page was written in `served`; a reader of the other language is remembered in a cookie, so the next page comes right
  * from the server (next.config.ts), and this one waits, blank, for the moment it takes to change.
  *
+ * A page is shown once all of it is here. A browser paints what has come so far, and on a slow connection the article would
+ * jump aside when the column beside it arrives.
+ *
  * A font is fetched only when chosen: for the text, or for the words in handwritten figures. The page waits for it, but not
  * long: what comes late is used from the next page on, because lines that break anew under the reader's eyes are worse than
  * one page in the usual font.
@@ -34,6 +37,7 @@ setTimeout(show,1500,true);
 Promise.all(all).then(function(){d.offsetHeight;return document.fonts.ready}).then(function(){show()})}
 addEventListener('${FONT_EVENT}',font);
 d.lang='${served}';
+wait('page',4000);parsed.then(function(){d.removeAttribute('data-wait-page')});
 try{
 var v=read('${KEYS.view}'),lang=v.lang||(/^ko\\b/i.test(navigator.language)?'ko':'en');
 if(lang!=='${served}'){d.lang=lang;document.cookie='${LANG_COOKIE}='+lang+';path=/;max-age=31536000;samesite=lax';wait('lang',4000)}

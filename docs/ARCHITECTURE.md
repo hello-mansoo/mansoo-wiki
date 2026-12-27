@@ -55,6 +55,7 @@ What the first paint shows is what stays. A browser test opens pages with React'
 
 | What could move | How it does not |
 |---|---|
+| A page that arrives in pieces | It is shown once all of its HTML is here, or after four seconds. Otherwise the article is drawn alone, and jumps when the column beside it arrives |
 | Language | Each screen is built twice, in `(ko)/` and `en/`, at one address. `rewrites` in `next.config.ts` picks the file from the cookie, or else from the browser's language. No function runs |
 | Figures | The picture is worked out before it is drawn, words and all. The page holds it laid out for a wide and for a narrow column, and the style sheet shows the one that fits |
 | Text size, reading font | `src/lib/bootScript.ts` settles them before the first paint. A font that takes too long is used from the next page on |
