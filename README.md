@@ -74,15 +74,34 @@ Every page is built ahead of time. Only search and PDF run on a server, and the 
 
 ## Built to grow
 
-What changes often has one place to add to. Everything else about it follows, and the types, a test or the content build name a forgotten step.
+Think of a tower of toy bricks. Each floor (blue) stands on the floors below it and does not know what is above. So a new brick (yellow) snaps on, and nothing underneath has to change.
+
+```mermaid
+flowchart TB
+  b1(["+ a screen"]) -.-> f1
+  f1["<b>Screens</b><br/>home · topic · page · search"] --> f2
+  f2["<b>Frame and pieces</b><br/>toolbar · contents · map · page text"] --> f3
+  b2(["+ a ::: block"]) -.-> f3
+  f3["<b>Blocks</b><br/>question · compare · fold · figure"] --> f4
+  b3(["+ an algorithm or a kind of figure"]) -.-> f4
+  b4(["+ a page or topic, no code"]) -.-> f4
+  f4["<b>Figures and page rules</b><br/>work out every step · check every page"] --> f5
+  b5(["+ a button or a reading font"]) -.-> f5
+  f5["<b>Base</b><br/>buttons · sheets · colours · storage"]
+  classDef floor fill:#e7f0fe,stroke:#1b64da,color:#0f172a
+  classDef brick fill:#fff3c4,stroke:#d69e2e,color:#0f172a
+  class f1,f2,f3,f4,f5 floor
+  class b1,b2,b3,b4,b5 brick
+```
 
 | To add | You write |
 |---|---|
 | A page, a topic, or a step figure on any subject | Files in `content/`. No code |
 | An algorithm that computes its own figure | One file and one line in a registry |
-| A new kind of block or figure | One rule, one view, one line in a registry |
+| A new kind of block or figure | One rule or check, one view, one line in a registry |
+| A screen | One component, and a line in each of the lists that must know it |
 
-Folders depend on each other in one direction, from `app` at the top down to `lib`, and lint keeps it that way. [How it grows](docs/ARCHITECTURE.md#how-it-grows) has the details, and what is fixed on purpose.
+The types, a test or the content build name a step you forgot, and an import that points up the tower is refused. [Layers](docs/ARCHITECTURE.md#layers) shows the same tower with the real folder names, and [How it grows](docs/ARCHITECTURE.md#how-it-grows) says what to write for each brick and what is fixed on purpose.
 
 ## Run it
 
