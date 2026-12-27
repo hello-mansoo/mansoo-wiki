@@ -27,6 +27,11 @@ it.each([
 ])('stops when %s is left in a page', (_, body, words) => {
   expect(() => publish(source(body), rules, words)).toThrow('pages/t/open.md');
 });
+it('a private pattern sees the file name too, so a word can be fine in one place only', () => {
+  const only = { ...rules, PRIVATE_PATTERNS: [/^(?!pages\/t\/).*Acme/] };
+  expect(() => publish(source('Acme'), only)).not.toThrow();
+  expect(() => publish({ ...source('fine'), topics: [{ ...source('').topics[0], overview: 'Acme' }] }, only)).toThrow('topics/t.md');
+});
 it('stops when a rewrite no longer matches', () => {
   expect(() => publish(source('new text'), { ...rules, REWRITES: { 'pages/t/open.md': [{ text: 'old text', to: '' }] } })).toThrow('old text');
 });

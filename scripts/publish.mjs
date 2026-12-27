@@ -112,7 +112,7 @@ export function publish(raw, rules, extraWords = []) {
   const leaks = [];
   for (const [name, text] of files) {
     text.split('\n').forEach((line, index) => {
-      const hit = [...PRIVATE_PATTERNS, ...escaped].find((pattern) => pattern.test(line)) ?? hidden.find((key) => line.includes(key));
+      const hit = [...PRIVATE_PATTERNS, ...escaped].find((pattern) => pattern.test(`${name}: ${line}`)) ?? hidden.find((key) => line.includes(key));
       if (hit) leaks.push(`${name}:${index + 1}  ${hit}`);
     });
   }
