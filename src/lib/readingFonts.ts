@@ -1,6 +1,6 @@
 /**
  * The fonts a reader can choose for the text of a page; `null` is the site's own. To add one: install its @fontsource
- * package, then a line here, a rule beside the others in src/styles/wiki.css, and its name in WIKI_WORDS. The content
+ * package, then a line here, a rule beside the others in src/styles/wiki/parts.css, and its name in WIKI_WORDS. The content
  * build copies the files; they are fetched only by readers who choose the font.
  */
 export const READING_FONTS = {

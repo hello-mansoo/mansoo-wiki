@@ -1,5 +1,6 @@
 // A reader's own record: every "이해했어요" with the line left that day, one note a page, and the pages read last.
-// It lives in this browser's localStorage only. The key of a page is its address, `topic/slug`.
+// It lives in this browser's localStorage only. The key of a page is its address, `topic/slug`. src/lib/bootScript.ts reads
+// the same shape before the first paint, to know which shelves home will have.
 import { createLocalStore } from '@/lib/localStore';
 import { KEYS } from '@/lib/storageKeys';
 

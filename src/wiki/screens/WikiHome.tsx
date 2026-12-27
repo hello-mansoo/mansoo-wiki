@@ -14,9 +14,10 @@ import { useTopicTitle, useWikiLabel } from '../reader/labels';
 import { understoodIn, useUnderstood } from '../reader/understood';
 import { useWikiWords } from '../reader/wikiWords';
 
+// A new shelf also needs its name in src/lib/bootScript.ts, which says before the first paint whether it will have anything.
 type ShelfProps = { name: 'recent' | 'again' | 'noted'; title: string; hint?: string; items: Array<{ id: string; meta?: string }> };
 
-/** What it holds is known only in the browser. Its place is kept from the first paint, so the topics below never move (bootScript.ts). */
+/** What it holds is known only in the browser. Its place is kept from the first paint, so the topics below never move. */
 function Shelf({ name, title, hint, items }: ShelfProps) {
   const L = useWikiLabel();
   const hydrated = useHydrated();

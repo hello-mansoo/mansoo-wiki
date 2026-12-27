@@ -3,11 +3,10 @@ import { useEffect, useState } from 'react';
 import { AlpacaLost } from '@/alpaca/Alpaca';
 import { useHydrated } from '@/lib/localStore';
 import { findPage } from '../reader/tree';
+import { FIXED_SCREENS } from './fixedScreens';
 import { WikiArticle } from './WikiArticle';
-import { WikiHome } from './WikiHome';
 import { WikiMissing } from './WikiMissing';
 import { offlinePage, offlineTopic } from '../reader/wikiOffline';
-import { WikiSearchPage } from './WikiSearchPage';
 import { Column } from '../parts/Column';
 import { routeOf, useAddress } from '../reader/address';
 import { WikiTopic } from './WikiTopic';
@@ -36,7 +35,10 @@ export function WikiOfflineView() {
   }, [id]);
 
   if (!hydrated) return <Column><p className="wiki-muted">{w.loading}</p></Column>;
-  if (!id) return address === '/' ? <WikiHome /> : address === '/search' ? <WikiSearchPage /> : <WikiMissing />;
+  if (!id) {
+    const { Screen } = FIXED_SCREENS[address] ?? { Screen: WikiMissing };
+    return <Screen />;
+  }
   if (slug && !findPage(id)) return <WikiMissing />;
   if (found?.id !== id) return <Column><p className="wiki-muted">{w.loading}</p></Column>;
   if (!found.view)

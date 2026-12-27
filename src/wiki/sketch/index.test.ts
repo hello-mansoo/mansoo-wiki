@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateWikiBody, WikiFormatError } from "../model/wikiDomain";
-import { buildWikiSketch, parseWikiSketch, sketchNoteHtml, WikiSketchError, type SketchSpec } from ".";
+import { buildWikiSketch, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchSpec } from ".";
 
 const GRAPH = { 1: ["2", "3"], 2: ["4", "5"], 3: ["5", "6"], 5: ["7"] } as Record<string, string[]>;
 const EDGES = Object.entries(GRAPH).flatMap(([a, bs]) => bs.map((b) => [a, b] as [string, string]));
@@ -92,9 +92,9 @@ describe("wiki sketch steps are computed from the input", () => {
     expect(() => validateWikiBody(body.replace("[3,1]", "[1,3]"))).not.toThrow();
   });
 
-  it("note markup is escaped before bold and highlight are applied", () => {
-    expect(sketchNoteHtml('**<b>** ==x<y== "q"')).toBe("<b>&lt;b&gt;</b> <mark>x&lt;y</mark> &quot;q&quot;");
-    expect(sketchNoteHtml("x == z and y == w, ==both==")).toBe("x == z and y == w, <mark>both</mark>");
+  it("a note loses its marks and keeps its words", () => {
+    expect(sketchNoteText("**bold** `x` ==seen==")).toBe("bold x seen");
+    expect(sketchNoteText("x == z and y == w, ==both==")).toBe("x == z and y == w, both");
   });
 });
 

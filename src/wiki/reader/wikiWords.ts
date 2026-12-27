@@ -162,7 +162,7 @@ const ko = {
     label: (pages: number, links: number): string => `토픽 지도: 문서 ${pages}개, 연결 ${links}개`,
   },
   scale: { size: (p: string): string => `글자 크기 ${p}`, close: "글자 크기 닫기", device: "이 기기에만 적용돼요", reset: "100%로 되돌리기" },
-  diagram: { title: "흐름도", zoom: "확대 축소", zoomIn: "확대", zoomOut: "축소", fit: "전체 보기", hint: "드래그 이동 · 휠/두 손가락 확대", caption: "드래그로 이동하고 +/− 또는 휠·두 손가락으로 확대할 수 있어요." },
+  diagram: { title: "흐름도", rest: "흐름", zoom: "확대 축소", zoomIn: "확대", zoomOut: "축소", fit: "전체 보기", hint: "드래그 이동 · 휠/두 손가락 확대", caption: "드래그로 이동하고 +/− 또는 휠·두 손가락으로 확대할 수 있어요." },
   copyMissing: { title: "받아 둔 사본에 없는 문서예요", body: "네트워크가 돌아오면 바로 열 수 있어요. 미리 받아 두려면 Wiki 설정의 오프라인 사본에서 골라 주세요.", retry: "다시 시도" },
 };
 
@@ -329,7 +329,7 @@ const en: Words = {
     label: (pages, links) => `Topic map: ${pages} pages, ${links} links`,
   },
   scale: { size: (p) => `Text size ${p}`, close: "Close text size", device: "Applies to this device only", reset: "Reset to 100%" },
-  diagram: { title: "Flowchart", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit all", hint: "Drag to move · wheel or two fingers to zoom", caption: "Drag to move, and use +/−, the wheel or two fingers to zoom." },
+  diagram: { title: "Flowchart", rest: "Flow", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit all", hint: "Drag to move · wheel or two fingers to zoom", caption: "Drag to move, and use +/−, the wheel or two fingers to zoom." },
   copyMissing: { title: "This page is not in the copy on this device", body: "It opens as soon as you are back online. To keep pages ahead of time, pick topics under Offline copy in Wiki settings.", retry: "Try again" },
 };
 

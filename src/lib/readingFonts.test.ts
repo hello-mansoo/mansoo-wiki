@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { WIKI_WORDS } from '../wiki/reader/wikiWords';
 import { READING_FONTS } from './readingFonts';
 
-const css = readFileSync('src/styles/wiki.css', 'utf8');
+const css = readFileSync('src/styles/wiki/parts.css', 'utf8');
 
 it.each(Object.entries(READING_FONTS))('the reading font "%s" has its rule, its package and its name', (name, font) => {
   for (const words of Object.values(WIKI_WORDS)) expect(words.sheet.fonts[name as keyof typeof READING_FONTS]).toHaveLength(2);

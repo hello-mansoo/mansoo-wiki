@@ -5,6 +5,8 @@ import { parseWikiSketch, WikiSketchError } from "../sketch/index.ts";
 export interface BlockRule {
   /** The block may only sit directly inside this one. */
   inside?: string;
+  /** Only this block may sit directly inside. Anything else written there would be lost: the view shows only these. */
+  holds?: string;
   /**
    * The block is one numbered picture ("그림 N") and holds data, not text. Gets that data and returns every problem in
    * it, so a picture that cannot be drawn never reaches a reader.
@@ -23,15 +25,15 @@ function sketchProblems(source: string) {
 }
 
 /**
- * `sketch` holds one hand-drawn step picture (a ```json spec, wikiSketch.ts). `fold` is a folded box whose first bold line
+ * `sketch` holds one hand-drawn step picture (a ```json spec, ../sketch). `fold` is a folded box whose first bold line
  * is its label, e.g. "**JavaScript를 안다면**".
  */
 export const BLOCK_RULES = {
-  steps: {},
+  steps: { holds: "step" },
   step: { inside: "steps" },
   predict: { inside: "step" },
   check: {},
-  compare: {},
+  compare: { holds: "col" },
   col: { inside: "compare" },
   why: {},
   edge: {},

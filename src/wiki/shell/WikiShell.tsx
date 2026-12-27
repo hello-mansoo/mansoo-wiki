@@ -63,11 +63,12 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   const settled = useRef(pathname);
   useLayoutEffect(() => {
     const { dataset } = document.documentElement;
-    if (!hydrated || (settled.current === pathname && (dataset.wikiFont ?? 'sans') === view.font)) return;
+    if (!hydrated || (settled.current === pathname && (dataset.wikiFont ?? 'sans') === view.font && (dataset.wikiFigure ?? 'lecture') === view.figure)) return;
     settled.current = pathname;
     dataset.wikiFont = view.font;
+    dataset.wikiFigure = view.figure;
     window.dispatchEvent(new Event(FONT_EVENT));
-  }, [hydrated, pathname, view.font]);
+  }, [hydrated, pathname, view.font, view.figure]);
   useEffect(() => {
     document.documentElement.lang = view.pageLang;
   }, [view.pageLang]);

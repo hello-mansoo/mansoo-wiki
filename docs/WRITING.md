@@ -13,7 +13,16 @@ content/
 ```
 
 1. Write the two page files. File and folder names are lowercase words joined by `-`. They become the address: `/<topic>/<page>`.
-2. Add `<page>` to a section in `content/catalog.json`. A new topic also needs its entry there and its two `topics/` files.
+2. Add `<page>` to a section in `content/catalog.json`. A new topic also needs its two `topics/` files and an entry in one of the categories:
+
+   ```json
+   {
+     "slug": "cooking",
+     "title": "요리", "titleEn": "Cooking",
+     "summary": "왜 그렇게 익는지 한 단계씩 봐요.", "summaryEn": "Why food cooks the way it does, one step at a time.",
+     "sections": [{"slug": "heat", "title": "불", "titleEn": "Heat", "pages": ["boiling"]}]
+   }
+   ```
 3. Run `npm run content:build`. It lists every problem at once, with the file name. The messages are in Korean for now.
 
 **The Korean file** starts with JSON between two `---` lines:

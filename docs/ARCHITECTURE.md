@@ -85,6 +85,8 @@ flowchart TB
 
 **An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`. `npm run lint` fails on an import that goes the wrong way or on a folder that is not in the list, and `src/imports.test.ts` fails on files that import each other in a circle.
 
+Styles follow the same layers: `src/styles/wiki/` has one file for each of `parts`, `blocks`, `figure`, `shell` and `screens`, `src/styles/ui.css` is for `src/ui`, and colours and sizes come from `src/styles/tokens.css`.
+
 If something lower needs something higher, hand it over as an argument or a prop. `src/ui` gets its words and data that way, so its parts work on any screen.
 
 Two smaller rules live there too:
@@ -111,12 +113,12 @@ Paths are inside `src/wiki/` unless they start with another folder.
 |---|---|---|
 | **A page or topic** | Files in `content/` and a line in `catalog.json`. No code. [Guide](WRITING.md) | The content build |
 | **A figure on any subject** | `"kind": "frames"` in the page. No code | The content build |
-| **A graph or array algorithm** | One file in `sketch/graph/` or `sketch/array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `sketch/registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures) | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
+| **A graph or array algorithm** | One file in `sketch/graph/` or `sketch/array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `sketch/registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures). Commit the snapshot file that `npm test` adds to. A graph algorithm is always given a start node | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
 | **A kind of figure** | A `SketchKind` (`check` and `build`) in `sketch/`, its spec type and one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in [Writing](WRITING.md#4-draw-figures) | The same |
-| **A block** | Its rule in `model/blockRules.ts`, its view in one file in `blocks/`, one line in `blocks/views.tsx`, one example in `blocks/views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
-| **A screen** | A component in `screens/`, a factory in `src/app/screens.tsx`, a thin `page.tsx` in `src/app/(ko)/<name>/` and in `src/app/en/<name>/`, `<name>` in `scripts/reserved.mjs` | Tests: a missing twin, an address a topic could take |
-| **A reading font** | Its `@fontsource` package, one line in `src/lib/readingFonts.ts`, a rule beside the others in `src/styles/wiki.css`, its name in `reader/wikiWords.ts` | Types and tests |
-| **A shared part** | A component in `src/ui/` that takes its words as props | Lint |
+| **A block** | Its rule in `model/blockRules.ts`, its view in one file in `blocks/`, one line in `blocks/views.tsx`, its look in `src/styles/wiki/blocks.css`, one example in `blocks/views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
+| **A screen** | A component in `screens/`, a factory in `src/app/screens.tsx`, a thin `page.tsx` in `src/app/(ko)/<name>/` and in `src/app/en/<name>/`, `<name>` in `scripts/reserved.mjs`, one line in `screens/fixedScreens.ts` for the offline screen and the site map | Tests: a missing twin, an address a topic could take, a screen that does not open offline |
+| **A reading font** | Its `@fontsource` package, one line in `src/lib/readingFonts.ts`, a rule beside the others in `src/styles/wiki/parts.css`, its name in `reader/wikiWords.ts` | Types and tests. A browser test (`npm run test:e2e`) measures its letters; if one is wider than figures allow for, raise that number in `LETTERS` in `sketch/helpers.ts` |
+| **A shared part** | A component in `src/ui/` that takes its words as props, its look in `src/styles/ui.css` | Lint |
 
 An algorithm file holds only the algorithm, its words and its guesses. The board draws, so a new one looks and behaves like the rest without extra work:
 
@@ -175,7 +177,7 @@ flowchart LR
 
 ## Settings and deployment
 
-The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch gets a private preview. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
+The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of it: run `npm run test:e2e` yourself. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
 
 | Variable | Meaning |
 |---|---|

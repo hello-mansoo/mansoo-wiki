@@ -27,14 +27,14 @@ function plainText(value: string) {
 type DraftNode = { id: string; label: string; sub?: string };
 type DraftGroup = { id: string; label: string; nodes: DraftNode[] };
 
-/** Reads the flowchart subset the pages use; anything else returns null and is shown as code. */
-export function parseMermaid(source: string): SystemDiagram | null {
+/** Reads the flowchart subset the pages use; anything else returns null and is shown as code. `rest` names the boxes outside every group. */
+export function parseMermaid(source: string, rest: string): SystemDiagram | null {
   const lines = source.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   const header = /^(?:flowchart|graph)\s+(LR|RL|TB|TD|BT)$/i.exec(lines[0] ?? "");
   if (!header) return null;
   const direction = header[1].toUpperCase();
   const groups: DraftGroup[] = [];
-  const loose: DraftGroup = { id: "ungrouped", label: "흐름", nodes: [] };
+  const loose: DraftGroup = { id: "ungrouped", label: rest, nodes: [] };
   let activeGroup: DraftGroup | null = null;
   const edges: SystemEdge[] = [];
 

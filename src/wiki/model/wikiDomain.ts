@@ -140,7 +140,10 @@ export function parseWikiBlocks(body: string): WikiNode[] {
   const target = () => (stack.length ? stack[stack.length - 1].children : root);
   const flush = () => {
     const text = buffer.join("\n");
-    if (text.trim()) target().push({ kind: "markdown", text });
+    const around = stack.at(-1);
+    const holds = around && blockRule(around.name)?.holds;
+    if (text.trim() && holds) problems.push(`${around.name} 블록 바로 안에는 ${holds} 블록만: "${text.trim().slice(0, 30)}"`);
+    else if (text.trim()) target().push({ kind: "markdown", text });
     buffer = [];
   };
   body.split("\n").forEach((line, index) => {
@@ -173,13 +176,16 @@ export function parseWikiBlocks(body: string): WikiNode[] {
     const rule = blockRule(name);
     if (!rule) problems.push(`${index + 1}행: 모르는 블록 ${name}`);
     const parent = rule?.inside;
-    if (parent && stack[stack.length - 1]?.name !== parent) problems.push(`${index + 1}행: ${name} 블록은 ${parent} 안에만`);
+    const around = stack.at(-1);
+    const holds = around && blockRule(around.name)?.holds;
+    if (parent && around?.name !== parent) problems.push(`${index + 1}행: ${name} 블록은 ${parent} 안에만`);
+    else if (holds && name !== holds) problems.push(`${index + 1}행: ${around.name} 블록 바로 안에는 ${holds} 블록만`);
     stack.push({ name, children: [] });
   });
   if (fence) problems.push("닫히지 않은 코드 블록");
   if (stack.length) problems.push(`닫히지 않은 블록: ${stack.map((s) => s.name).join(", ")}`);
-  if (problems.length) throw new WikiFormatError(problems);
   flush();
+  if (problems.length) throw new WikiFormatError(problems);
   return root;
 }
 

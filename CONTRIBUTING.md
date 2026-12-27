@@ -9,7 +9,7 @@ Thank you for helping. Small, focused changes are the easiest to accept. For any
 3. **Do not break saved records.** Readers have notes under the current storage keys. See [what the browser keeps](docs/ARCHITECTURE.md#what-the-browser-keeps).
 4. **Nothing secret in git.** No keys, no `.env.local`, no `content.private.mjs`, no personal details in examples or screenshots.
 5. **Use what is there.** Look in `src/ui/` and `src/styles/tokens.css` before adding a component, colour or size.
-6. **Dependencies point one way.** `app` uses `wiki`, `wiki` uses the shared folders, never back. Lint checks it.
+6. **Dependencies point one way**, from `app` down to `lib`, never back. Lint and a test check it.
 7. **New dependencies need a reason.** Say in the pull request what it saves and what it costs the reader to download.
 
 ## Workflow

@@ -20,7 +20,11 @@ type Layer = "under" | "mid" | "top";
 export type SketchGuess = { ask: string; choices: string[]; answer: string[]; multi: boolean };
 /** `note` may use **bold** (red) and ==mark== (highlighter). */
 export type SketchFrame = { els: SketchEl[]; note: string; title: string; state?: string; guess?: SketchGuess };
-export type SketchControls = { starts?: string[]; start?: string; values?: number[]; target?: number | null };
+/**
+ * What a reader may change: a start to pick, or numbers to type (and a target, if there is one). `needs` says what the
+ * numbers must be like, when any will not do; the kind's own `check` decides.
+ */
+export type SketchControls = { starts?: string[]; start?: string; values?: number[]; target?: number; needs?: string };
 /** `grow`: how much larger a word may get where there is room, for a picture that is shown small (words.ts). */
 export type BuiltSketch = { width: number; height: number; frames: SketchFrame[]; controls: SketchControls; grow?: number };
 

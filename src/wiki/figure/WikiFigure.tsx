@@ -1,6 +1,6 @@
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { SketchPicture, type SketchStyle } from "./SketchPicture";
-import { ARRAY_ALGORITHMS, buildWikiSketch, canRunOn, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "../sketch";
+import { buildWikiSketch, canDraw, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "../sketch";
 
 /** Words of the picture's own controls, in the page's language (not the screen's). */
 const WORDS = {
@@ -20,7 +20,6 @@ const WORDS = {
     target: "목표",
     rerun: "다시 돌리기",
     badValues: "정수(-999~999)를 2~10개, 쉼표로 적어 주세요.",
-    sorted: "이 그림은 값이 작은 것부터 커지는 순서여야 해요.",
     broken: "그림을 그리지 못했어요",
     pick: "골라 주세요",
   },
@@ -40,7 +39,6 @@ const WORDS = {
     target: "Target",
     rerun: "Run again",
     badValues: "Give 2 to 10 whole numbers between -999 and 999, separated by commas.",
-    sorted: "This picture needs the values in ascending order.",
     broken: "This picture could not be drawn",
     pick: "Pick one or more",
   },
@@ -144,8 +142,8 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
   const [result, setResult] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [draft, setDraft] = useState(() => {
-    const s = parsed.spec;
-    return s?.kind === "array" ? { values: s.values.join(", "), target: s.target == null ? "" : String(s.target), error: "" } : { values: "", target: "", error: "" };
+    const { values: list, target: goal } = built?.controls ?? {};
+    return { values: list?.join(", ") ?? "", target: goal == null ? "" : String(goal), error: "" };
   });
   const [move, setMove] = useState<Move>(null);
 
@@ -204,19 +202,20 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
       go(at - 1);
     }
   };
+  const controls = built.controls;
   const rerunValues = () => {
     const list = draft.values.split(/[,\s]+/).filter(Boolean).map(Number);
     const ok = list.length >= 2 && list.length <= 10 && list.every((v) => Number.isInteger(v) && Math.abs(v) <= 999);
     if (!ok) return setDraft((d) => ({ ...d, error: w.badValues }));
-    if (spec.kind === "array" && !canRunOn(ARRAY_ALGORITHMS[spec.algorithm], list)) return setDraft((d) => ({ ...d, error: w.sorted }));
-    const t = Number(draft.target);
+    const typed = Number(draft.target);
+    const goal = draft.target.trim() && Number.isInteger(typed) && Math.abs(typed) <= 1998 ? typed : controls.target;
+    if (!canDraw(spec, { values: list, target: goal })) return setDraft((d) => ({ ...d, error: controls.needs ?? w.badValues }));
     setDraft((d) => ({ ...d, error: "" }));
     setValues(list);
-    if (draft.target.trim() && Number.isInteger(t) && Math.abs(t) <= 1998) setTarget(t);
+    setTarget(goal);
     restart();
   };
   const g = frame.guess;
-  const controls = built.controls;
   const moved = move?.to === at ? move : null;
 
   return (

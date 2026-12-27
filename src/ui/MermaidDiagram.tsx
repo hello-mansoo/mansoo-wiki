@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { parseMermaid } from "./parseMermaid";
 import { SystemDiagramCanvas, type DiagramWords } from "./SystemDiagramCanvas";
 
-export function MermaidDiagram({ source, words }: { source: string; words: DiagramWords & { caption: string } }) {
-  const diagram = useMemo(() => parseMermaid(source), [source]);
+export function MermaidDiagram({ source, words }: { source: string; words: DiagramWords & { caption: string; rest: string } }) {
+  const diagram = useMemo(() => parseMermaid(source, words.rest), [source, words.rest]);
   if (!diagram) {
     return (
       <pre className="artifact-mermaid-fallback">

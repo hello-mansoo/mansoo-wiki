@@ -23,8 +23,17 @@ const note = (file, error) => problems.push(`${file}: ${error.problems ? error.p
 
 const catalog = JSON.parse(read('catalog.json'));
 const topics = catalog.categories.flatMap((c) => c.topics);
-const known = new Set(topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((slug) => `${t.slug}/${slug}`))));
-for (const t of topics) if (RESERVED.has(t.slug)) problems.push(`catalog.json: 토픽 주소 ${t.slug}는 사이트가 쓰는 이름이에요`);
+const ids = topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((slug) => `${t.slug}/${slug}`)));
+const known = new Set(ids);
+for (const list of [topics.map((t) => t.slug), ids]) for (const twice of new Set(list.filter((id, i) => list.indexOf(id) !== i))) problems.push(`catalog.json: ${twice}가 두 번 있어요`);
+/** What the screens show of a category, a topic and a section. A missing one would be an empty heading. */
+const named = (what, it, ...keys) => keys.forEach((key) => typeof it[key] === 'string' && it[key].trim() || problems.push(`catalog.json: ${what} ${it.slug}에 ${key}가 없어요`));
+for (const c of catalog.categories) named('분류', c, 'title', 'titleEn');
+for (const t of topics) {
+  named('토픽', t, 'title', 'titleEn', 'summary', 'summaryEn');
+  for (const s of t.sections) named(`${t.slug}의 묶음`, s, 'title', 'titleEn');
+  if (RESERVED.has(t.slug)) problems.push(`catalog.json: 토픽 주소 ${t.slug}는 사이트가 쓰는 이름이에요`);
+}
 for (const dir of readdirSync(path.join(content, 'pages')))
   for (const file of readdirSync(path.join(content, 'pages', dir)))
     if (!known.has(`${dir}/${file.replace(/(\.en)?\.md$/, '')}`)) problems.push(`pages/${dir}/${file}: catalog.json에 없는 문서예요`);
@@ -37,28 +46,43 @@ function siteLinks(file, body) {
   });
 }
 
+/** A file's text, ready to show. Every problem in it is noted under its own name, and the build stops before it writes. */
+function checked(file, take) {
+  try {
+    const { body, ...rest } = take(read(file));
+    const ready = siteLinks(file, body.trim());
+    validateWikiBody(ready);
+    return { ...rest, body: ready };
+  } catch (error) {
+    note(file, error);
+    return null;
+  }
+}
+const onlyKorean = [];
+
+const intros = new Map();
+for (const t of topics) {
+  const [ko, en] = [`topics/${t.slug}.md`, `topics/${t.slug}.en.md`];
+  intros.set(t, { ko: checked(ko, (body) => ({ body }))?.body, en: has(en) ? checked(en, (body) => ({ body }))?.body : '' });
+  if (!has(en)) onlyKorean.push(ko);
+}
+
 const pages = new Map();
 for (const t of topics)
   for (const s of t.sections)
     for (const slug of s.pages) {
       const id = `${t.slug}/${slug}`;
-      const file = `pages/${id}.md`;
-      try {
-        const { front: raw, body: rawBody } = splitWikiFile(read(file));
-        const front = parseWikiFrontMatter(raw, known, id);
-        const body = siteLinks(file, rawBody.trim());
-        validateWikiBody(body);
-        let en = null;
-        if (has(`pages/${id}.en.md`)) {
-          const split = splitWikiFile(read(`pages/${id}.en.md`));
-          const enBody = siteLinks(`pages/${id}.en.md`, split.body.trim());
-          validateWikiBody(enBody);
-          en = { ...parseWikiTranslationFront(split.front), body: enBody, stale: raw.enStale === true };
-        }
-        pages.set(id, { id, topic: t, section: s, slug, front, body, en });
-      } catch (error) {
-        note(file, error);
-      }
+      const [file, enFile] = [`pages/${id}.md`, `pages/${id}.en.md`];
+      const page = checked(file, (text) => {
+        const { front, body } = splitWikiFile(text);
+        return { front: parseWikiFrontMatter(front, known, id), stale: front.enStale === true, body };
+      });
+      const en = !has(enFile) ? null : checked(enFile, (text) => {
+        const { front, body } = splitWikiFile(text);
+        return { ...parseWikiTranslationFront(front), body };
+      });
+      if (!has(enFile)) onlyKorean.push(file);
+      if (page) pages.set(id, { id, topic: t, section: s, slug, front: page.front, body: page.body, en: en && { ...en, stale: page.stale } });
     }
 if (problems.length) {
   console.error(`문서를 읽지 못했어요.\n${problems.join('\n')}`);
@@ -75,7 +99,7 @@ const manifest = { topics: {} };
 for (const t of topics) {
   const own = list.filter((p) => p.topic === t);
   const topicView = {
-    topic: { slug: t.slug, title: t.title, titleEn: t.titleEn, summary: t.summary, summaryEn: t.summaryEn, overview: siteLinks(`topics/${t.slug}.md`, read(`topics/${t.slug}.md`).trim()), overviewEn: has(`topics/${t.slug}.en.md`) ? siteLinks(`topics/${t.slug}.en.md`, read(`topics/${t.slug}.en.md`).trim()) : '' },
+    topic: { slug: t.slug, title: t.title, titleEn: t.titleEn, summary: t.summary, summaryEn: t.summaryEn, overview: intros.get(t).ko, overviewEn: intros.get(t).en },
     pages: own.map(stub),
     links: links.filter((l) => l.from.topic === t || l.to.topic === t).map((l) => ({
       kind: l.kind, reason: l.reason,
@@ -152,3 +176,4 @@ for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Bool
 
 const mb = (n) => `${(n / 1024 / 1024).toFixed(1)}MB`;
 console.log(`문서 ${list.length}개, 토픽 ${topics.length}개, 연결 ${links.length}개를 만들었어요 (화면 데이터 ${mb([...out].filter(([n]) => n.startsWith('pages/')).reduce((n, [, v]) => n + Buffer.byteLength(v), 0))}).`);
+if (onlyKorean.length) console.log(`아직 영어판이 없는 문서 ${onlyKorean.length}개 (영어 화면에 한국어로 나와요):\n${onlyKorean.join('\n')}`);

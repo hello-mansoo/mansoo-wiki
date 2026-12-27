@@ -3,8 +3,8 @@
 exports[`array binary-search > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "74fcc1a54caf",
-    "ko": "dcd29704e5f5",
+    "en": "6fe908a5e475",
+    "ko": "28e19166696d",
   },
   "steps": [
     "출발 | lo=0 hi=6 | 3",
@@ -17,8 +17,8 @@ exports[`array binary-search > keeps its steps and its drawing 1`] = `
 exports[`array insertion-sort > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "67aab9e1f7d8",
-    "ko": "854a6ebf533c",
+    "en": "446eac93042b",
+    "ko": "da07cf427beb",
   },
   "steps": [
     "출발 | [5, 2, 4, 1] | 0",
@@ -32,8 +32,8 @@ exports[`array insertion-sort > keeps its steps and its drawing 1`] = `
 exports[`array two-pointers > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "019171c67bdb",
-    "ko": "7e58e50e67ce",
+    "en": "f7b54b5c1e88",
+    "ko": "53f1ae88e7c5",
   },
   "steps": [
     "출발 | L=0 R=4 | R이 왼쪽으로",

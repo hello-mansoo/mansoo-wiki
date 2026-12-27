@@ -7,7 +7,7 @@ import ts from 'eslint-config-next/typescript';
  * top of what is there and nothing below has to know about it. A lower folder that needs something from a higher one takes
  * it as an argument instead (see `words` in src/ui). The picture is in docs/ARCHITECTURE.md#layers.
  */
-const MAY_USE = {
+export const MAY_USE = {
   lib: [],
   alpaca: [],
   offline: ['lib'],

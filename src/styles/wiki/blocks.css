@@ -1,0 +1,206 @@
+/* The ::: blocks, one file each in src/wiki/blocks/. */
+
+/* Step box: one step at a time, or all of them. */
+.wiki-steps {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-section);
+  background: #fbfcfe;
+  outline: none;
+}
+
+.wiki-steps:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-accent-soft);
+}
+
+.wiki-steps__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wiki-steps__count {
+  color: var(--ui-muted);
+  font-size: var(--ui-font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.wiki-steps__toggle,
+.wiki-predict button,
+.wiki-check > button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface);
+  color: var(--ui-accent-hover);
+  font-size: var(--ui-font-body);
+  font-weight: 600;
+}
+
+.wiki-steps__dots {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 2px;
+}
+
+.wiki-steps__dots span {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--ui-border);
+}
+
+.wiki-steps__dots .done {
+  background: var(--ui-accent-soft);
+}
+
+.wiki-steps__dots .active {
+  background: var(--ui-accent);
+}
+
+.wiki-steps__body {
+  min-height: 120px;
+}
+
+.wiki-steps__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wiki-steps__nav button {
+  min-width: 88px;
+  min-height: 44px;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: var(--ui-font-lede);
+  font-weight: 600;
+}
+
+.wiki-steps__nav button.primary {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.wiki-steps__nav button:disabled {
+  opacity: 0.4;
+}
+
+.wiki-steps__all {
+  margin: 10px 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.wiki-steps__all > li + li {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ui-border-strong);
+}
+
+.wiki-predict {
+  margin: 10px 0;
+}
+
+.wiki-predict__answer,
+.wiki-check__answer {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-warning-soft);
+}
+
+.wiki-check {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+}
+
+.wiki-check__label {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: var(--ui-accent-hover);
+  font-size: var(--ui-font-caption);
+  font-weight: 700;
+}
+
+.wiki-check__question p {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.wiki-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.wiki-compare__col {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+}
+
+.wiki-callout {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface-soft);
+}
+
+.wiki-callout__label {
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+  font-weight: 700;
+}
+
+.wiki-callout--why {
+  background: var(--ui-accent-soft);
+}
+
+.wiki-callout--edge {
+  background: var(--ui-warning-soft);
+}
+
+@container (min-width: 600px) {
+  .wiki-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiki-steps__dots span {
+    transition: none;
+  }
+}
+
+/* Folded box ("JavaScript를 안다면"). */
+.wiki-fold {
+  margin: 14px 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface-soft);
+}
+
+.wiki-fold summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wiki-fold__body {
+  padding: 0 14px 12px;
+}

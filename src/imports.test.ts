@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { expect, it } from 'vitest';
+import { MAY_USE } from '../eslint.config.mjs';
 
 const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((name) => /\.tsx?$/.test(name) && !/\.test\./.test(name)).map((name) => path.join('src', name));
 const isFile = (name: string) => existsSync(name) && statSync(name).isFile();
@@ -24,4 +25,20 @@ it('no file imports itself through others', () => {
   };
   files.forEach((file) => visit(file, []));
   expect(circles).toEqual([]);
+});
+
+// Lint reads the words of an import and says so while you type. This follows it to the file, so it also sees import() and
+// an unusual way to write a path.
+it('every import goes down, however it is written', () => {
+  const allowed: Record<string, string[]> = MAY_USE;
+  const layerOf = (file: string) => /^src\/(wiki\/[^/]+|[^/]+)\//.exec(file)?.[1] ?? '';
+  const wrong = files.flatMap((file) => {
+    const from = layerOf(file);
+    const isBlock = from === 'wiki/blocks' && !file.endsWith('/views.tsx');
+    return importsOf(file).filter((to) => {
+      const layer = layerOf(to);
+      return layer === from ? isBlock && !to.endsWith('/block.ts') : layer !== 'styles' && !allowed[from]?.includes(layer);
+    }).map((to) => `${file} → ${to}`);
+  });
+  expect(wrong).toEqual([]);
 });
