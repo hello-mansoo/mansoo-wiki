@@ -398,10 +398,10 @@ test('GA4 and JENNIFER Front load, and a page view carries the path only', async
   expect(decodeURIComponent(JSON.stringify(data.calls))).not.toContain('비밀');
 });
 
-/** What has been counted so far, besides page views. */
+/** What has been counted so far, besides page views: nothing, until the page's scripts have started. */
 const counted = (page: Page) =>
   page.evaluate(() =>
-    (window as unknown as { dataLayer: IArguments[] }).dataLayer
+    ((window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? [])
       .map((call) => Array.from(call) as [string, unknown])
       .filter(([command, name]) => command === 'event' && name !== 'page_view')
       .map((call) => call.slice(1)),
