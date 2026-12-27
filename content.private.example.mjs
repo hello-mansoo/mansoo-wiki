@@ -10,7 +10,11 @@ export const PRIVATE_PAGES = [];
 /** Source rows of these kinds point at private notes, so they are left out. */
 export const PRIVATE_SOURCE_KINDS = [];
 
-/** Any of these in the finished copy stops the pull. PRIVATE_WORDS in .env.local adds more. */
+/**
+ * Any of these in the finished copy stops the pull. PRIVATE_WORDS in .env.local adds more.
+ * Each is tried on "<file>: <line>", so a word that is fine in one place can be let through there only:
+ * /^(?!pages\/english\/).*word/i
+ */
 export const PRIVATE_PATTERNS = [];
 
 /**

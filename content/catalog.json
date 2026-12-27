@@ -975,6 +975,66 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "language",
+      "title": "언어",
+      "titleEn": "Language",
+      "topics": [
+        {
+          "slug": "english",
+          "title": "영어 표현",
+          "titleEn": "Everyday English",
+          "summary": "출근길부터 행사 진행까지, 장면을 한 칸씩 따라가며 그때 실제로 쓰는 영어를 골라요.",
+          "summaryEn": "Follow a scene one beat at a time, from the ride to work to running a panel, and pick the English people really use there.",
+          "sections": [
+            {
+              "slug": "choosing",
+              "title": "말 고르는 법",
+              "titleEn": "Choosing Your Words",
+              "pages": [
+                "one-line-many-ways",
+                "asking-questions",
+                "making-requests",
+                "buying-time"
+              ]
+            },
+            {
+              "slug": "getting-around",
+              "title": "밖에서 움직일 때",
+              "titleEn": "Getting Around",
+              "pages": [
+                "on-my-way",
+                "bus-and-subway",
+                "train-announcements",
+                "taxi"
+              ]
+            },
+            {
+              "slug": "with-people",
+              "title": "사람들과 이야기할 때",
+              "titleEn": "Talking with People",
+              "pages": [
+                "small-talk",
+                "showing-empathy",
+                "ordering",
+                "thanks-and-sorry",
+                "said-all-the-time"
+              ]
+            },
+            {
+              "slug": "running-the-room",
+              "title": "사람들 앞에서 말할 때",
+              "titleEn": "In Front of a Room",
+              "pages": [
+                "moderating-opening",
+                "moderating-discussion",
+                "meetings"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
