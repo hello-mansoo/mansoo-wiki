@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { searchWiki, type WikiSearchDoc } from '@/wiki/wikiSearch';
+import { searchWiki, type WikiSearchDoc } from '@/wiki/model/wikiSearch';
 
 let docs: WikiSearchDoc[] | undefined;
 

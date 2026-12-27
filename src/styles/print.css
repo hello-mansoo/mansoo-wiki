@@ -1,4 +1,4 @@
-/* One page on A4 (src/wiki/WikiPrintView.tsx), read by /api/pdf. The paper size and its footer are in the page itself. */
+/* One page on A4 (src/wiki/screens/WikiPrintView.tsx), read by /api/pdf. The paper size and its footer are in the page itself. */
 @font-face { font-family: Pretendard; font-weight: 400; src: url(/fonts/pretendard/Pretendard-Regular.woff2) format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 600; src: url(/fonts/pretendard/Pretendard-SemiBold.woff2) format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 700; src: url(/fonts/pretendard/Pretendard-Bold.woff2) format("woff2"); }

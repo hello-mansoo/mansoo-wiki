@@ -794,6 +794,45 @@
               ]
             }
           ]
+        },
+        {
+          "slug": "tax",
+          "title": "세금·연말정산",
+          "titleEn": "Tax and Year-End Settlement",
+          "summary": "월급에서 떼인 세금이 어떻게 정해지고, 왜 2월에 돌려받거나 더 내는지를 한 사람의 1년으로 따라가요.",
+          "summaryEn": "How the tax taken from a Korean salary is set, and why February brings a refund or a bill, followed through one person's year.",
+          "sections": [
+            {
+              "slug": "flow",
+              "title": "세금이 정해지는 길",
+              "titleEn": "How Your Tax Is Set",
+              "pages": [
+                "year-end-settlement",
+                "taxable-income",
+                "progressive-tax",
+                "deduction-vs-credit"
+              ]
+            },
+            {
+              "slug": "reliefs",
+              "title": "공제 하나씩",
+              "titleEn": "The Reliefs, One by One",
+              "pages": [
+                "personal-deduction",
+                "card-deduction",
+                "housing",
+                "special-tax-credits"
+              ]
+            },
+            {
+              "slug": "in-practice",
+              "title": "실제로 할 때",
+              "titleEn": "In Practice",
+              "pages": [
+                "schedule-and-corrections"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -864,6 +903,73 @@
               "pages": [
                 "case-rocket",
                 "case-airbag"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ideas",
+      "title": "생각",
+      "titleEn": "Ideas",
+      "topics": [
+        {
+          "slug": "philosophy",
+          "title": "철학",
+          "titleEn": "Philosophy",
+          "summary": "왜 그렇게 말할 수 있는지를 따지는 법이에요. 생각을 짜 맞추고, 또렷하게 전하고, 안다는 것과 옳은 것을 물어봐요.",
+          "summaryEn": "How to ask what gives you the right to say so: building an argument, putting it clearly, and questioning what we know and what is right.",
+          "sections": [
+            {
+              "slug": "reasoning",
+              "title": "생각을 따지는 법",
+              "titleEn": "Reasoning",
+              "pages": [
+                "argument-structure",
+                "deduction-induction-abduction",
+                "fallacies"
+              ]
+            },
+            {
+              "slug": "expression",
+              "title": "생각을 전하는 법",
+              "titleEn": "Putting It into Words",
+              "pages": [
+                "conclusion-first",
+                "pyramid-mece",
+                "toulmin-model",
+                "rhetoric-appeals"
+              ]
+            },
+            {
+              "slug": "knowing",
+              "title": "안다는 것",
+              "titleEn": "Knowing",
+              "pages": [
+                "socratic-method",
+                "methodic-doubt",
+                "problem-of-induction",
+                "falsifiability"
+              ]
+            },
+            {
+              "slug": "ethics",
+              "title": "옳은 것",
+              "titleEn": "Right and Wrong",
+              "pages": [
+                "three-ethical-theories",
+                "veil-of-ignorance"
+              ]
+            },
+            {
+              "slug": "self-and-world",
+              "title": "나와 세계",
+              "titleEn": "Self and World",
+              "pages": [
+                "ship-of-theseus",
+                "chinese-room",
+                "free-will"
               ]
             }
           ]

@@ -6,8 +6,9 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody } from '../src/wiki/wikiDomain.ts';
-import { searchDoc } from '../src/wiki/wikiSearch.ts';
+import { READING_FONTS } from '../src/lib/readingFonts.ts';
+import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG } from '../src/wiki/model/wikiDomain.ts';
+import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { RESERVED } from './reserved.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,8 +23,18 @@ const note = (file, error) => problems.push(`${file}: ${error.problems ? error.p
 
 const catalog = JSON.parse(read('catalog.json'));
 const topics = catalog.categories.flatMap((c) => c.topics);
-const known = new Set(topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((slug) => `${t.slug}/${slug}`))));
-for (const t of topics) if (RESERVED.has(t.slug)) problems.push(`catalog.json: 토픽 주소 ${t.slug}는 사이트가 쓰는 이름이에요`);
+const ids = topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((slug) => `${t.slug}/${slug}`)));
+const known = new Set(ids);
+for (const list of [topics.map((t) => t.slug), ids]) for (const twice of new Set(list.filter((id, i) => list.indexOf(id) !== i))) problems.push(`catalog.json: ${twice}가 두 번 있어요`);
+for (const id of [...topics.map((t) => t.slug), ...ids]) if (!id.split('/').every((part) => WIKI_SLUG.test(part))) problems.push(`catalog.json: 주소 ${id}에는 영어 소문자, 숫자, -만 쓸 수 있어요`);
+/** What the screens show of a category, a topic and a section. A missing one would be an empty heading. */
+const named = (what, it, ...keys) => keys.forEach((key) => typeof it[key] === 'string' && it[key].trim() || problems.push(`catalog.json: ${what} ${it.slug}에 ${key}가 없어요`));
+for (const c of catalog.categories) named('분류', c, 'title', 'titleEn');
+for (const t of topics) {
+  named('토픽', t, 'title', 'titleEn', 'summary', 'summaryEn');
+  for (const s of t.sections) named(`${t.slug}의 묶음`, s, 'title', 'titleEn');
+  if (RESERVED.has(t.slug)) problems.push(`catalog.json: 토픽 주소 ${t.slug}는 사이트가 쓰는 이름이에요`);
+}
 for (const dir of readdirSync(path.join(content, 'pages')))
   for (const file of readdirSync(path.join(content, 'pages', dir)))
     if (!known.has(`${dir}/${file.replace(/(\.en)?\.md$/, '')}`)) problems.push(`pages/${dir}/${file}: catalog.json에 없는 문서예요`);
@@ -36,28 +47,42 @@ function siteLinks(file, body) {
   });
 }
 
+/** A file's text, ready to show. Every problem in it is noted under its own name, and the build stops before it writes. */
+function checked(file, take) {
+  try {
+    const { body, ...rest } = take(read(file));
+    const ready = siteLinks(file, body.trim());
+    validateWikiBody(ready);
+    return { ...rest, body: ready };
+  } catch (error) {
+    note(file, error);
+    return null;
+  }
+}
+/** The same for an English file, which every topic and page has too. */
+const english = (file, take) => (has(file) ? checked(file, take) : void problems.push(`${file}: 영어판이 없어요`));
+
+const intros = new Map();
+for (const t of topics) {
+  const [ko, en] = [`topics/${t.slug}.md`, `topics/${t.slug}.en.md`];
+  intros.set(t, { ko: checked(ko, (body) => ({ body }))?.body, en: english(en, (body) => ({ body }))?.body });
+}
+
 const pages = new Map();
 for (const t of topics)
   for (const s of t.sections)
     for (const slug of s.pages) {
       const id = `${t.slug}/${slug}`;
-      const file = `pages/${id}.md`;
-      try {
-        const { front: raw, body: rawBody } = splitWikiFile(read(file));
-        const front = parseWikiFrontMatter(raw, known, id);
-        const body = siteLinks(file, rawBody.trim());
-        validateWikiBody(body);
-        let en = null;
-        if (has(`pages/${id}.en.md`)) {
-          const split = splitWikiFile(read(`pages/${id}.en.md`));
-          const enBody = siteLinks(`pages/${id}.en.md`, split.body.trim());
-          validateWikiBody(enBody);
-          en = { ...parseWikiTranslationFront(split.front), body: enBody, stale: raw.enStale === true };
-        }
-        pages.set(id, { id, topic: t, section: s, slug, front, body, en });
-      } catch (error) {
-        note(file, error);
-      }
+      const [file, enFile] = [`pages/${id}.md`, `pages/${id}.en.md`];
+      const page = checked(file, (text) => {
+        const { front, body } = splitWikiFile(text);
+        return { front: parseWikiFrontMatter(front, known, id), stale: front.enStale === true, body };
+      });
+      const en = english(enFile, (text) => {
+        const { front, body } = splitWikiFile(text);
+        return { ...parseWikiTranslationFront(front), body };
+      });
+      if (page) pages.set(id, { id, topic: t, section: s, slug, front: page.front, body: page.body, en: en && { ...en, stale: page.stale } });
     }
 if (problems.length) {
   console.error(`문서를 읽지 못했어요.\n${problems.join('\n')}`);
@@ -74,7 +99,7 @@ const manifest = { topics: {} };
 for (const t of topics) {
   const own = list.filter((p) => p.topic === t);
   const topicView = {
-    topic: { slug: t.slug, title: t.title, titleEn: t.titleEn, summary: t.summary, summaryEn: t.summaryEn, overview: siteLinks(`topics/${t.slug}.md`, read(`topics/${t.slug}.md`).trim()), overviewEn: has(`topics/${t.slug}.en.md`) ? siteLinks(`topics/${t.slug}.en.md`, read(`topics/${t.slug}.en.md`).trim()) : '' },
+    topic: { slug: t.slug, title: t.title, titleEn: t.titleEn, summary: t.summary, summaryEn: t.summaryEn, overview: intros.get(t).ko, overviewEn: intros.get(t).en },
     pages: own.map(stub),
     links: links.filter((l) => l.from.topic === t || l.to.topic === t).map((l) => ({
       kind: l.kind, reason: l.reason,
@@ -137,8 +162,8 @@ mkdirSync(generated, { recursive: true });
 writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));
 writeFileSync(path.join(generated, 'search.json'), JSON.stringify(list.map((p) => searchDoc(JSON.parse(out.get(`pages/${p.id}.json`))))));
 
-// The two reading fonts load only when picked, from this site: the stylesheet and the small files it names.
-for (const [name, weights] of [['nanum-myeongjo', ['400', '700']], ['nanum-pen-script', ['400']]]) {
+// A reading font loads only when picked, from this site: the stylesheet and the small files it names.
+for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Boolean)) {
   const from = path.join(root, 'node_modules/@fontsource', name);
   const to = path.join(root, 'public/fonts', name);
   rmSync(to, { recursive: true, force: true });

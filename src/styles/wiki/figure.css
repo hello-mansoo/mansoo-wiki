@@ -1,0 +1,317 @@
+/* Figures: the board, the controls under it, the colours of a drawing (sk-). */
+
+html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main :is(code, pre, kbd, .wiki-sketch__state) {
+  font-size: 0.85em;
+}
+
+.wiki-sketch {
+  --sk-ink: var(--ui-text);
+  --sk-blue: var(--ui-accent);
+  --sk-red: #e5484d;
+  --sk-yellow: #ffc53d;
+  --sk-gray: #aab4c0;
+  --sk-done: #e3e8ee;
+  --sk-mute: var(--ui-muted);
+  --sk-board: #fafbfc;
+  --sk-words: 1;
+  margin: 18px 0;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-section);
+  background: var(--ui-surface);
+  outline: none;
+}
+
+.wiki-sketch:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-accent-soft);
+}
+
+.wiki-sketch__board {
+  border-radius: var(--ui-radius-md);
+  background: var(--sk-board);
+}
+
+html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main .wiki-sketch {
+  --sk-words: 1.15;
+}
+
+/* The page holds each picture for a wide and for a narrow page. The board's own width picks one before anything is shown. */
+.wiki-sketch__board {
+  container: board / inline-size;
+}
+
+.wiki-sketch svg.wiki-sketch__narrow {
+  display: none;
+}
+
+@container board (max-width: 535px) {
+  .wiki-sketch svg.wiki-sketch__narrow {
+    display: block;
+  }
+
+  .wiki-sketch svg.wiki-sketch__wide {
+    display: none;
+  }
+}
+
+.wiki-sketch--hand .wiki-sketch__board {
+  background-color: #fbfcfd;
+  background-image: radial-gradient(#dfe4ea 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+.wiki-sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+}
+
+.wiki-sketch svg text {
+  fill: currentColor;
+  white-space: pre;
+}
+
+/* A line that runs behind a word stops short of it. */
+.wiki-sketch svg text.sk-halo {
+  paint-order: stroke;
+  stroke: var(--sk-board);
+  stroke-linejoin: round;
+  stroke-width: 6px;
+}
+
+/* As weak as one class, so that print.css may name its own fonts. */
+:where(html:not([data-font-late])) .wiki-sketch--hand svg text {
+  font-family: "Nanum Pen Script", cursive;
+}
+
+.sk-ink { color: var(--sk-ink); }
+
+.sk-blue { color: var(--sk-blue); }
+
+.sk-red { color: var(--sk-red); }
+
+.sk-yellow { color: var(--sk-yellow); }
+
+.sk-gray { color: var(--sk-gray); }
+
+.sk-done { color: var(--sk-done); }
+
+.sk-mute { color: var(--sk-mute); }
+
+.sk-board { color: var(--sk-board); }
+
+.sk-pen .sk-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sk-draw 0.5s ease-out var(--d, 0ms) forwards;
+}
+
+.sk-pen .sk-fade,
+.sk-pen text {
+  animation: sk-fade 0.4s ease-out var(--d, 0ms) both;
+}
+
+@keyframes sk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-pen .sk-draw,
+  .sk-pen .sk-fade,
+  .sk-pen text {
+    animation: none;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+.wiki-sketch__note {
+  margin: 10px 4px 2px;
+  font-size: var(--ui-font-lede);
+  line-height: 1.6;
+}
+
+.wiki-sketch__note b {
+  color: var(--sk-red);
+}
+
+.wiki-sketch__note mark {
+  background: linear-gradient(transparent 52%, #ffe58a 52%);
+  color: inherit;
+}
+
+.wiki-sketch__step {
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wiki-sketch__state {
+  margin: 2px 4px 0;
+  color: var(--ui-muted);
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.wiki-sketch__ctrl,
+.wiki-sketch__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 12px 4px 0;
+}
+
+.wiki-sketch button,
+.wiki-sketch select,
+.wiki-sketch__values input {
+  min-height: 44px;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--ui-font-body);
+}
+
+.wiki-sketch button {
+  min-width: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+.wiki-sketch button.primary {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.wiki-sketch button:disabled {
+  opacity: 0.4;
+}
+
+.wiki-sketch select {
+  padding: 0 8px;
+}
+
+.wiki-sketch__ctrl label,
+.wiki-sketch__values label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-body);
+}
+
+.wiki-sketch__values input {
+  width: min(220px, 60vw);
+  padding: 0 10px;
+  font-size: var(--ui-font-input);
+}
+
+.wiki-sketch__values label:nth-child(2) input {
+  width: 84px;
+}
+
+.wiki-sketch__count {
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wiki-sketch__guess {
+  margin: 10px 4px 0;
+  padding: 12px;
+  border: 1.5px dashed var(--ui-accent);
+  border-radius: var(--ui-radius-md);
+}
+
+.wiki-sketch__guess p {
+  margin: 0 0 8px;
+}
+
+.wiki-sketch__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wiki-sketch__chips button {
+  border-radius: 999px;
+  font-weight: 400;
+}
+
+.wiki-sketch__chips button[aria-pressed="true"] {
+  border-color: var(--sk-yellow);
+  background: #fff3c4;
+  font-weight: 700;
+}
+
+.wiki-sketch__result {
+  margin: 8px 4px 0;
+  color: var(--ui-accent-hover);
+  font-weight: 600;
+}
+
+.wiki-sketch__all {
+  margin: 8px 4px 0;
+}
+
+.wiki-sketch__all summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ui-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wiki-sketch__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.wiki-sketch__grid figure {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: #fafbfc;
+}
+
+.wiki-sketch__grid figure.final {
+  border: 2px solid var(--ui-accent);
+}
+
+.wiki-sketch__grid figcaption {
+  padding: 4px 2px 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+}
+
+.wiki-sketch__caption {
+  margin: 10px 4px 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-body);
+  text-align: center;
+}
+
+/* "Aa" view settings. */
+.wiki-sketch__note code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--ui-surface-soft);
+  font-size: 0.92em;
+}

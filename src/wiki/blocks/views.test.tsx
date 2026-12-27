@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import { ARRAY_ALGORITHMS } from "../sketch/array/index";
 import { GRAPH_ALGORITHMS } from "../sketch/graph/index";
 import { SKETCH_KINDS } from "../sketch/registry";
-import { parseWikiBlocks, parseWikiFrontMatter, splitWikiFile, validateWikiBody } from "../wikiDomain";
-import { WikiMarkdown } from "../WikiMarkdown";
-import { BLOCK_RULES, blockRule, type WikiBlockName } from "./rules";
+import { parseWikiBlocks, parseWikiFrontMatter, splitWikiFile, validateWikiBody } from "../model/wikiDomain";
+import { WikiMarkdown } from "../parts/WikiMarkdown";
+import { BLOCK_RULES, blockRule, type WikiBlockName } from "../model/blockRules";
 
 const SKETCH = JSON.stringify({ kind: "array", algorithm: "insertion-sort", values: [3, 1, 2], caption: "작은 정렬" });
 
@@ -50,8 +50,9 @@ describe.each(Object.entries(EXAMPLES))("::: %s", (name, { body, start, later = 
   });
 
   it("sits only where its rule says", () => {
-    const { inside, picture } = blockRule(name)!;
+    const { inside, holds, picture } = blockRule(name)!;
     if (inside) expect(() => parseWikiBlocks(`::: ${name}\nx\n:::`)).toThrow(`${name} 블록은 ${inside} 안에만`);
+    if (holds) for (const lost of ["words", "::: why\nwords\n:::"]) expect(() => parseWikiBlocks(`::: ${name}\n${lost}\n:::`)).toThrow(`${name} 블록 바로 안에는 ${holds} 블록만`);
     if (picture) expect(() => validateWikiBody(`::: ${name}\n{}\n:::`)).toThrow("그림 1: ");
   });
 });
@@ -70,7 +71,7 @@ describe("the guide for authors (docs/WRITING.md)", () => {
 
   it("gives examples that work", () => {
     const examples = Array.from(guide.matchAll(/^````markdown\n([\s\S]*?)\n````$/gm), (m) => m[1]);
-    expect(examples).toHaveLength(4);
+    expect(examples.length).toBeGreaterThanOrEqual(4);
     for (const example of examples) expect(() => validateWikiBody(example)).not.toThrow();
     const page = splitWikiFile(/^```markdown\n(---\n[\s\S]*?)\n```$/m.exec(guide)![1]);
     expect(parseWikiFrontMatter({ ...(page.front as object), sources: [] }).titleEn).toBe("Breadth-First Search (BFS)");

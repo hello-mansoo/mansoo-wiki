@@ -2,7 +2,7 @@
 // goes through all of these checks.
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildWikiSketch, parseWikiSketch, type SketchSpec, type WikiLang } from "../wikiSketch";
+import { buildWikiSketch, canDraw, parseWikiSketch, type SketchSpec, type WikiLang } from ".";
 import type { ArrayAlgorithm } from "./array/board";
 import { ARRAY_ALGORITHMS } from "./array/index";
 import type { GraphAlgorithm } from "./graph/board";
@@ -83,6 +83,16 @@ describe.each(ALL.map((spec) => [nameOf(spec), spec] as const))("%s", (_, spec) 
         for (const answer of guess!.answer) expect(guess!.choices).toContain(answer);
         if (!guess!.multi) expect(guess!.answer).toHaveLength(1);
       }
+    }
+  });
+
+  it("draws what a reader types, when its check accepts it", () => {
+    for (const screen of SCREENS) {
+      const { values, target } = buildWikiSketch(spec, screen).controls;
+      if (!values) continue;
+      expect(canDraw(spec, { values, target })).toBe(true);
+      expect(buildWikiSketch(spec, { ...screen, values: values.slice(0, 2), target }).controls.values).toEqual(values.slice(0, 2));
+      expect(canDraw(spec, { values: [], target })).toBe(false);
     }
   });
 

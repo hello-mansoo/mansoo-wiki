@@ -4,7 +4,12 @@ import { SITE, siteUrl } from '@/lib/site';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/ui.css';
-import '@/styles/wiki.css';
+// One file per layer. A later one may override an earlier one, so keep the order.
+import '@/styles/wiki/parts.css';
+import '@/styles/wiki/blocks.css';
+import '@/styles/wiki/figure.css';
+import '@/styles/wiki/shell.css';
+import '@/styles/wiki/screens.css';
 import '@/styles/site.css';
 
 export const metadata: Metadata = {

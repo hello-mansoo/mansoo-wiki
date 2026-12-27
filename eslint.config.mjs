@@ -3,28 +3,46 @@ import next from 'eslint-config-next/core-web-vitals';
 import ts from 'eslint-config-next/typescript';
 
 /**
- * Which folders of src/ each folder may use. Dependencies point one way: app → wiki → the rest. A lower folder that
- * needs something from a higher one takes it as an argument instead (see `words` in src/ui).
+ * The layers, lowest first: which folders of src/ each folder may use. Dependencies point one way, so a new thing is put on
+ * top of what is there and nothing below has to know about it. A lower folder that needs something from a higher one takes
+ * it as an argument instead (see `words` in src/ui). The picture is in docs/ARCHITECTURE.md#layers.
  */
-const MAY_USE = {
+export const MAY_USE = {
   lib: [],
   alpaca: [],
   offline: ['lib'],
   analytics: ['lib'],
   ui: ['lib'],
-  wiki: ['lib', 'alpaca', 'offline', 'ui', 'generated'],
-  app: ['lib', 'alpaca', 'offline', 'analytics', 'ui', 'wiki', 'generated'],
+  'wiki/sketch': [],
+  'wiki/model': ['wiki/sketch'],
+  'wiki/reader': ['lib', 'offline', 'generated', 'wiki/sketch', 'wiki/model'],
+  'wiki/figure': ['wiki/sketch'],
+  'wiki/blocks': ['ui', 'wiki/model', 'wiki/reader', 'wiki/figure'],
+  'wiki/parts': ['lib', 'ui', 'alpaca', 'wiki/sketch', 'wiki/model', 'wiki/reader', 'wiki/figure', 'wiki/blocks'],
+  'wiki/shell': ['lib', 'ui', 'alpaca', 'offline', 'wiki/model', 'wiki/reader', 'wiki/parts'],
+  'wiki/screens': ['lib', 'ui', 'alpaca', 'wiki/model', 'wiki/reader', 'wiki/parts', 'wiki/shell'],
+  app: ['lib', 'analytics', 'wiki/model', 'wiki/reader', 'wiki/shell', 'wiki/screens'],
 };
 const FOLDERS = [...Object.keys(MAY_USE), 'generated'];
-const unlisted = readdirSync(new URL('src', import.meta.url)).filter((name) => name !== 'styles' && !FOLDERS.includes(name));
+const inside = (folder) => readdirSync(new URL(folder, import.meta.url), { withFileTypes: true });
+const unlisted = [
+  ...inside('src').map((it) => it.name).filter((name) => !['styles', 'wiki'].includes(name)),
+  ...inside('src/wiki').map((it) => `wiki/${it.name}`),
+].filter((name) => !FOLDERS.includes(name) && !/\.test\.tsx?$/.test(name));
 if (unlisted.length) throw new Error(`eslint.config.mjs: say in MAY_USE what src/${unlisted[0]} may use`);
 
+/** An import of `folder`, however it is written: `@/wiki/model/…`, `../model/…` or `../../wiki/model/…`. */
+const importOf = (folder) => {
+  const [name, ...above] = folder.split('/').reverse();
+  return above.length ? `(?:@/wiki/|(?:\\.\\./)+(?:wiki/)?)${name}` : `(?:@/|(?:\\.\\./)+)${name}`;
+};
 /** `no-restricted-imports` for one folder. Later configs replace earlier ones for a file, so extra rules are added here. */
 const imports = (folder, ...extra) => {
   const closed = FOLDERS.filter((other) => other !== folder && !MAY_USE[folder].includes(other));
-  const layers = closed.length ? [{ regex: `^(?:@/|(?:\\.\\./)+)(?:${closed.join('|')})(?:/|$)`, message: `src/${folder} may use only: ${MAY_USE[folder].join(', ') || 'nothing else in src'}. See docs/ARCHITECTURE.md#layers` }] : [];
-  return { 'no-restricted-imports': ['error', { patterns: [...layers, ...extra] }] };
+  const message = `src/${folder} may use only: ${MAY_USE[folder].join(', ') || 'nothing else in src'}. See docs/ARCHITECTURE.md#layers`;
+  return { 'no-restricted-imports': ['error', { patterns: [{ regex: `^(?:${closed.map(importOf).join('|')})(?:/|$)`, message }, ...extra] }] };
 };
+const PURE = { regex: '^(?!\\.)', message: 'This file runs in the content build, the server and the browser: no packages, no React, no Node APIs, only relative imports.' };
 
 const config = [
   { ignores: ['.next*/**', 'node_modules/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**', 'src/generated/**', 'public/**'] },
@@ -32,15 +50,12 @@ const config = [
   ...ts,
   { files: ['src/**/*.{ts,tsx}'], rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } },
   ...Object.keys(MAY_USE).map((folder) => ({ files: [`src/${folder}/**/*.{ts,tsx}`], rules: imports(folder) })),
-  {
-    // The rules of a page: the content build runs them in plain Node, the server and the browser run them too
-    files: ['src/wiki/{wikiDomain,wikiSketch,wikiSearch,wikiTypes,offlinePlan}.ts', 'src/wiki/sketch/**/*.ts', 'src/wiki/blocks/rules.ts'],
-    rules: imports('wiki', { regex: '^(?!\\.)', message: 'This file runs in the content build, the server and the browser: no packages, no React, no Node APIs, only relative imports.' }),
-  },
+  // Plain Node runs these in the content build; the server and the browser run them too
+  ...['wiki/sketch', 'wiki/model'].map((folder) => ({ files: [`src/${folder}/**/*.ts`], rules: imports(folder, PURE) })),
   {
     files: ['src/wiki/blocks/*.tsx'],
     ignores: ['src/wiki/blocks/views.tsx'],
-    rules: imports('wiki', { regex: '^(?:\\./(?!block$)|\\.\\./WikiMarkdown$)', message: 'A block knows only ./block. It shows what is written inside it with the `render` it is given.' }),
+    rules: imports('wiki/blocks', { regex: '^\\./(?!block$)', message: 'A block knows only ./block. It shows what is written inside it with the `render` it is given.' }),
   },
   { files: ['src/**/*.test.{ts,tsx}'], rules: { 'no-restricted-imports': 'off' } },
 ];

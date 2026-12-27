@@ -2,14 +2,14 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import { SiteScripts } from '@/analytics/SiteScripts';
-import { readPage, readTopic } from '@/wiki/readContent';
-import { topics } from '@/wiki/tree';
-import { WikiArticle } from '@/wiki/WikiArticle';
-import { WikiHome } from '@/wiki/WikiHome';
-import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/WikiSearchView';
-import { WikiShell } from '@/wiki/WikiShell';
-import { WikiTopic } from '@/wiki/WikiTopic';
-import type { WikiLang } from '@/wiki/wikiView';
+import { readPage, readTopic } from '@/wiki/screens/readContent';
+import { topics } from '@/wiki/reader/tree';
+import { WikiArticle } from '@/wiki/screens/WikiArticle';
+import { WikiHome } from '@/wiki/screens/WikiHome';
+import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/screens/WikiSearchPage';
+import { WikiShell } from '@/wiki/shell/WikiShell';
+import { WikiTopic } from '@/wiki/screens/WikiTopic';
+import type { WikiLang } from '@/wiki/reader/wikiView';
 
 // Every screen is built once in each language, (ko)/ and en/, so that it opens finished for everyone. Both have the same
 // address: next.config.ts picks the file. The files there only say which language; what a screen is, is here.

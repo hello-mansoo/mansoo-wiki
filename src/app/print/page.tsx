@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { WikiPrintView } from '@/wiki/WikiPrintView';
+import { WikiPrintView } from '@/wiki/screens/WikiPrintView';
 import '@/styles/print.css';
 
 export const metadata: Metadata = { robots: { index: false } };

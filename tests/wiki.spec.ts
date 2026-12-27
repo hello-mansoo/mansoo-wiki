@@ -1,4 +1,6 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import { READING_FONTS } from '../src/lib/readingFonts.ts';
+import { widthOf } from '../src/wiki/sketch/helpers.ts';
 
 /** Every test fails on a page error or a console error, and nothing outside the site is really asked. */
 const test = base.extend<{ outside: string[] }>({
@@ -32,10 +34,31 @@ async function openSearch(page: Page) {
 }
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
+// A figure is laid out before anyone knows the reader's font, by the widest letters of them all (LETTERS in sketch/helpers.ts).
+for (const font of Object.keys(READING_FONTS))
+  for (const figure of ['lecture', 'hand'])
+    test(`no letter of the ${font} font is wider in a ${figure} figure than the layout expects`, async ({ page }) => {
+      await page.addInitScript((view) => localStorage.setItem('mansoo-wiki.view', JSON.stringify(view)), { lang: 'ko', font, figure });
+      await page.goto('/algorithms/bfs');
+      const letters = Array.from({ length: 94 }, (_, i) => String.fromCharCode(33 + i));
+      const widths = await page.locator('.wiki-sketch__wide').first().evaluate(async (svg, all) => {
+        const text = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'text'));
+        text.style.fontSize = 'calc(var(--sk-words) * 100px)';
+        text.textContent = all.join('');
+        await document.fonts.load(`100px ${getComputedStyle(text).fontFamily}`, all.join(''));
+        await document.fonts.ready;
+        return all.map((letter) => ((text.textContent = letter), text.getComputedTextLength()));
+      }, letters);
+      expect(letters.flatMap((letter, i) => (widths[i] > widthOf(letter) * 100 + 1 ? [`${letter} ${Math.round(widths[i])} > ${widthOf(letter) * 100}`] : []))).toEqual([]);
+      // From this site, not from a font that happens to be on this computer.
+      const loaded = await page.evaluate(() => [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replaceAll('"', '')));
+      for (const chosen of [READING_FONTS[font as keyof typeof READING_FONTS], figure === 'hand' ? READING_FONTS.hand : null]) if (chosen) expect(loaded).toContain(chosen.family);
+    });
+
 test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Mansoo Wiki' })).toBeVisible();
-  await expect(page.locator('.wiki-topic-card')).toHaveCount(11);
+  await expect(page.locator('.wiki-topic-card')).toHaveCount(13);
   await noSideScroll(page);
   await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
   await expect(page).toHaveURL('/algorithms');

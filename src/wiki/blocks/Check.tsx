@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { WikiNode } from "../wikiDomain";
+import type { WikiNode } from "../model/wikiDomain";
 import { useBlockPage, type BlockProps } from "./block";
 
 const WORDS = {

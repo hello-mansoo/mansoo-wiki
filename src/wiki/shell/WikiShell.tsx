@@ -1,0 +1,152 @@
+'use client';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CloudOff, Languages, ListTree, Search, Settings2, X } from 'lucide-react';
+import { AlpacaMark } from '@/alpaca/Alpaca';
+import { bootScript, FONT_EVENT } from '@/lib/bootScript';
+import { useHydrated } from '@/lib/localStore';
+import { SITE } from '@/lib/site';
+import { FloatingToolbar, FloatingToolbarButton } from '@/ui/FloatingToolbar';
+import { UiScaleControl } from '@/ui/UiScaleControl';
+import { startUiScale } from '@/ui/uiScale';
+import { OfflineContext, WikiLink } from '../parts/WikiLink';
+import { routeOf, StandInContext, useAddress } from '../reader/address';
+import { WikiContents } from './WikiContents';
+import { WikiOfflinePanel } from './WikiOfflinePanel';
+import { autoUpdateOffline } from '../reader/wikiOffline';
+import { WikiSearchDialog } from './WikiSearchDialog';
+import { WikiSettingsSheet } from './WikiViewMenu';
+import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
+import { useWikiWords } from '../reader/wikiWords';
+
+const ShellContext = createContext<{ openContents: () => void }>({ openContents: () => undefined });
+export const useShell = () => useContext(ShellContext);
+
+/** What stays on screen from page to page: the top bar, the floating tools, the contents, and the sheets they open. */
+export function WikiShell({ children, lang = 'ko', standIn }: { children: ReactNode; lang?: WikiLang; standIn?: 'missing' | 'offline' }) {
+  const offline = standIn === 'offline';
+  return (
+    <ServedLang.Provider value={lang}>
+      <script dangerouslySetInnerHTML={{ __html: bootScript(lang) }} />
+      <OfflineContext.Provider value={offline}>
+        <StandInContext.Provider value={Boolean(standIn)}>
+          <Frame offline={offline}>{children}</Frame>
+        </StandInContext.Provider>
+      </OfflineContext.Provider>
+    </ServedLang.Provider>
+  );
+}
+
+function Frame({ children, offline }: { children: ReactNode; offline: boolean }) {
+  const pathname = useAddress();
+  const route = useMemo(() => routeOf(pathname), [pathname]);
+  const view = useWikiView();
+  const w = useWikiWords();
+  const english = view.pageLang === 'en';
+  const [drawerAt, setDrawerAt] = useState<string | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [offlinePanel, setOfflinePanel] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [offlineNews, setOfflineNews] = useState(false);
+  // The contents drawer belongs to the page it was opened on, so going anywhere closes it.
+  const drawer = drawerAt === pathname;
+  const closeDrawer = () => setDrawerAt(null);
+
+  useEffect(() => {
+    startUiScale();
+    // What the page could not know before React started was left blank (src/lib/bootScript.ts).
+    for (const what of ['lang', 'figure', 'mine']) document.documentElement.removeAttribute(`data-wait-${what}`);
+    // A saved copy updates itself quietly when small; a big update waits for the reader in the panel.
+    if (!offline) void autoUpdateOffline().then((pending) => setOfflineNews(pending), () => undefined);
+  }, [offline]);
+  // The first page's font is already settled (bootScript.ts); this is for a new page or a new choice.
+  const hydrated = useHydrated();
+  const settled = useRef(pathname);
+  useLayoutEffect(() => {
+    const { dataset } = document.documentElement;
+    if (!hydrated || (settled.current === pathname && (dataset.wikiFont ?? 'sans') === view.font && (dataset.wikiFigure ?? 'lecture') === view.figure)) return;
+    settled.current = pathname;
+    dataset.wikiFont = view.font;
+    dataset.wikiFigure = view.figure;
+    window.dispatchEvent(new Event(FONT_EVENT));
+  }, [hydrated, pathname, view.font, view.figure]);
+  useEffect(() => {
+    document.documentElement.lang = view.pageLang;
+  }, [view.pageLang]);
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const typing = event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+      if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey)) {
+        event.preventDefault();
+        setSearching(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  const shell = useMemo(() => ({ openContents: () => setDrawerAt(pathname) }), [pathname]);
+
+  return (
+    <ShellContext.Provider value={shell}>
+      <header className="site-bar">
+        <WikiLink className="site-bar__home" href="/">
+          <AlpacaMark size={30} />
+          <span>{SITE.name}</span>
+        </WikiLink>
+        <UiScaleControl words={w} />
+      </header>
+      <main className="wiki" aria-label={SITE.name} lang={view.pageLang}>
+        <FloatingToolbar label={w.tools} className="wiki-fab">
+          <FloatingToolbarButton className="wiki-fab__toc" icon={<ListTree size={18} aria-hidden="true" />} label={w.contents} onClick={shell.openContents} aria-haspopup="dialog" aria-expanded={drawer} />
+          {offline ? (
+            <FloatingToolbarButton className="wiki-fab__offline" icon={<CloudOff size={18} aria-hidden="true" />} label={w.offlineReading} onClick={() => setOfflinePanel(true)}>
+              <span>{w.offline}</span>
+            </FloatingToolbarButton>
+          ) : null}
+          <FloatingToolbarButton icon={<Search size={18} aria-hidden="true" />} label={w.search} title={w.searchTitle} text={w.search} kbd="⌘K" onClick={() => setSearching(true)} />
+          <FloatingToolbarButton
+            className="wiki-fab__lang"
+            icon={<Languages size={18} aria-hidden="true" />}
+            label={w.langSwitch(english)}
+            title={w.langSwitchTitle(english)}
+            onClick={() => setWikiView({ lang: english ? 'ko' : 'en' })}
+          >
+            <span>{english ? 'EN' : '한'}</span>
+          </FloatingToolbarButton>
+          <FloatingToolbarButton icon={<Settings2 size={18} aria-hidden="true" />} label={offlineNews ? w.settingsNews : w.settings} title={w.settings} dot={offlineNews} onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" />
+        </FloatingToolbar>
+        <div className="wiki-grid">
+          <nav className={`wiki-tree${drawer ? ' wiki-tree--open' : ''}`} aria-label={w.wikiContents}>
+            <div className="wiki-tree__top">
+              <strong>{w.contents}</strong>
+              <button type="button" className="wiki-tree__close" onClick={closeDrawer} aria-label={w.closeContents}>
+                <X size={18} />
+              </button>
+            </div>
+            <WikiContents key={route.topic ?? ''} route={route} />
+          </nav>
+          {drawer ? <button type="button" className="wiki-tree-backdrop" aria-label={w.closeContents} onClick={closeDrawer} /> : null}
+          {children}
+        </div>
+      </main>
+      <WikiSettingsSheet
+        view={view}
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        offlineNews={offlineNews}
+        onOffline={() => {
+          setSettingsOpen(false);
+          setOfflinePanel(true);
+        }}
+      />
+      {searching ? <WikiSearchDialog onClose={() => setSearching(false)} /> : null}
+      {offlinePanel ? (
+        <WikiOfflinePanel
+          onClose={() => {
+            setOfflinePanel(false);
+            setOfflineNews(false);
+          }}
+        />
+      ) : null}
+    </ShellContext.Provider>
+  );
+}

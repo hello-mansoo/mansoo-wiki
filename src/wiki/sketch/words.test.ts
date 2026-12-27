@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildWikiSketch, parseWikiSketch } from "../wikiSketch";
+import { buildWikiSketch, parseWikiSketch } from ".";
 import { apart, areaOf, type Word } from "./geometry";
 import type { SketchEl } from "./model";
 

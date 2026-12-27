@@ -1,11 +1,11 @@
-// What each `:::` block looks like. Its other half, where the block may sit and what it may hold, is in rules.ts.
+// What each `:::` block looks like. Its other half, where the block may sit and what it may hold, is in model/blockRules.ts.
 import type { BlockProps, BlockView } from "./block";
 import { callout } from "./callout";
 import { Check } from "./Check";
 import { Compare } from "./Compare";
 import { Fold } from "./Fold";
 import { Predict } from "./Predict";
-import type { WikiBlockName } from "./rules";
+import type { WikiBlockName } from "../model/blockRules";
 import { Sketch } from "./Sketch";
 import { Steps } from "./Steps";
 
