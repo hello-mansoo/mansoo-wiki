@@ -35,7 +35,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 560;
+  font-weight: 600;
 }
 
 /* A link or a code word may carry an address longer than its box. */
@@ -74,7 +74,7 @@ button {
   border-radius: 8px;
   background: var(--ui-surface);
   color: var(--ui-text);
-  font-weight: 520;
+  font-weight: 600;
   line-height: 1.4;
   vertical-align: middle;
   cursor: pointer;

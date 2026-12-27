@@ -1,4 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { READING_FONTS } from '../src/lib/readingFonts.ts';
 import { widthOf } from '../src/wiki/sketch/helpers.ts';
 
@@ -22,6 +23,7 @@ const test = base.extend<{ outside: string[] }>({
 });
 
 const stored = (page: Page, name: string) => page.evaluate((key) => JSON.parse(localStorage.getItem(`mansoo-wiki.${key}`) ?? 'null'), name);
+const topicCount = JSON.parse(readFileSync('content/catalog.json', 'utf8')).categories.flatMap((c: { topics: unknown[] }) => c.topics).length;
 /** Opens the search dialog with the / key and returns its text box. */
 async function openSearch(page: Page) {
   const words = page.locator('dialog input, [role=dialog] input').first();
@@ -58,7 +60,7 @@ for (const font of Object.keys(READING_FONTS))
 test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Mansoo Wiki' })).toBeVisible();
-  await expect(page.locator('.wiki-topic-card')).toHaveCount(13);
+  await expect(page.locator('.wiki-topic-card')).toHaveCount(topicCount);
   await noSideScroll(page);
   await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
   await expect(page).toHaveURL('/algorithms');

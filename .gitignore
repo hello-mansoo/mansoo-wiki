@@ -10,8 +10,9 @@ next-env.d.ts
 test-results/
 playwright-report/
 .DS_Store
-# Says which pages are private (shape: content.private.example.mjs)
-content.private.mjs
+# Says which pages are private (shape: content.private.example.mjs), and any copy of it
+content.private*
+!content.private.example.mjs
 # Built from content/ by scripts/build-content.mjs
 src/generated/
 public/data/

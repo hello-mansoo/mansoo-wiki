@@ -2,6 +2,7 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import { SiteScripts } from '@/analytics/SiteScripts';
+import { SITE } from '@/lib/site';
 import { readPage, readTopic } from '@/wiki/screens/readContent';
 import { topics } from '@/wiki/reader/tree';
 import { WikiArticle } from '@/wiki/screens/WikiArticle';
@@ -26,8 +27,8 @@ export const siteLayout = (lang: WikiLang) =>
     );
   };
 
-export const homeScreen = () => ({
-  metadata: { alternates: { canonical: '/' } } satisfies Metadata,
+export const homeScreen = (lang: WikiLang) => ({
+  metadata: { description: lang === 'en' ? SITE.descriptionEn : SITE.description, alternates: { canonical: '/' } } satisfies Metadata,
   Screen: () => <WikiHome />,
 });
 

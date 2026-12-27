@@ -17,9 +17,9 @@ Follow the patterns below so that everyone's work, human or not, fits together. 
 ```bash
 npm run dev            # http://localhost:3000
 npm run content:build  # checks every page; lists all problems at once
-npm test               # unit tests, about 2 seconds
-npm run verify         # everything a pull request must pass; every deployment runs it again
-npm run test:e2e       # real browsers; run it when a screen changes
+npm test               # content build and unit tests, a few seconds
+npm run verify         # what a deployment must pass, about a minute
+npm run test:e2e       # real browsers; run it when a screen changes. A pull request must pass both
 ```
 
 ## Rules that must hold
@@ -29,11 +29,13 @@ npm run test:e2e       # real browsers; run it when a screen changes
 3. **Do not rename a key in `src/lib/storageKeys.ts`** or change the shape of what it holds. Readers have notes there.
 4. **Never commit** `.env.local`, `content.private.mjs`, keys or personal details.
 5. **Do not edit build output**: `src/generated/`, `public/data/`, `public/fonts/nanum-*`.
-6. **Work on a branch.** A merge to `main` goes live by itself, if `npm run verify` passes there.
+6. **Work on a branch, and leave `main` to the maintainer.** A merge there goes live by itself. Do not push to it, merge into it or make a release unless the maintainer asked for that.
+7. **Do not loosen a check to get past it.** No skipped or deleted test, no `-u` for a change you did not mean, no lint comment, no wider `MAY_USE`, no shorter `verify`. If a check is wrong, say so and change it on its own.
+8. **No new package without a reason** that you give in the pull request: what it saves, and what the reader has to download.
 
 ## Where things go
 
-- Imports only go down: `app` → `wiki/screens` → `shell` → `parts` → `blocks` → `figure` → `sketch`, with `reader` → `model` → `sketch` beside them and `ui`, `offline`, `alpaca`, `lib` below ([picture](docs/ARCHITECTURE.md#layers)). Something lower needs something higher? Pass it in as an argument or a prop. Lint and `src/imports.test.ts` fail otherwise; fix the import, do not silence the rule.
+- Imports only go down: `app` → `wiki/screens` → `shell` → `parts` → `blocks` → `figure` → `sketch`, with `reader` → `model` → `sketch` beside them and `ui`, `offline`, `alpaca`, `lib` below ([picture](docs/ARCHITECTURE.md#layers)). Something lower needs something higher? Pass it in as an argument or a prop. Lint and `src/imports.test.ts` fail otherwise; fix the import.
 - `src/wiki/sketch/` and `src/wiki/model/` are pure TypeScript that plain Node can run: relative imports **with `.ts`**, no packages, no `enum`, no constructor parameter properties.
 - Nothing on a page moves after it has appeared. Work a layout out before drawing, let CSS choose, or keep the place ([how](docs/ARCHITECTURE.md#a-page-opens-finished)).
 - Look in `src/ui/` and `src/styles/tokens.css` before making a part, a colour or a size. Styles sit in the file of their layer in `src/styles/wiki/`.

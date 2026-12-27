@@ -20,7 +20,7 @@
 Most notes tell you *what* the answer is. These pages show *how it gets there*: a starting state, one event at a time, the rule that changes it, and the point where the rule breaks.
 
 - **For readers.** 300+ pages on computer science, economics, finance and more, each in Korean and English. No account.
-- **Yours stays yours.** What you mark as understood, your comments and your notes are saved in your own browser and never sent to a server.
+- **Yours stays yours.** What you mark as understood, your comments and your notes are saved in your own browser and never sent to a server. The live site measures visits and page speed ([JENNIFER Front](https://jennifersoft.com)); that never includes what you type.
 - **Small on purpose.** No database and no login. The documents are Markdown files in this repository.
 
 ## Make your own
@@ -39,9 +39,9 @@ flowchart LR
 2. **Ask for a page.** Claude Code, Codex and Cursor find the house rules in [AGENTS.md](AGENTS.md), so a short request works:
    > Write a page about how NAT lets a whole home share one address, in the Networks section of Computer Science, in Korean and English, with a step figure. Then run the content build and fix what it reports.
 3. **Read it yourself.** The build finds broken pages, not wrong facts.
-4. **Push.** On [Vercel](https://vercel.com/new), importing the fork is enough. No settings are required.
+4. **Push.** On [Vercel](https://vercel.com/new), importing the fork is enough. No settings are required. Publish your own documents, not the ones here: they are [not under the MIT licence](LICENSE-CONTENT.md).
 
-**Starting from an empty wiki?** Replace what is in `content/` with your own `catalog.json`, one topic and one page: [Writing a page](docs/WRITING.md) shows the files. Then change the name in `src/lib/site.ts` and the character in `src/alpaca/draw.ts`, and run `npm run images`. The browser tests in `tests/` open pages of this wiki, so point them at yours. The documents and the alpaca here are not covered by the MIT licence ([details](#licence-and-credits)).
+**Starting from an empty wiki?** Replace what is in `content/` with your own `catalog.json`, one topic and one page: [Writing a page](docs/WRITING.md) shows the files. Then change the name in `src/lib/site.ts` and the character in `src/alpaca/draw.ts`, and run `npm run images`. The browser tests in `tests/` open pages of this wiki, so point them at yours.
 
 **Want to improve this one instead?** Pull requests are welcome, for a typo as much as for a feature. See [Contributing](#contributing).
 
@@ -155,7 +155,7 @@ Found a mistake, or want to improve something? Start with [CONTRIBUTING.md](CONT
 | Part | Licence |
 |---|---|
 | Code | [MIT](LICENSE) |
-| Documents in `content/` | All rights reserved. Read, link and quote them; please ask before republishing |
-| The alpaca and the images made from it (`src/alpaca/`, icons, share image) | All rights reserved. Please use your own character in a fork |
+| Documents in `content/` | [All rights reserved](LICENSE-CONTENT.md). Read, link and quote them; please ask before republishing |
+| The alpaca and the images made from it (`src/alpaca/`, icons, share image) | [All rights reserved](LICENSE-CONTENT.md). Please use your own character in a fork |
 | Pretendard, Nanum Myeongjo, Nanum Pen Script | SIL Open Font License |
 | DejaVu | [Its own licence](public/fonts/dejavu/LICENSE.txt) |

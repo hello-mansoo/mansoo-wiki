@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 import { alpacaIcon, alpacaReading } from '../src/alpaca/draw.ts';
+import { SITE } from '../src/lib/site.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (name) => path.join(root, name);
@@ -40,7 +41,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<style>${font(400, 'Pretendard-Regular.woff2')}${font(700, 'Pretendard-Bold.woff2')}
 body{margin:0;width:1200px;height:630px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:0 70px 0 90px;font-family:Pretendard;color:#111827;word-break:keep-all;background:#f6f8fb radial-gradient(#d9e3f0 1.6px,transparent 1.9px) 0 0/30px 30px}
 h1{margin:0 0 20px;font-size:92px;letter-spacing:-.02em}p{margin:0;max-width:520px;color:#5f6b7a;font-size:36px;line-height:1.5}svg{width:500px;height:auto}</style>
-<div><h1>Mansoo Wiki</h1><p>한 칸씩 따라가며<br>이해하는 위키</p></div>${alpacaReading()}`);
+<div><h1>${SITE.name}</h1><p>한 칸씩 따라가며<br>이해하는 위키</p></div>${alpacaReading()}`);
 await page.evaluate(() => document.fonts.ready);
 writeFileSync(at('public/og.png'), await sharp(await page.screenshot()).png({ palette: true, quality: 95 }).toBuffer());
 await browser.close();

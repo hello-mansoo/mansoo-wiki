@@ -18,6 +18,11 @@ if (!command) {
   console.error('.env.local에 WIKI_DB_COMMAND(표준 입력으로 psql을 돌리는 명령)를 적어 주세요. CONTRIBUTING.md를 보세요.');
   process.exit(1);
 }
+const words = (process.env.PRIVATE_WORDS ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+if (!words.length) {
+  console.error('.env.local에 PRIVATE_WORDS(공개하면 안 되는 말, 쉼표로 나눔)를 적어 주세요. 비어 있으면 남은 말을 찾아낼 수 없어서 멈췄어요.');
+  process.exit(1);
+}
 
 const rulesFile = path.join(root, 'content.private.mjs');
 if (!existsSync(rulesFile)) {
@@ -49,7 +54,7 @@ if (raw.assets > 0) {
   process.exit(1);
 }
 
-const { files, report } = publish(raw, rules, (process.env.PRIVATE_WORDS ?? '').split(',').map((w) => w.trim()).filter(Boolean));
+const { files, report } = publish(raw, rules, words);
 
 const target = path.join(root, 'content');
 const here = new Map();

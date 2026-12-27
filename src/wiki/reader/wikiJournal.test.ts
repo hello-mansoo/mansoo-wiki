@@ -28,6 +28,13 @@ describe('journal', () => {
     expect(saved()['a/b'].note).toBeNull();
     expect(saved()['a/b'].marks).toHaveLength(1);
   });
+  // What browsers hold since the first version. A new shape may be added; this one must stay readable for good.
+  it('reads a journal written by version 1', async () => {
+    const { parseJournal } = await import('./wikiJournal');
+    const at = '2026-12-24T00:00:00.000Z';
+    const v1 = { pages: { 'a/b': { marks: [{ id: '1', at, hash: 'h', comment: 'c' }], note: { body: 'n', updatedAt: at } } } };
+    expect(parseJournal(structuredClone(v1))).toEqual(v1);
+  });
   it('drops entries it cannot read and keeps the rest', async () => {
     const { parseJournal } = await import('./wikiJournal');
     const at = '2026-12-24T00:00:00.000Z';

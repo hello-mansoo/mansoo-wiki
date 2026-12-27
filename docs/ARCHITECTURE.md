@@ -149,7 +149,7 @@ export const bfs: GraphAlgorithm = {
 | | `mansoo-wiki.view` | Language, reading font, figure style |
 | | `mansoo-wiki.scale` | Text size |
 | | `mansoo-wiki.recent` | The last eight pages |
-| Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing a page request carries |
+| Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing of ours that a page request carries; statistics scripts may add their own |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
 | IndexedDB | `mansoo-wiki` | Topics saved for offline reading |
 | Cache Storage | `shell-…`, `files-v1` | The offline screen and the files it needs |
@@ -172,14 +172,14 @@ flowchart LR
 
 ## Privacy and security
 
-- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. GA4 page views carry the page path only.
+- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. The live site has JENNIFER Front on; the settings panel and the README say so, so change those words when that changes. GA4 page views carry the page path only.
 - **What a reader types never goes into an address.** JENNIFER Front records the full address of the page and of every request. So search sends its words in a request body, and the search page is `/search?s=<number>`, with the words kept in the tab.
 - The Content Security Policy in `next.config.ts` lists every outside host. A new outside request fails until it is added there, on purpose.
 - `content.private.mjs` and `.env.local` say what is private. Git ignores both.
 
 ## Settings and deployment
 
-The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of it: run `npm run test:e2e` yourself. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
+The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch of this repository gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of a deployment. GitHub runs them, and `verify`, on every pull request (`.github/workflows/verify.yml`), also one from a fork, which gets no preview until a maintainer allows it. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
 
 | Variable | Meaning |
 |---|---|

@@ -1,6 +1,7 @@
 export const SITE = {
   name: 'Mansoo Wiki',
   description: '컴퓨터 과학부터 경제까지, 한 칸씩 따라가며 이해하는 위키예요. 그림을 한 단계씩 넘기고, 이해한 것과 메모는 내 브라우저에만 남겨요.',
+  descriptionEn: 'From computer science to the economy, one step at a time. Move through each figure by hand, and keep what you understood and your notes in your own browser.',
 };
 
 /** The address people open. Vercel gives its own when none is set. */
