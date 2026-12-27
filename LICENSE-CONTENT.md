@@ -1,6 +1,6 @@
 # What the MIT License does not cover
 
-The [MIT License](LICENSE) covers the code. These parts are © 2026 Mansoo Kim, all rights reserved:
+The [MIT License](LICENSE) covers the code. These parts are © 2026 hello-mansoo, all rights reserved:
 
 - the documents in `content/`
 - the alpaca and the images made from it: `src/alpaca/`, `public/icons/`, `public/og.png`, and the icons in `src/app/`
