@@ -58,7 +58,7 @@ for (const font of Object.keys(READING_FONTS))
 test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Mansoo Wiki' })).toBeVisible();
-  await expect(page.locator('.wiki-topic-card')).toHaveCount(11);
+  await expect(page.locator('.wiki-topic-card')).toHaveCount(13);
   await noSideScroll(page);
   await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
   await expect(page).toHaveURL('/algorithms');
