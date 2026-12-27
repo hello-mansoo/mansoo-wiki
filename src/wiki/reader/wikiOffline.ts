@@ -17,6 +17,13 @@ async function get<T>(path: string): Promise<T> {
 
 export const offlineMeta = async (): Promise<OfflineMeta> => (await offlineGet<OfflineMeta>('meta', META)) ?? EMPTY_META;
 const saveMeta = (meta: OfflineMeta) => offlineWrite({ put: [['meta', META, meta]] });
+/** One change of the bookkeeping at a time, so each starts from what the one before it left. */
+let last: Promise<unknown> = Promise.resolve();
+function inTurn<T>(change: () => Promise<T>) {
+  const mine = last.then(change);
+  last = mine.catch(() => undefined);
+  return mine;
+}
 
 /** What the site has now. */
 export const offlineManifest = () => get<OfflineManifest>('manifest.json');
@@ -24,16 +31,25 @@ export const offlineManifest = () => get<OfflineManifest>('manifest.json');
 export async function downloadOffline(onProgress?: (done: number, total: number) => void) {
   await askToPersist();
   const manifest = await offlineManifest();
-  let meta = await offlineMeta();
-  const plan = offlinePlan(manifest, meta);
-  const have = { topics: { ...meta.have.topics }, pages: { ...meta.have.pages } };
-  plan.dropTopics.forEach((topic) => delete have.topics[topic]);
-  plan.dropPages.forEach((id) => delete have.pages[id]);
-  meta = { ...meta, have };
-  await offlineWrite({
-    remove: [...plan.dropTopics.map((t) => ['topics', t] as [OfflineStore, string]), ...plan.dropPages.map((id) => ['pages', id] as [OfflineStore, string])],
-    put: [['meta', META, meta]],
-  });
+  const before = await offlineMeta();
+  const plan = offlinePlan(manifest, before);
+  // The reader may change a choice, remove the copy or start a second download meanwhile, so every write starts from the
+  // bookkeeping as it is by then and adds only what this step saved. A copy removed meanwhile stays removed.
+  const record = (change: (meta: OfflineMeta) => void, files: Parameters<typeof offlineWrite>[0] = {}) =>
+    inTurn(async () => {
+      const meta = structuredClone(await offlineMeta());
+      if (before.savedAt && !meta.savedAt) return false;
+      change(meta);
+      await offlineWrite({ ...files, put: [...(files.put ?? []), ['meta', META, meta]] });
+      return true;
+    });
+  await record(
+    ({ have }) => {
+      plan.dropTopics.forEach((topic) => delete have.topics[topic]);
+      plan.dropPages.forEach((id) => delete have.pages[id]);
+    },
+    { remove: [...plan.dropTopics.map((t) => ['topics', t] as [OfflineStore, string]), ...plan.dropPages.map((id) => ['pages', id] as [OfflineStore, string])] },
+  );
   const total = plan.fetch.length;
   for (const [index, step] of plan.fetch.entries()) {
     const entry = manifest.topics[step.topic];
@@ -46,21 +62,22 @@ export async function downloadOffline(onProgress?: (done: number, total: number)
         await Promise.all(step.pages.slice(i, i + 6).map(async (slug) => void (views[slug] = await get<WikiPageView>(`pages/${step.topic}/${slug}.json`))));
     }
     const got = step.pages.filter((slug) => views[slug]);
-    got.forEach((slug) => (have.pages[`${step.topic}/${slug}`] = entry.pages[slug][0]));
-    have.topics[step.topic] = entry.view;
-    await offlineWrite({
-      put: [['topics', step.topic, topic], ...got.map((slug) => ['pages', `${step.topic}/${slug}`, views[slug]] as [OfflineStore, string, unknown]), ['meta', META, meta]],
-    });
+    const kept = await record(
+      ({ have }) => {
+        got.forEach((slug) => (have.pages[`${step.topic}/${slug}`] = entry.pages[slug][0]));
+        have.topics[step.topic] = entry.view;
+      },
+      { put: [['topics', step.topic, topic], ...got.map((slug) => ['pages', `${step.topic}/${slug}`, views[slug]] as [OfflineStore, string, unknown])] },
+    );
+    if (!kept) return;
     onProgress?.(index + 1, total);
   }
-  meta = { ...meta, savedAt: new Date().toISOString() };
-  await saveMeta(meta);
-  return meta;
+  await record((meta) => void (meta.savedAt = new Date().toISOString()));
 }
 
 /** Which topics to keep and whether to update on its own. */
-export const saveOfflineChoice = async (choice: Partial<Pick<OfflineMeta, 'topics' | 'auto'>>) => saveMeta({ ...(await offlineMeta()), ...choice });
-export const clearOffline = () => offlineWrite({ clear: ['meta', 'topics', 'pages'] });
+export const saveOfflineChoice = (choice: Partial<Pick<OfflineMeta, 'topics' | 'auto'>>) => inTurn(async () => saveMeta({ ...(await offlineMeta()), ...choice }));
+export const clearOffline = () => inTurn(() => offlineWrite({ clear: ['meta', 'topics', 'pages'] }));
 
 /** On opening the wiki: a copy set to update itself does so when the change is small. True when the reader should be asked. */
 export async function autoUpdateOffline() {

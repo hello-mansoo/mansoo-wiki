@@ -10,17 +10,17 @@ async function search(query: string, lang: WikiLang, offline: boolean): Promise<
   if (!offline)
     try {
       const response = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: query, lang }) });
-      if (response.ok) return response.json();
+      if (response.ok) return await response.json();
     } catch {
-      /* no network: the copy below */
+      /* no network, or an answer from something in between: the copy below */
     }
   return searchOffline(query, lang);
 }
 
 type Found = { state: 'idle' } | { state: 'loading' } | { state: 'error' } | { state: 'ready'; results: WikiSearchView['results'] };
 
-/** Searches `wait` milliseconds after the last change of the words. */
-export function useSearch(raw: string, wait: number): Found {
+/** Searches `wait` milliseconds after the last change of the words. While someone types, the last answer stays until the next one is there. */
+export function useSearch(raw: string, { wait = 0, typing = false } = {}): Found {
   const query = raw.trim();
   const lang = useWikiView().pageLang;
   const offline = useContext(OfflineContext);
@@ -41,8 +41,7 @@ export function useSearch(raw: string, wait: number): Found {
     };
   }, [key, query, lang, offline, wait]);
   if (!query) return { state: 'idle' };
-  // While the next words load, the last answer stays on screen.
-  if (found?.view) return { state: 'ready', results: found.view.results };
+  if (found?.view && (typing || found.key === key)) return { state: 'ready', results: found.view.results };
   return { state: found?.key === key ? 'error' : 'loading' };
 }
 

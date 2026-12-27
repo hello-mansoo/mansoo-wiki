@@ -9,28 +9,24 @@
 //   divides by uiZoom() (Popover, diagram pan).
 
 import { KEYS } from "@/lib/storageKeys";
+import { TEXT_SIZES } from "@/lib/textSizes";
 
-export const UI_SCALE_STEPS = [0.85, 0.9, 1, 1.1, 1.2, 1.3] as const;
-export const UI_SCALE_KEY = KEYS.scale;
-export const UI_SCALE_MIN_LAYOUT_WIDTH = 320;
-const ZOOM_MIN = 0.9;
-const ZOOM_MAX = 1.2;
 const DEFAULT_VIEWPORT = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
 
-export type UiScaleMode = "viewport" | "zoom";
+type UiScaleMode = "viewport" | "zoom";
 
 type State = { scale: number; mode: UiScaleMode; baseWidth: number };
 let state: State = { scale: 1, mode: "zoom", baseWidth: 0 };
 const listeners = new Set<() => void>();
 
-export function snapScale(value: unknown): number {
+function snapScale(value: unknown): number {
   const n = Number(value);
   if (!Number.isFinite(n)) return 1;
-  return UI_SCALE_STEPS.reduce((best, step) => (Math.abs(step - n) < Math.abs(best - n) ? step : best), 1);
+  return TEXT_SIZES.steps.reduce<number>((best, step) => (Math.abs(step - n) < Math.abs(best - n) ? step : best), 1);
 }
 
 /** Touch-first devices honour the viewport meta; iPadOS reports itself as a Mac with touch points. */
-export function detectUiScaleMode(nav: Pick<Navigator, "userAgent" | "maxTouchPoints"> = navigator, coarse = matchesCoarse()): UiScaleMode {
+function detectUiScaleMode(nav: Pick<Navigator, "userAgent" | "maxTouchPoints"> = navigator, coarse = matchesCoarse()): UiScaleMode {
   const ua = nav.userAgent || "";
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return "viewport";
   if (/Macintosh/.test(ua) && (nav.maxTouchPoints ?? 0) > 1) return "viewport";
@@ -47,9 +43,8 @@ function matchesCoarse() {
 
 /** Steps this device may use: zoom mode stays within 90–120%; viewport mode never lays out narrower than 320px. */
 export function allowedUiScaleSteps(mode: UiScaleMode, baseWidth: number): number[] {
-  return UI_SCALE_STEPS.filter((step) =>
-    mode === "zoom" ? step >= ZOOM_MIN && step <= ZOOM_MAX : step === 1 || baseWidth / step >= UI_SCALE_MIN_LAYOUT_WIDTH,
-  );
+  const { steps, zoom, narrowest } = TEXT_SIZES;
+  return steps.filter((step) => (mode === "zoom" ? step >= zoom[0] && step <= zoom[1] : step === 1 || baseWidth / step >= narrowest));
 }
 
 export function viewportContentFor(baseWidth: number, scale: number) {
@@ -93,24 +88,22 @@ function apply() {
 
 function readStored() {
   try {
-    return snapScale(window.localStorage.getItem(UI_SCALE_KEY) ?? 1);
+    return snapScale(window.localStorage.getItem(KEYS.scale) ?? 1);
   } catch {
     return 1;
   }
 }
 
 /** Chooses the largest allowed step not above the wanted one (a fold or rotation can make a step too narrow). */
-function fit(wanted: number) {
-  const steps = allowedUiScaleSteps(state.mode, state.baseWidth);
-  return steps.includes(wanted) ? wanted : steps.filter((s) => s <= wanted).pop() ?? 1;
-}
+export const fitUiScale = (wanted: number, steps: number[]) => steps.filter((step) => step <= wanted).pop() ?? 1;
+const fit = (wanted: number) => fitUiScale(wanted, allowedUiScaleSteps(state.mode, state.baseWidth));
 
 export function setUiScale(next: number) {
   const scale = fit(snapScale(next));
   state = { ...state, scale };
   try {
-    if (scale === 1) window.localStorage.removeItem(UI_SCALE_KEY);
-    else window.localStorage.setItem(UI_SCALE_KEY, String(scale));
+    if (scale === 1) window.localStorage.removeItem(KEYS.scale);
+    else window.localStorage.setItem(KEYS.scale, String(scale));
   } catch {
     /* private mode: the choice lasts this visit */
   }

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WikiBottomBar } from './WikiBottomBar';
 import { WIKI_PAGE_LINK_WORDS, wikiPageSides } from '../model/wikiConnections';
 import { WIKI_LINK_KINDS, wikiHeadings, type WikiLinkKind } from '../model/wikiDomain';
+import { dayOf } from '../reader/dates';
 import { rememberRecent } from '../reader/wikiJournal';
 import { WikiLink } from '../parts/WikiLink';
 import { WikiLinkRow } from '../parts/WikiLinkRows';
@@ -34,11 +35,6 @@ function linkGroups(view: WikiPageView, lang: WikiLang) {
     }
   }
   return groups;
-}
-
-function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 /** Under the title: a one-tap language switch, and what happens when the English version is missing or older. */
@@ -87,7 +83,7 @@ export function WikiArticle({ view }: { view: WikiPageView }) {
   const groups = useMemo(() => linkGroups(view, lang), [view, lang]);
   const nameOf = (stub: WikiPageStub) => (en && stub.titleEn ? stub.titleEn : stub.title);
   // "Today" is the reader's, not the day the page was built.
-  const stale = hydrated && p.reviewAfter && p.reviewAfter < today();
+  const stale = hydrated && p.reviewAfter && p.reviewAfter < dayOf(new Date());
   useEffect(() => {
     rememberRecent(p.id);
   }, [p.id]);

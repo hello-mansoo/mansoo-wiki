@@ -38,7 +38,7 @@ export function WikiSettingsSheet({ view, open, onClose, onOffline, offlineNews 
   }));
   const figures: Array<PillOption<WikiFigure>> = FIGURE_VALUES.map((value) => ({ value, label: S.figures[value][0], hint: S.figures[value][1], preview: <FigureGlyph hand={value === "hand"} /> }));
   return (
-    <Drawer open={open} title={S.title} onClose={onClose} closeLabel={S.close} variant="sheet" className="wiki-sheet">
+    <Drawer open={open} title={S.title} onClose={onClose} closeLabel={S.close} className="wiki-sheet">
       <div className="ui-settings">
         <SettingsSection id="wiki-settings-lang" title={S.language} caption={S.languageHint}>
           <SegmentedControl<"auto" | WikiLang>

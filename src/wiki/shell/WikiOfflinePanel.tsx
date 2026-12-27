@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CloudDownload, X } from 'lucide-react';
 import { storageEstimate } from '@/offline/offlineDb';
+import { Dialog } from '@/ui/Dialog';
 import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from '../model/offlinePlan';
 import { topics } from '../reader/tree';
 import { clearOffline, downloadOffline, offlineManifest, offlineMeta, saveOfflineChoice } from '../reader/wikiOffline';
+import { minuteOf } from '../reader/dates';
 import { useWikiLabel } from '../reader/labels';
 import { useWikiWords } from '../reader/wikiWords';
 
@@ -12,17 +14,11 @@ function size(n: number) {
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
-const two = (n: number) => String(n).padStart(2, '0');
-function when(iso: string) {
-  const d = new Date(iso);
-  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
-}
 
 /** The offline copy: what is in this browser, what is new on the site, topics to keep, storage used. */
 export function WikiOfflinePanel({ onClose }: { onClose: () => void }) {
   const O = useWikiWords().offlinePanel;
   const L = useWikiLabel();
-  const ref = useRef<HTMLDialogElement>(null);
   const [meta, setMeta] = useState<OfflineMeta>(EMPTY_META);
   const [manifest, setManifest] = useState<OfflineManifest | null>(null);
   const plan = useMemo(() => (manifest ? offlinePlan(manifest, meta) : null), [manifest, meta]);
@@ -40,10 +36,6 @@ export function WikiOfflinePanel({ onClose }: { onClose: () => void }) {
       setError(navigator.onLine === false ? O.offlineNow : O.checkFailed((e as Error).message));
     }
   }, [O]);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
   useEffect(() => {
     // Reads the copy and asks the site what is new; the answers arrive later.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -76,15 +68,7 @@ export function WikiOfflinePanel({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <dialog
-      ref={ref}
-      className="wiki-offline"
-      aria-labelledby="wiki-offline-title"
-      onClose={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <Dialog className="wiki-offline" aria-labelledby="wiki-offline-title" onClose={onClose}>
       <header className="wiki-offline__head">
         <h2 id="wiki-offline-title">
           <CloudDownload size={18} aria-hidden="true" /> {O.title}
@@ -93,16 +77,16 @@ export function WikiOfflinePanel({ onClose }: { onClose: () => void }) {
           <X size={18} />
         </button>
       </header>
-      <p className="wiki-muted">{O.lastSaved(meta.savedAt ? when(meta.savedAt) : O.never)}</p>
+      <p className="wiki-muted">{O.lastSaved(meta.savedAt ? minuteOf(new Date(meta.savedAt)) : O.never)}</p>
       {plan && planHasWork(plan) ? (
         <div className="wiki-offline__new">
           <span>
-            <strong>{meta.savedAt ? O.newContent : O.firstTime}</strong>
+            <strong>{!plan.fetch.length ? O.leftOver : meta.savedAt ? O.newContent : O.firstTime}</strong>
             <br />
-            <span className="wiki-muted">{O.counts(plan.newPages, plan.changedPages, plan.removedPages, size(plan.bytes))}</span>
+            <span className="wiki-muted">{plan.fetch.length ? O.counts(plan.newPages, plan.changedPages, plan.removedPages, size(plan.bytes)) : O.leftOverPages(plan.dropPages.length)}</span>
           </span>
           <button type="button" className="primary" onClick={download} disabled={progress !== null}>
-            {O.get}
+            {plan.fetch.length ? O.get : O.tidy}
           </button>
         </div>
       ) : plan ? (
@@ -132,6 +116,6 @@ export function WikiOfflinePanel({ onClose }: { onClose: () => void }) {
       <button type="button" className="wiki-offline__clear" onClick={() => void clearOffline().then(refresh)} disabled={!meta.savedAt || progress !== null}>
         {O.remove}
       </button>
-    </dialog>
+    </Dialog>
   );
 }

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Lightbulb, ListTree, NotebookPen } from 'lucide-react';
 import { Drawer } from '@/ui/Drawer';
+import { daysBetween } from '../reader/dates';
 import { addMark, entryOf, removeLastMark, saveNote, useWikiJournal, type WikiMark, type WikiNote } from '../reader/wikiJournal';
 import { useWikiNavigate } from '../parts/WikiLink';
 import { useShell } from '../shell/WikiShell';
 import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';
 import { useWikiWords } from '../reader/wikiWords';
 
-const DAY = 86_400_000;
-const daysSince = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
+const daysSince = (at: string) => daysBetween(new Date(at), new Date());
 
 /**
  * A floating bottom bar for reading: contents, note, "이해했어요" with how many times this page was understood, and
@@ -21,6 +21,9 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
   const { marks, note } = entryOf(useWikiJournal(), page.id);
   const [toast, setToast] = useState<string | null>(null);
   const [sheet, setSheet] = useState<'note' | 'mark' | null>(null);
+  // Closing a sheet, also by accident, keeps what was typed in it for as long as this page is open.
+  const [noteDraft, setNoteDraft] = useState<string | null>(null);
+  const [comment, setComment] = useState('');
   const timer = useRef<number>(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const say = (text: string) => {
@@ -68,8 +71,11 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
       {sheet === 'mark' ? (
         <JourneySheet
           marks={marks}
-          onMark={(comment) => {
+          text={comment}
+          setText={setComment}
+          onMark={() => {
             say(addMark(page.id, page.hash, comment) ? W.bar.marked(count + 1) : W.bar.notKept);
+            setComment('');
             close();
           }}
           onUndo={undo}
@@ -79,8 +85,11 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
       {sheet === 'note' ? (
         <NoteSheet
           note={note}
+          text={noteDraft ?? note?.body ?? ''}
+          setText={setNoteDraft}
           onSave={(body) => {
             say(!saveNote(page.id, body) ? W.bar.notKept : body.trim() ? W.bar.noteSaved : W.bar.noteDeleted);
+            setNoteDraft(null);
             close();
           }}
           onClose={close}
@@ -90,12 +99,13 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
   );
 }
 
-function NoteSheet({ note, onSave, onClose }: { note: WikiNote | null; onSave: (body: string) => void; onClose: () => void }) {
+type Typed = { text: string; setText: (text: string) => void; onClose: () => void };
+
+function NoteSheet({ note, text, setText, onSave, onClose }: Typed & { note: WikiNote | null; onSave: (body: string) => void }) {
   const W = useWikiWords();
-  const [text, setText] = useState(note?.body ?? '');
   const changed = text !== (note?.body ?? '');
   return (
-    <Drawer open title={W.note.title} onClose={onClose} closeLabel={W.note.close} variant="sheet">
+    <Drawer open title={W.note.title} onClose={onClose} closeLabel={W.note.close}>
       <div className="wiki-sheet-form">
         <textarea
           aria-label={W.note.field}
@@ -124,12 +134,11 @@ function NoteSheet({ note, onSave, onClose }: { note: WikiNote | null; onSave: (
  * "이해했어요" and the journey of every earlier one: how many times, when, and what was written then.
  * Oldest first, so the line reads as the path taken; a gap in days and a changed page are marked on the way.
  */
-function JourneySheet({ marks, onMark, onUndo, onClose }: { marks: WikiMark[]; onMark: (comment: string) => void; onUndo: () => void; onClose: () => void }) {
+function JourneySheet({ marks, text, setText, onMark, onUndo, onClose }: Typed & { marks: WikiMark[]; onMark: () => void; onUndo: () => void }) {
   const W = useWikiWords();
-  const [text, setText] = useState('');
   const dateOf = (iso: string) => new Date(iso).toLocaleDateString(W.locale, { year: 'numeric', month: 'long', day: 'numeric' });
   return (
-    <Drawer open title={W.journey.title} onClose={onClose} closeLabel={W.journey.close} variant="sheet" className="wiki-journey">
+    <Drawer open title={W.journey.title} onClose={onClose} closeLabel={W.journey.close} className="wiki-journey">
       <div className="wiki-journey__compose">
         <textarea
           aria-label={W.journey.field}
@@ -139,10 +148,10 @@ function JourneySheet({ marks, onMark, onUndo, onClose }: { marks: WikiMark[]; o
           onChange={(e) => setText(e.target.value)}
           placeholder={W.journey.placeholder}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) onMark(text);
+            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) onMark();
           }}
         />
-        <button type="button" className="primary" onClick={() => onMark(text)}>
+        <button type="button" className="primary" onClick={onMark}>
           {marks.length ? W.journey.nth(marks.length + 1) : W.journey.first}
         </button>
       </div>
@@ -154,7 +163,7 @@ function JourneySheet({ marks, onMark, onUndo, onClose }: { marks: WikiMark[]; o
           <ol>
             {marks.map((mark, i) => {
               const before = marks[i - 1];
-              const gap = before ? Math.round((Date.parse(mark.at) - Date.parse(before.at)) / DAY) : 0;
+              const gap = before ? daysBetween(new Date(before.at), new Date(mark.at)) : 0;
               return (
                 <li key={mark.id}>
                   <span className="wiki-journey__dot" aria-hidden="true">

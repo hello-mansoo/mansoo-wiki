@@ -16,8 +16,8 @@ import { WIKI_WORDS } from "../reader/wikiWords";
 const PLUGINS: ComponentProps<typeof ReactMarkdown>["remarkPlugins"] = [[remarkGfm, { singleTilde: false }], remarkCjkFriendly];
 
 const WORDS = {
-  ko: { output: "실행 결과", code: "코드", copy: "복사", copied: "복사됨", unreadable: "블록을 읽지 못해 원문 그대로 보여 줍니다" },
-  en: { output: "Output", code: "Code", copy: "Copy", copied: "Copied", unreadable: "A block could not be read, so the text is shown as written" },
+  ko: { output: "실행 결과", code: "코드", copy: "복사", copied: "복사됨", notCopied: "복사하지 못했어요", unreadable: "블록을 읽지 못해 원문 그대로 보여 줍니다" },
+  en: { output: "Output", code: "Code", copy: "Copy", copied: "Copied", notCopied: "Could not copy", unreadable: "A block could not be read, so the text is shown as written" },
 };
 
 function textOf(node: ReactNode): string {
@@ -65,7 +65,7 @@ function Diagram({ source }: { source: string }) {
 }
 
 function CodeBlock({ language, source }: { language: string; source: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"copied" | "notCopied" | null>(null);
   const w = WORDS[useBlockPage().lang];
   return (
     <figure className="wiki-code">
@@ -73,14 +73,18 @@ function CodeBlock({ language, source }: { language: string; source: string }) {
         <span>{language === "text" ? w.output : language || w.code}</span>
         <button
           type="button"
-          onClick={() => {
-            void navigator.clipboard?.writeText(source).then(() => {
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 1500);
-            });
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(source);
+              setCopied("copied");
+            } catch {
+              // There is no clipboard without https, and a browser may refuse.
+              setCopied("notCopied");
+            }
+            window.setTimeout(() => setCopied(null), 1500);
           }}
         >
-          {copied ? w.copied : w.copy}
+          {w[copied ?? "copy"]}
         </button>
       </figcaption>
       <pre>

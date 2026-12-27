@@ -1,153 +1,53 @@
-/* Side panel and sheet */
+/* Sheet: from the bottom on a phone, a dialog in the middle on a wide screen. The dim covers the whole screen, corners too. */
 .drawer {
   position: fixed;
-  inset: 0;
+  inset: var(--ui-viewport-top, 0px) auto auto var(--ui-viewport-left, 0px);
   z-index: 80;
   display: flex;
-  justify-content: flex-end;
+  width: var(--ui-viewport-width, 100vw);
+  height: var(--ui-viewport-height, 100dvh);
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
-
 .drawer__backdrop {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  inset: -2px;
   border: 0;
   background: rgba(3, 7, 13, 0.68);
   backdrop-filter: blur(2px);
   pointer-events: auto;
 }
-
 .drawer__panel {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  width: clamp(460px, 52vw, 760px);
-  height: 100dvh;
-  max-width: 60vw;
-  border-radius: 0;
-  border-right: 0;
-  border-top: 0;
-  border-bottom: 0;
-  border-left: 1px solid var(--ui-border);
-  background: var(--ui-surface);
-  box-shadow: none;
-  pointer-events: auto;
-  transform: translateX(0);
-  animation: drawer-enter 160ms ease-out;
-}
-
-.drawer__header {
-  display: flex;
-  min-width: 0;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--ui-border);
-  padding: 14px 16px;
-}
-
-.drawer__header > div {
-  min-width: 0;
-}
-
-.drawer__close {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  min-height: 32px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.drawer__body {
-  width: 100%;
-  min-height: 0;
-  overflow: auto;
-  padding: 14px 16px 18px;
-}
-
-@keyframes drawer-enter {
-  from {
-    transform: translateX(18px);
-    opacity: 0.85;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .drawer__panel {
-    width: 100vw;
-    max-width: none;
-  }
-}
-
-/* Shared parts */
-.drawer {
-  inset: var(--ui-viewport-top, 0px) auto auto var(--ui-viewport-left, 0px);
-  width: var(--ui-viewport-width, 100vw);
-  height: var(--ui-viewport-height, 100dvh);
-}
-.drawer .drawer__panel { height: 100%; max-height: 100%; min-height: 0; }
-
-@media (max-width: 767px) {
-  .drawer__header {
-    padding-top: calc(var(--ui-space-4) + env(safe-area-inset-top));
-    padding-left: max(var(--ui-space-4), env(safe-area-inset-left));
-    padding-right: max(var(--ui-space-4), env(safe-area-inset-right));
-  }
-  .drawer__body {
-    padding-bottom: calc(var(--ui-space-4) + env(safe-area-inset-bottom));
-    padding-left: max(var(--ui-space-4), env(safe-area-inset-left));
-    padding-right: max(var(--ui-space-4), env(safe-area-inset-right));
-  }
-  .drawer__close {
-    width: var(--ui-touch-target);
-    height: var(--ui-touch-target);
-    min-width: var(--ui-touch-target);
-    min-height: var(--ui-touch-target);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drawer__panel { animation: none; }
-}
-/* Sheet: from the bottom on a phone, a dialog in the middle on a wide screen. The dim covers the whole screen, corners too. */
-.drawer.drawer--sheet { align-items: center; justify-content: center; }
-.drawer.drawer--sheet .drawer__backdrop { position: fixed; inset: -2px; }
-.drawer.drawer--sheet .drawer__panel {
   width: min(560px, calc(100% - 32px));
-  height: auto;
-  max-width: none;
+  min-height: 0;
   max-height: min(86dvh, 760px);
+  grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
-  border: 0;
   border-radius: 18px;
   background: var(--ui-bg);
   background-clip: padding-box;
   box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+  pointer-events: auto;
   animation: ui-sheet-pop 180ms ease-out;
 }
-.drawer.drawer--sheet .drawer__header { align-items: center; border-bottom: 0; padding: 16px 20px 4px; background: transparent; }
-.drawer.drawer--sheet .drawer__header h3 { margin: 0; font-size: 18px; font-weight: 700; }
-.drawer.drawer--sheet .drawer__close {
-  display: inline-flex; width: 36px; height: 36px; min-width: 36px; min-height: 36px;
+.drawer__header { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 4px; }
+.drawer__header h3 { min-width: 0; margin: 0; font-size: 18px; font-weight: 700; }
+.drawer__close {
+  display: inline-flex; flex: 0 0 auto; width: 36px; height: 36px; min-width: 36px; min-height: 36px;
   align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%;
   background: var(--ui-border); color: var(--ui-muted);
 }
-.drawer.drawer--sheet .drawer__close:hover { background: var(--ui-border-strong); color: var(--ui-text); }
-.drawer.drawer--sheet .drawer__body { overflow-y: auto; padding: 8px 20px 24px; }
+.drawer__close:hover { background: var(--ui-border-strong); color: var(--ui-text); }
+.drawer__body { width: 100%; min-height: 0; overflow: auto; padding: 8px 20px 24px; }
 @keyframes ui-sheet-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes ui-sheet-up { from { transform: translateY(100%); } }
 @media (max-width: 640px) {
-  .drawer.drawer--sheet { align-items: flex-end; }
-  .drawer.drawer--sheet .drawer__panel {
+  .drawer { align-items: flex-end; }
+  .drawer__panel {
     width: 100%;
     max-height: 88dvh;
     grid-template-rows: auto auto minmax(0, 1fr);
@@ -155,13 +55,13 @@
     border-radius: 18px 18px 0 0;
     animation: ui-sheet-up 220ms ease-out;
   }
-  .drawer.drawer--sheet .drawer__panel::before {
+  .drawer__panel::before {
     content: ""; justify-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: var(--ui-border-strong);
   }
-  .drawer.drawer--sheet .drawer__header { padding-top: 10px; }
-  .drawer.drawer--sheet .drawer__close { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .drawer__header { padding-top: 10px; }
+  .drawer__close { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .drawer.drawer--sheet .drawer__panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer__panel { animation: none; } }
 
 /* Large segmented switch for a sheet's main choice. */
 .ui-segmented--large { min-height: 42px; padding: 3px; border-radius: 12px; background: var(--ui-border); }

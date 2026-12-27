@@ -32,7 +32,8 @@ export function Steps({ node, render }: BlockProps) {
   const last = steps.length - 1;
   const go = (next: number) => setIndex(Math.max(0, Math.min(last, next)));
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
-    if (all) return;
+    // A figure inside a step turns its own steps.
+    if (all || event.defaultPrevented) return;
     if (event.key === "ArrowRight") {
       go(index + 1);
       event.preventDefault();

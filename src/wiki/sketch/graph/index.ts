@@ -28,9 +28,15 @@ function check(spec: Record<string, unknown>, problems: string[]) {
   }
   const edges = Array.isArray(spec.edges) ? spec.edges : [];
   if (!edges.length || edges.length > 24) problems.push("edges: 1~24개");
+  const drawn = new Set<string>();
   for (const e of edges) {
     if (!Array.isArray(e) || e.length < 2 || e.length > 3 || !ids.has(e[0]) || !ids.has(e[1]) || e[0] === e[1]) problems.push(`edges: ${JSON.stringify(e)}`);
     else if (algorithm?.weighted ? !num(e[2], 0, 999) : e.length === 3 && !num(e[2], 0, 999)) problems.push(`edges: ${JSON.stringify(e)} 비용 0~999`);
+    else {
+      const line = (spec.directed ? [e[0], e[1]] : [e[0], e[1]].sort()).join(" → ");
+      if (drawn.has(line)) problems.push(`edges: ${line} 두 번`);
+      drawn.add(line);
+    }
   }
   if (typeof spec.start !== "string" || !ids.has(spec.start)) problems.push("start: nodes 중 하나");
   if (spec.directed != null && typeof spec.directed !== "boolean") problems.push("directed: true|false");
