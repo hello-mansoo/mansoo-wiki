@@ -1395,18 +1395,19 @@
     backdrop-filter: none;
   }
 }
-.wiki[data-wiki-font="serif"] .wiki-main {
+html[data-wiki-font="serif"]:not([data-font-late]) .wiki-main {
   font-family: "Nanum Myeongjo", "AppleMyungjo", "Noto Serif KR", serif;
 }
 
-.wiki[data-wiki-font="hand"] .wiki-main {
+html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main {
   font-family: "Nanum Pen Script", cursive;
   font-size: 1.18em;
 }
 
-.wiki[data-wiki-font="hand"] .wiki-main :is(code, pre, kbd, .wiki-sketch__state) {
+html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main :is(code, pre, kbd, .wiki-sketch__state) {
   font-size: 0.85em;
 }
+
 .wiki-sketch {
   --sk-ink: var(--ui-text);
   --sk-blue: var(--ui-accent);
@@ -1415,6 +1416,8 @@
   --sk-gray: #aab4c0;
   --sk-done: #e3e8ee;
   --sk-mute: var(--ui-muted);
+  --sk-board: #fafbfc;
+  --sk-words: 1;
   margin: 18px 0;
   padding: 12px 12px 10px;
   border: 1px solid var(--ui-border);
@@ -1429,7 +1432,30 @@
 
 .wiki-sketch__board {
   border-radius: var(--ui-radius-md);
-  background: #fafbfc;
+  background: var(--sk-board);
+}
+
+html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main .wiki-sketch {
+  --sk-words: 1.15;
+}
+
+/* The page holds each picture for a wide and for a narrow page. The board's own width picks one before anything is shown. */
+.wiki-sketch__board {
+  container: board / inline-size;
+}
+
+.wiki-sketch svg.wiki-sketch__narrow {
+  display: none;
+}
+
+@container board (max-width: 535px) {
+  .wiki-sketch svg.wiki-sketch__narrow {
+    display: block;
+  }
+
+  .wiki-sketch svg.wiki-sketch__wide {
+    display: none;
+  }
 }
 
 .wiki-sketch--hand .wiki-sketch__board {
@@ -1450,6 +1476,14 @@
   white-space: pre;
 }
 
+/* A line that runs behind a word stops short of it. */
+.wiki-sketch svg text.sk-halo {
+  paint-order: stroke;
+  stroke: var(--sk-board);
+  stroke-linejoin: round;
+  stroke-width: 6px;
+}
+
 .wiki-sketch--hand svg text {
   font-family: "Nanum Pen Script", cursive;
 }
@@ -1461,8 +1495,11 @@
 .sk-gray { color: var(--sk-gray); }
 .sk-done { color: var(--sk-done); }
 .sk-mute { color: var(--sk-mute); }
+.sk-board { color: var(--sk-board); }
 
 .sk-pen .sk-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: sk-draw 0.5s ease-out var(--d, 0ms) forwards;
 }
 
@@ -1932,6 +1969,11 @@
   min-width: 0;
 }
 
+.wiki-tree__unread {
+  width: 18px;
+  flex: none;
+}
+
 .wiki-tree__read {
   display: inline-flex;
   width: 18px;
@@ -2054,6 +2096,25 @@
   font-size: 15px;
 }
 
+/* One height whatever is on it: the page keeps this place before it knows what goes there. */
+.wiki-shelf {
+  height: 188px;
+}
+
+.wiki-shelf--hint {
+  height: 232px;
+}
+
+.wiki-shelf[data-waiting] {
+  display: none;
+}
+
+html[data-shelves~="recent"] .wiki-shelf[data-waiting="recent"],
+html[data-shelves~="again"] .wiki-shelf[data-waiting="again"],
+html[data-shelves~="noted"] .wiki-shelf[data-waiting="noted"] {
+  display: block;
+}
+
 .wiki-shelf__row {
   display: grid;
   grid-auto-columns: minmax(200px, 240px);
@@ -2078,8 +2139,12 @@
 }
 
 .wiki-shelf__item strong {
+  display: -webkit-box;
+  overflow: hidden;
   font-size: 16px;
   line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .wiki-shelf__item small {

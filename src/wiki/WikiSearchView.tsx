@@ -75,16 +75,32 @@ function Results({ results, onPick }: { results: WikiSearchView['results']; onPi
   );
 }
 
+/** The page before the browser says which words were searched for. */
+export function WikiSearchWaiting() {
+  return (
+    <Column>
+      <SearchHead q="" />
+    </Column>
+  );
+}
+
+function SearchHead({ q }: { q: string }) {
+  const w = useWikiWords();
+  return (
+    <header className="wiki-hero">
+      <h1>{w.searchHeading}</h1>
+      <p className="wiki-summary">{q ? `“${q}”` : '\u00a0'}</p>
+    </header>
+  );
+}
+
 export function WikiSearchPage() {
   const w = useWikiWords();
   const q = searchWordsAt(useSearchParams().get('s'));
   const found = useSearch(q, 0);
   return (
     <Column>
-      <header className="wiki-hero">
-        <h1>{w.searchHeading}</h1>
-        {q ? <p className="wiki-summary">“{q}”</p> : null}
-      </header>
+      <SearchHead q={q} />
       {found.state === 'idle' ? (
         <p className="wiki-muted">{w.typeQuery}</p>
       ) : found.state === 'loading' ? (

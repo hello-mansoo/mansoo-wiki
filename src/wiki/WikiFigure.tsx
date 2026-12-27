@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { drawSketchFrame, type SketchStyle } from "./sketchDraw";
+import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { SketchPicture, type SketchStyle } from "./SketchPicture";
 import { ARRAY_ALGORITHMS, buildWikiSketch, canRunOn, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "./wikiSketch";
 
 /** Words of the picture's own controls, in the page's language (not the screen's). */
@@ -47,7 +47,6 @@ const WORDS = {
 } as const;
 
 const letter = (i: number) => `(${String.fromCharCode(97 + (i % 26))})`;
-const reduceMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** **bold**, ==mark== and `code` become elements; everything else stays text (React escapes it). */
 export function SketchNote({ note }: { note: string }) {
@@ -64,23 +63,19 @@ export function SketchNote({ note }: { note: string }) {
   return <>{parts}</>;
 }
 
-function Thumb({ frame, width, height, style, textScale, label, final }: { frame: SketchFrame; width: number; height: number; style: SketchStyle; textScale: number; label: string; final: boolean }) {
-  const ref = useRef<SVGSVGElement>(null);
-  useLayoutEffect(() => {
-    if (ref.current) drawSketchFrame(ref.current, frame, { width, height, prev: new Set(), animate: false, style, textScale, reduceMotion: true });
-  }, [frame, width, height, style, textScale]);
+function Thumb({ frame, width, height, style, label, final }: { frame: SketchFrame; width: number; height: number; style: SketchStyle; label: string; final: boolean }) {
   return (
     <figure className={final ? "final" : undefined}>
-      <svg ref={ref} role="img" aria-label={label} />
+      <SketchPicture frame={frame} width={width} height={height} style={style} label={label} />
       <figcaption>{label}</figcaption>
     </figure>
   );
 }
 
-type Props = { source: string; figureNo: number; lang: WikiLang; figure: SketchStyle; textScale: number };
+type Props = { source: string; figureNo: number; lang: WikiLang; figure: SketchStyle };
 
 /** For a PDF: every step side by side with its note, the final state marked, then the caption. */
-export function WikiSketchPrint({ source, figureNo, lang, figure, textScale }: Props) {
+export function WikiSketchPrint({ source, figureNo, lang, figure }: Props) {
   const w = WORDS[lang];
   const built = useMemo(() => {
     try {
@@ -107,7 +102,6 @@ export function WikiSketchPrint({ source, figureNo, lang, figure, textScale }: P
             width={built.width}
             height={built.height}
             style={figure}
-            textScale={textScale}
             final={i === last}
             label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ""} — ${sketchNoteText(f.note)}`}
           />
@@ -122,8 +116,14 @@ export function WikiSketchPrint({ source, figureNo, lang, figure, textScale }: P
   );
 }
 
-/** A `::: sketch` block: one picture stepped by hand, with guesses, every step side by side, and a rerun. */
-export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props) {
+/** How the step on screen came about: by going on from the one before it, or by starting over. Otherwise nothing moves. */
+type Move = { to: number; how: "on" | "over"; run: number } | null;
+
+/**
+ * A `::: sketch` block: one picture stepped by hand, with guesses, every step side by side, and a rerun. The picture is
+ * in the page twice, laid out for a wide and for a narrow page, and the style sheet shows the one that fits.
+ */
+export function WikiSketch({ source, figureNo, lang, figure }: Props) {
   const w = WORDS[lang];
   const parsed = useMemo((): { spec: SketchSpec | null; error: string | null } => {
     try {
@@ -132,12 +132,11 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
       return { spec: null, error: error instanceof WikiSketchError ? error.problems.join("; ") : String(error) };
     }
   }, [source]);
-  const box = useRef<HTMLElement>(null);
-  const [narrow, setNarrow] = useState(false);
   const [start, setStart] = useState<string>();
   const [values, setValues] = useState<number[]>();
   const [target, setTarget] = useState<number>();
-  const built = useMemo(() => (parsed.spec ? buildWikiSketch(parsed.spec, { lang, narrow, start, values, target }) : null), [parsed.spec, lang, narrow, start, values, target]);
+  const pictures = useMemo(() => (parsed.spec ? ([false, true] as const).map((narrow) => buildWikiSketch(parsed.spec!, { lang, narrow, start, values, target })) : null), [parsed.spec, lang, start, values, target]);
+  const built = pictures?.[0];
   const [index, setIndex] = useState(0);
   const [guessOn, setGuessOn] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -148,55 +147,13 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
     const s = parsed.spec;
     return s?.kind === "array" ? { values: s.values.join(", "), target: s.target == null ? "" : String(s.target), error: "" } : { values: "", target: "", error: "" };
   });
-  const svg = useRef<SVGSVGElement>(null);
-  const prevKeys = useRef(new Set<string>());
-  const mode = useRef<"still" | "fwd" | "fresh">("still");
-  const seen = useRef(false);
-
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const measure = () => setNarrow(el.clientWidth < 560);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const [move, setMove] = useState<Move>(null);
 
   const last = built ? built.frames.length - 1 : 0;
   const at = Math.min(index, last);
   const frame = built?.frames[at];
 
-  useLayoutEffect(() => {
-    if (!built || !frame || !svg.current) return;
-    const how = mode.current;
-    mode.current = "still";
-    prevKeys.current = drawSketchFrame(svg.current, frame, {
-      width: built.width,
-      height: built.height,
-      prev: how === "fwd" ? prevKeys.current : new Set(),
-      animate: how !== "still",
-      style: figure,
-      textScale,
-      reduceMotion: reduceMotion(),
-    });
-  }, [built, frame, figure, textScale]);
-
-  // The first time the picture scrolls into view it draws itself once.
-  useEffect(() => {
-    const el = box.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((entries) => {
-      if (seen.current || !entries.some((e) => e.isIntersecting) || !built || !frame || !svg.current) return;
-      seen.current = true;
-      prevKeys.current = drawSketchFrame(svg.current, frame, { width: built.width, height: built.height, prev: new Set(), animate: true, style: figure, textScale, reduceMotion: reduceMotion() });
-      io.disconnect();
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [built, frame, figure, textScale]);
-
-  if (!parsed.spec || !built || !frame) {
+  if (!parsed.spec || !pictures || !built || !frame) {
     return (
       <p className="wiki-body__error">
         {w.broken}: {parsed.error}
@@ -208,7 +165,7 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
   const go = (to: number) => {
     const next = Math.max(0, Math.min(last, to));
     if (next === at) return;
-    mode.current = next === at + 1 ? "fwd" : "still";
+    setMove(next === at + 1 ? { to: next, how: "on", run: 0 } : null);
     setIndex(next);
   };
   const onNext = () => {
@@ -231,14 +188,10 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
     go(at + 1);
   };
   const restart = () => {
-    mode.current = "fresh";
+    setMove((m) => ({ to: 0, how: "over", run: (m?.run ?? 0) + 1 }));
     setAsking(false);
     setResult("");
     setIndex(0);
-    if (at === 0 && svg.current) {
-      prevKeys.current = drawSketchFrame(svg.current, built.frames[0], { width: built.width, height: built.height, prev: new Set(), animate: true, style: figure, textScale, reduceMotion: reduceMotion() });
-      mode.current = "still";
-    }
   };
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest("input, select, textarea")) return;
@@ -258,20 +211,29 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
     if (spec.kind === "array" && !canRunOn(ARRAY_ALGORITHMS[spec.algorithm], list)) return setDraft((d) => ({ ...d, error: w.sorted }));
     const t = Number(draft.target);
     setDraft((d) => ({ ...d, error: "" }));
-    mode.current = "fresh";
     setValues(list);
     if (draft.target.trim() && Number.isInteger(t) && Math.abs(t) <= 1998) setTarget(t);
-    setIndex(0);
-    setAsking(false);
-    setResult("");
+    restart();
   };
   const g = frame.guess;
   const controls = built.controls;
+  const moved = move?.to === at ? move : null;
 
   return (
-    <figure className={`wiki-sketch wiki-sketch--${figure}`} ref={box} tabIndex={0} onKeyDown={onKey} aria-label={`${w.figure} ${figureNo}`}>
+    <figure className={`wiki-sketch wiki-sketch--${figure}`} tabIndex={0} onKeyDown={onKey} aria-label={`${w.figure} ${figureNo}`}>
       <div className="wiki-sketch__board">
-        <svg ref={svg} role="img" aria-label={sketchNoteText(frame.note)} />
+        {pictures.map(({ frames, width, height }, narrow) => (
+          <SketchPicture
+            key={`${narrow} ${moved?.run ?? 0}`}
+            className={narrow ? "wiki-sketch__narrow" : "wiki-sketch__wide"}
+            frame={frames[at]}
+            width={width}
+            height={height}
+            style={figure}
+            label={sketchNoteText(frame.note)}
+            after={moved?.how === "on" ? frames[at - 1] : moved ? "nothing" : undefined}
+          />
+        ))}
       </div>
       <p className="wiki-sketch__note" aria-live="polite">
         <span className="wiki-sketch__step">{letter(at)}</span> <SketchNote note={frame.note} />
@@ -323,11 +285,8 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
             <select
               value={controls.start}
               onChange={(e) => {
-                mode.current = "fresh";
                 setStart(e.target.value);
-                setIndex(0);
-                setAsking(false);
-                setResult("");
+                restart();
               }}
             >
               {controls.starts.map((s) => (
@@ -373,7 +332,6 @@ export function WikiSketch({ source, figureNo, lang, figure, textScale }: Props)
                 width={built.width}
                 height={built.height}
                 style={figure}
-                textScale={textScale}
                 final={i === last}
                 label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ""} — ${sketchNoteText(f.note)}`}
               />

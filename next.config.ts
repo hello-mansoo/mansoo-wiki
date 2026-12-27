@@ -1,4 +1,6 @@
 import type { NextConfig } from 'next';
+import { LANG_COOKIE } from './src/lib/storageKeys';
+import { ONE_FORM } from './scripts/reserved.mjs';
 
 const dev = process.env.NODE_ENV === 'development';
 const csp = [
@@ -42,8 +44,26 @@ const config: NextConfig = {
     { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ...['/print/:path*', '/offline', '/data/:path*'].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })),
   ],
-  // Addresses copied from the wiki this site came from still open
+  // Each screen is built in Korean and in English (src/app/screens.tsx). A reader who chose English, or whose browser asks
+  // for it and who has not chosen, gets the English file at the same address. This is a lookup, no function runs.
+  rewrites: async () => {
+    const chosen = [{ type: 'cookie' as const, key: LANG_COOKIE, value: 'en' }];
+    const asked = [{ type: 'header' as const, key: 'accept-language', value: '(?![kK][oO]\\b).+' }];
+    const notChosen = [{ type: 'cookie' as const, key: LANG_COOKIE }];
+    const screen = `/:path((?!(?:${ONE_FORM.join('|')})(?:/|$)|_|.*\\.).+)`;
+    return {
+      beforeFiles: [{ has: chosen }, { has: asked, missing: notChosen }].flatMap((reader) => [
+        { source: '/', destination: '/en', ...reader },
+        { source: screen, destination: '/en/:path', ...reader },
+      ]),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  // An English file has no address of its own; addresses copied from the wiki this site came from still open
   redirects: async () => [
+    { source: '/en', destination: '/', permanent: true },
+    { source: '/en/:path*', destination: '/:path*', permanent: true },
     { source: '/wiki', destination: '/', permanent: true },
     { source: '/wiki/:path*', destination: '/:path*', permanent: true },
   ],

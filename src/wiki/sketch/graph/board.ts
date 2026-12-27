@@ -1,5 +1,6 @@
 // The board every graph algorithm draws on: dots and lines, a number beside each dot, and a strip of boxes underneath.
-import { reach, T } from "../helpers.ts";
+import { apart, areaOf, runsThrough, type Line, type Shape, type Word } from "../geometry.ts";
+import { reach, T, widthOf } from "../helpers.ts";
 import type { SketchEl, SketchFrame, SketchOptions, WikiLang } from "../model.ts";
 
 type NodeInput = string | { id: string; x: number; y: number };
@@ -30,8 +31,8 @@ export type GraphBoard = {
 };
 
 type GLayout = { W: number; H: number; d: number; ts: number; top: number; bottom: number; Y: number; BX: number; BW: number; GAP: number; OX: number; LX: number };
-const G_WIDE: GLayout = { W: 640, H: 440, d: 46, ts: 1, top: 54, bottom: 320, Y: 384, BX: 170, BW: 44, GAP: 8, OX: 104, LX: 18 };
-const G_NARROW: GLayout = { W: 400, H: 452, d: 50, ts: 1.3, top: 46, bottom: 308, Y: 380, BX: 152, BW: 42, GAP: 6, OX: 98, LX: 4 };
+const G_WIDE: GLayout = { W: 640, H: 440, d: 46, ts: 1, top: 56, bottom: 320, Y: 384, BX: 170, BW: 44, GAP: 8, OX: 104, LX: 18 };
+const G_NARROW: GLayout = { W: 400, H: 452, d: 50, ts: 1.1, top: 56, bottom: 308, Y: 380, BX: 152, BW: 42, GAP: 6, OX: 98, LX: 4 };
 
 function nodeIds(spec: GraphInput) {
   return spec.nodes.map((n) => (typeof n === "string" ? n : n.id));
@@ -81,33 +82,85 @@ function placeNodes(spec: GraphInput, L: GLayout) {
   return pos;
 }
 
+type Side = [x: -1 | 0 | 1, y: -1 | 1];
+type Spot = Pick<Word, "x" | "y" | "anchor">;
+type Places = { number: Record<string, Side>; start: Spot; cost: Spot[] };
+
+const numberAt = (text: string, [x, y]: [number, number], [cx, cy]: Side, L: GLayout): Word => ({
+  id: "",
+  type: "text",
+  x: x + cx * L.d * 0.62,
+  y: y + (cx ? cy * L.d * 0.62 + 1.5 : cy * (L.d * 0.7 + 12 * L.ts)),
+  text,
+  size: 24 * L.ts,
+  tone: "blue",
+  anchor: cx > 0 ? "start" : cx < 0 ? "end" : "middle",
+});
+
+/** "start" beside a corner of its dot, or right above or below it, moved in from the edge of the board. */
+function startAt(text: string, [x, y]: [number, number], [cx, cy]: Side, L: GLayout): Word {
+  const word: Word = { id: "", type: "text", x: x + cx * L.d * 0.62, y: y + cy * (cx ? L.d * 0.62 : L.d * 0.74 + reach(21 * L.ts)), text, size: 21 * L.ts, tone: "red", anchor: cx > 0 ? "start" : cx < 0 ? "end" : "middle" };
+  if (cx) return word;
+  const area = areaOf(word, 1, 4);
+  return { ...word, x: x + Math.max(0, -area.l) - Math.max(0, area.r - L.W) };
+}
+
 /**
- * The corner of each node for its number: the one farthest from the node's lines, among the corners where a two-digit
- * number still fits inside the board (2026-12-22: on a phone the leftmost node's number was cut off at the edge).
+ * Picks where the start's name, each dot's number and each line's cost go, once for all the steps. Every place is tried
+ * and the one that touches the least wins: first the edge of the board and the other dots, then other words, then the
+ * ring around the dot of the moment, then lines. Among equals a number takes the corner farthest from its dot's lines,
+ * and a cost stays beside the middle of its line.
  */
-function labelCorners(spec: GraphInput, pos: Record<string, [number, number]>, L: GLayout) {
-  const corners: Array<[number, number]> = [[1, -1], [-1, -1], [1, 1], [-1, 1]];
-  const need = 2 * 0.62 * 24 * L.ts + 4;
-  const fits = (id: string, c: [number, number]) => (c[0] < 0 ? pos[id][0] - L.d * 0.62 : L.W - (pos[id][0] + L.d * 0.62)) >= need;
-  const out: Record<string, [number, number]> = {};
-  for (const id of nodeIds(spec)) {
+function choosePlaces(spec: GraphInput, weighted: boolean, lang: WikiLang, pos: Record<string, [number, number]>, L: GLayout, start: string): Places {
+  const ids = nodeIds(spec);
+  const dots = ids.map((id): Shape => ({ id, type: "circle", x: pos[id][0], y: pos[id][1], d: L.d + 4, tone: "ink" }));
+  const lines = spec.edges.map(([a, b]): Line => {
+    const [x, y, x2, y2] = trim(pos[a], pos[b], L.d / 2 + 2);
+    return { id: "", type: "line", x, y, x2, y2, tone: "ink" };
+  });
+  const words: Word[] = [];
+  const bad = (word: Word, own?: Shape | Line) => {
+    const area = areaOf(word, 1, 1);
+    const inside = area.l >= 0 && area.r <= L.W && area.t >= 0 && area.b <= L.Y - 15 - reach(18 * L.ts);
+    const onDot = dots.some((dot) => dot !== own && (runsThrough(dot, area) || Math.hypot(dot.x - word.x, dot.y - word.y) < L.d / 2));
+    const onRing = dots.some((dot) => dot !== own && runsThrough({ ...dot, type: "ellipse", w: L.d * 1.5, h: L.d * 1.38 } as Shape, area));
+    return (inside ? 0 : 20) + (onDot ? 10 : 0) + (onRing ? 2 : 0) + words.filter((other) => !apart(area, areaOf(other))).length * 5 + lines.filter((line) => line !== own && runsThrough(line, area)).length * 3;
+  };
+  const best = <Place,>(places: Place[], cost: (place: Place, k: number) => number) => places.map((place, k) => ({ place, cost: cost(place, k) })).reduce((a, b) => (b.cost < a.cost - 1e-9 ? b : a)).place;
+
+  const number: Places["number"] = {};
+  let name = startAt("", pos[start], [1, 1], L);
+  for (const id of [start, ...ids.filter((other) => other !== start)]) {
+    const own = dots[ids.indexOf(id)];
     const angles = spec.edges.filter(([a, b]) => a === id || b === id).map(([a, b]) => {
       const other = pos[a === id ? b : a];
       return Math.atan2(other[1] - pos[id][1], other[0] - pos[id][0]);
     });
-    let best = corners[0];
-    let bestGap = -1;
-    for (const c of corners) {
-      const ca = Math.atan2(c[1], c[0]);
-      const gap = Math.min(Math.PI, ...angles.map((a) => Math.abs(Math.atan2(Math.sin(a - ca), Math.cos(a - ca))))) - (fits(id, c) ? 0 : 10);
-      if (gap > bestGap + 1e-9) {
-        best = c;
-        bestGap = gap;
-      }
-    }
-    out[id] = best;
+    const gap = ([x, y]: Side) => Math.min(Math.PI, ...angles.map((a) => Math.abs(Math.atan2(Math.sin(a - Math.atan2(y, x)), Math.cos(a - Math.atan2(y, x))))));
+    // Right above and below come last, and not for the start: its name needs the other side.
+    const sides: Side[] = [[1, -1], [-1, -1], [1, 1], [-1, 1], ...(id === start ? [] : ([[0, -1], [0, 1]] as Side[]))];
+    number[id] = best(sides, (side) => bad(numberAt("10", pos[id], side, L), own) + (side[0] ? 0 : 0.5) + (Math.PI - gap(side)) / 4);
+    words.push(numberAt("10", pos[id], number[id], L));
+    if (id !== start) continue;
+    const [nx, ny] = number[id];
+    name = best(([[-nx, ny], [0, 1], [0, -1], [-nx, -ny], [nx, -ny]] as Side[]).map((side) => startAt(T(lang, "출발", "start"), pos[id], side, L)), (word, k) => bad(word, own) + k * 0.1);
+    words.push(name);
   }
-  return out;
+  const cost = spec.edges.map(([a, b, w], i): Spot => {
+    if (!weighted && w == null) return { x: 0, y: 0 };
+    // Beside the line, pushed off it at a right angle: at the middle if it can, else a little along or on the other side.
+    const [dx, dy] = [pos[b][0] - pos[a][0], pos[b][1] - pos[a][1]];
+    const len = Math.hypot(dx, dy) || 1;
+    const flip = dy / len > 0.0001 || (Math.abs(dy) < 0.0001 && dx < 0) ? 1 : -1;
+    const text = String(w ?? 1);
+    // Just far enough for the number's own width and height, whichever way the line leans.
+    const off = 4 + (Math.abs(dy / len) * widthOf(text) * 0.5 + Math.abs(dx / len) * 0.4) * 19 * L.ts;
+    const spots = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74].flatMap((t) => [flip, -flip].map((side): Word => ({ id: "", type: "text", x: pos[a][0] + dx * t + (-dy / len) * side * off, y: pos[a][1] + dy * t + (dx / len) * side * off, text, size: 19 * L.ts, tone: "mute" })));
+    const spot = best(spots, (word, k) => bad(word, lines[i]) + k * 0.1);
+    words.push(spot);
+    return { x: spot.x, y: spot.y };
+  });
+  return { number, start: { x: name.x, y: name.y, anchor: name.anchor }, cost };
 }
 
 function trim(a: [number, number], b: [number, number], r: number): [number, number, number, number] {
@@ -130,29 +183,18 @@ export type GraphState = {
 /** queue: leaves from the front (left); stack: leaves from the top (right); list: sorted candidates, the first leaves. */
 export type StripKind = "queue" | "stack" | "list";
 
-function drawGraph(spec: GraphInput, weighted: boolean, L: GLayout, lang: WikiLang, pos: Record<string, [number, number]>, s: GraphState, start: string, stripLabel: string, kind: StripKind): SketchEl[] {
+function drawGraph(spec: GraphInput, weighted: boolean, L: GLayout, lang: WikiLang, pos: Record<string, [number, number]>, places: Places, s: GraphState, start: string, stripLabel: string, kind: StripKind): SketchEl[] {
   const els: SketchEl[] = [];
-  const corner = labelCorners(spec, pos, L);
   const r = L.d / 2 + 2;
   const ord = (n: string) => {
     const k = s.news.indexOf(n);
     return k < 0 ? 0 : 1.5 + k * 1.6;
   };
-  for (const [a, b, w] of spec.edges) {
+  spec.edges.forEach(([a, b, w], i) => {
     const [x, y, x2, y2] = trim(pos[a], pos[b], r);
     els.push({ id: `e${a}-${b}`, type: "line", x, y, x2, y2, tone: "gray", arrow: spec.directed, width: 1.8, layer: "under" });
-    if (weighted || w != null) {
-      // The cost sits beside the middle of its line, pushed off it at a right angle.
-      const dx = pos[b][0] - pos[a][0];
-      const dy = pos[b][1] - pos[a][1];
-      const len = Math.hypot(dx, dy) || 1;
-      const flip = dy / len > 0.0001 || (Math.abs(dy) < 0.0001 && dx < 0) ? 1 : -1;
-      const nx = (-dy / len) * flip;
-      const ny = (dx / len) * flip;
-      const off = 13 * L.ts;
-      els.push({ id: `w${a}-${b}`, type: "text", x: (pos[a][0] + pos[b][0]) / 2 + nx * off, y: (pos[a][1] + pos[b][1]) / 2 + ny * off - (Math.abs(nx) < 0.3 ? 0 : 0), text: String(w ?? 1), size: 19 * L.ts, tone: "mute" });
-    }
-  }
+    if (weighted || w != null) els.push({ id: `w${a}-${b}`, type: "text", ...places.cost[i], text: String(w ?? 1), size: 19 * L.ts, tone: "mute" });
+  });
   for (const [p, c] of s.tree) {
     const [x, y, x2, y2] = trim(pos[p], pos[c], r);
     els.push({ id: `t${p}-${c}`, type: "line", x, y, x2, y2, tone: "blue", arrow: spec.directed, width: 3.4, layer: "under", order: ord(c) });
@@ -162,33 +204,14 @@ function drawGraph(spec: GraphInput, weighted: boolean, L: GLayout, lang: WikiLa
     if (s.fill[id] === "done") els.push({ id: `fd${id}`, type: "circle", x, y, d: L.d - 4, tone: "done", fill: "solid", stroke: false, layer: "under", order: 0.6 });
     else if (s.fill[id] === "queued") els.push({ id: `fq${id}`, type: "circle", x, y, d: L.d - 4, tone: "yellow", fill: "hachure", stroke: false, layer: "under", order: ord(id) + 0.3 });
     els.push({ id: `n${id}`, type: "circle", x, y, d: L.d, tone: "ink" });
-    els.push({ id: `l${id}`, type: "text", x, y: y + 1, text: id, size: (id.length > 2 ? 20 : 28) * L.ts, tone: "ink" });
-    const [cx, cy] = corner[id];
-    if (s.label[id] != null) els.push({ id: `d${id}-${s.label[id]}`, type: "text", x: x + cx * L.d * 0.62, y: y + cy * L.d * 0.58, text: s.label[id], size: 24 * L.ts, tone: "blue", anchor: cx > 0 ? "start" : "end", order: ord(id) + 0.7 });
+    els.push({ id: `l${id}`, type: "text", x, y: y + 1, text: id, size: (id.length > 2 ? 17 : id.length > 1 ? 21 : 28) * L.ts, tone: "ink" });
+    if (s.label[id] != null) els.push({ ...numberAt(s.label[id], pos[id], places.number[id], L), id: `d${id}-${s.label[id]}`, order: ord(id) + 0.7 });
   }
-  // "출발" goes on the corner opposite the number. At the edge of the board there is no room beside the dot, so it goes
-  // below, or above when the strip is right underneath.
-  const [sx, sy] = pos[start];
-  const [scx, scy] = corner[start];
-  const size = 21 * L.ts;
-  const long = size * 1.15 * 2.5 + 4;
-  const tx = sx - scx * L.d * 0.62;
-  const beside = scx > 0 ? tx >= long : tx <= L.W - long;
-  const away = L.d * 0.69 + reach(size);
-  const below = sy + away + reach(size) < L.Y - 15 - reach(18 * L.ts);
-  els.push({
-    id: `s${start}`,
-    type: "text",
-    x: beside ? tx : scx > 0 ? long : L.W - long,
-    y: beside ? Math.max(14, sy + scy * L.d * 0.58) : sy + (below ? away : -away),
-    text: T(lang, "출발", "start"),
-    size,
-    tone: "red",
-    anchor: scx > 0 ? "end" : "start",
-  });
+  els.push({ id: `s${start}`, type: "text", ...places.start, text: T(lang, "출발", "start"), size: 21 * L.ts, tone: "red" });
+  // Drawn with the dots, under the words: where a word reaches into the ring, the ring is broken around it.
   if (s.cur != null) {
     const [x, y] = pos[s.cur];
-    els.push({ id: `c${s.cur}`, type: "ellipse", x, y, w: L.d * 1.5, h: L.d * 1.38, tone: "red", width: 2.6, layer: "top" });
+    els.push({ id: `c${s.cur}`, type: "ellipse", x, y, w: L.d * 1.5, h: L.d * 1.38, tone: "red", width: 2.6 });
   }
   // The strip under the graph: its name sits above it, so a long name never runs into the boxes.
   const { Y, GAP } = L;
@@ -225,12 +248,13 @@ export function graphBoard(spec: GraphInput, weighted: boolean, opts: SketchOpti
   const ids = nodeIds(spec);
   const start = opts.start && ids.includes(opts.start) ? opts.start : spec.start;
   const { lang } = opts;
+  const places = choosePlaces(spec, weighted, lang, pos, L, start);
   const board: GraphBoard = {
     lang,
     ids,
     start,
     neighbours: adjacency(spec),
-    draw: (state, stripLabel, strip) => drawGraph(spec, weighted, L, lang, pos, state, start, stripLabel, strip),
+    draw: (state, stripLabel, strip) => drawGraph(spec, weighted, L, lang, pos, places, state, start, stripLabel, strip),
   };
   return { board, width: L.W, height: L.H };
 }

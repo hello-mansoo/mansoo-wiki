@@ -2,26 +2,30 @@
 import { useState } from 'react';
 import { BookOpen, Check, PencilLine } from 'lucide-react';
 import { AlpacaReading } from '@/alpaca/Alpaca';
+import { useHydrated } from '@/lib/localStore';
 import { SITE } from '@/lib/site';
+import { WEEK } from '@/lib/storageKeys';
 import { findPage, topics, totalPages, tree } from './tree';
 import { useRecent, useWikiJournal } from './wikiJournal';
 import { WikiLink } from './WikiLink';
 import { Column, Progress, understoodIn, useTopicTitle, useUnderstood, useWikiLabel } from './WikiShell';
 import { useWikiWords } from './wikiWords';
 
-const WEEK = 7 * 86_400_000;
+type ShelfProps = { name: 'recent' | 'again' | 'noted'; title: string; hint?: string; items: Array<{ id: string; meta?: string }> };
 
-function Shelf({ title, hint, items }: { title: string; hint?: string; items: Array<{ id: string; meta?: string }> }) {
+/** What it holds is known only in the browser. Its place is kept from the first paint, so the topics below never move (bootScript.ts). */
+function Shelf({ name, title, hint, items }: ShelfProps) {
   const L = useWikiLabel();
+  const hydrated = useHydrated();
   const topicTitle = useTopicTitle();
   // A page that left the wiki keeps its marks here but has nothing to open.
   const rows = items.flatMap(({ id, meta }) => {
     const found = findPage(id);
     return found ? [{ ...found, meta }] : [];
   });
-  if (!rows.length) return null;
+  if (hydrated && !rows.length) return null;
   return (
-    <section className="wiki-shelf">
+    <section className={`wiki-shelf${hint ? ' wiki-shelf--hint' : ''}`} data-waiting={hydrated ? undefined : name}>
       <h2>{title}</h2>
       {hint ? <p className="wiki-muted">{hint}</p> : null}
       <div className="wiki-shelf__row">
@@ -75,9 +79,9 @@ export function WikiHome() {
         </div>
         <AlpacaReading className="wiki-cover__alpaca" />
       </header>
-      <Shelf title={w.recent} items={recent.map((id) => ({ id }))} />
-      <Shelf title={w.again} hint={w.againHint} items={again.map(([id, e]) => ({ id, meta: w.timesUnderstood(e.marks.length) }))} />
-      <Shelf title={w.noted} items={noted.slice(0, 12).map(([id]) => ({ id }))} />
+      <Shelf name="recent" title={w.recent} items={recent.map((id) => ({ id }))} />
+      <Shelf name="again" title={w.again} hint={w.againHint} items={again.map(([id, e]) => ({ id, meta: w.timesUnderstood(e.marks.length) }))} />
+      <Shelf name="noted" title={w.noted} items={noted.slice(0, 12).map(([id]) => ({ id }))} />
       {tree.categories.map((c) => (
         <section key={c.slug} className="wiki-home-category">
           <h2>{L(c.title, c.titleEn)}</h2>

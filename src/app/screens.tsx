@@ -1,0 +1,66 @@
+import 'server-only';
+import type { Metadata } from 'next';
+import { Suspense, type ReactNode } from 'react';
+import { SiteScripts } from '@/analytics/SiteScripts';
+import { readPage, readTopic } from '@/wiki/readContent';
+import { topics } from '@/wiki/tree';
+import { WikiArticle } from '@/wiki/WikiArticle';
+import { WikiHome } from '@/wiki/WikiHome';
+import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/WikiSearchView';
+import { WikiShell } from '@/wiki/WikiShell';
+import { WikiTopic } from '@/wiki/WikiTopic';
+import type { WikiLang } from '@/wiki/wikiView';
+
+// Every screen is built once in each language, (ko)/ and en/, so that it opens finished for everyone. Both have the same
+// address: next.config.ts picks the file. The files there only say which language; what a screen is, is here.
+type TopicProps = { params: Promise<{ topic: string }> };
+type PageProps = { params: Promise<{ topic: string; slug: string }> };
+
+export const siteLayout = (lang: WikiLang) =>
+  function SiteLayout({ children }: { children: ReactNode }) {
+    return (
+      <>
+        <WikiShell lang={lang}>{children}</WikiShell>
+        <SiteScripts />
+      </>
+    );
+  };
+
+export const homeScreen = () => ({
+  metadata: { alternates: { canonical: '/' } } satisfies Metadata,
+  Screen: () => <WikiHome />,
+});
+
+export const searchScreen = (lang: WikiLang) => ({
+  metadata: { title: lang === 'en' ? 'Search' : '검색', robots: { index: false } } satisfies Metadata,
+  Screen: () => (
+    <Suspense fallback={<WikiSearchWaiting />}>
+      <WikiSearchPage />
+    </Suspense>
+  ),
+});
+
+export const topicScreen = (lang: WikiLang) => ({
+  params: () => topics.map((t) => ({ topic: t.slug })),
+  async metadata({ params }: TopicProps): Promise<Metadata> {
+    const { topic: t } = await readTopic((await params).topic);
+    const en = lang === 'en';
+    return { title: (en && t.titleEn) || t.title, description: (en && t.summaryEn) || t.summary, alternates: { canonical: `/${t.slug}` } };
+  },
+  Screen: async ({ params }: TopicProps) => <WikiTopic data={await readTopic((await params).topic)} />,
+});
+
+export const pageScreen = (lang: WikiLang) => ({
+  params: () => topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((p) => ({ topic: t.slug, slug: p.slug })))),
+  async metadata({ params }: PageProps): Promise<Metadata> {
+    const { topic, slug } = await params;
+    const { page, en } = await readPage(topic, slug);
+    const { title, summary } = (lang === 'en' && en) || page;
+    return { title, description: summary, alternates: { canonical: `/${page.id}` } };
+  },
+  async Screen({ params }: PageProps) {
+    const { topic, slug } = await params;
+    const view = await readPage(topic, slug);
+    return <WikiArticle key={view.page.id} view={view} />;
+  },
+});

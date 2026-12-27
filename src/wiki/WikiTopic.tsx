@@ -5,7 +5,7 @@ import { WikiMap } from './WikiMap';
 import { WikiMarkdown } from './WikiMarkdown';
 import { Column, useTopicTitle, useWikiLabel } from './WikiShell';
 import type { WikiTopicView } from './wikiTypes';
-import { figureTextScale, useWikiView } from './wikiView';
+import { useWikiView } from './wikiView';
 import { useWikiWords } from './wikiWords';
 
 export function WikiTopic({ data }: { data: WikiTopicView }) {
@@ -37,7 +37,7 @@ export function WikiTopic({ data }: { data: WikiTopicView }) {
         <p className="wiki-en">{L(t.titleEn, t.title)}</p>
         {t.summary ? <p className="wiki-summary">{L(t.summary, t.summaryEn)}</p> : null}
       </header>
-      {t.overview ? <WikiMarkdown body={english ? t.overviewEn : t.overview} lang={english ? 'en' : 'ko'} figure={view.figure} textScale={figureTextScale(view.font)} /> : null}
+      {t.overview ? <WikiMarkdown body={english ? t.overviewEn : t.overview} lang={english ? 'en' : 'ko'} figure={view.figure} /> : null}
       <h2 id="map">{w.map}</h2>
       <WikiMap pages={pages} links={inTopic} lang={lang} />
       <WikiCrossTopic topic={t.slug} links={links} lang={lang} topicTitle={topicTitle} />

@@ -5,7 +5,8 @@ Everything a visitor reads is built ahead of time from files in this repository.
 | Decision | Why |
 |---|---|
 | Documents are files, not database rows | Visitors cannot edit pages, so a database would only add cost and a way to fail |
-| Every page is static HTML | Fast everywhere, easy to index, nothing to keep running |
+| Every page is static HTML, once in Korean and once in English | Fast everywhere, easy to index, nothing to keep running |
+| A page opens finished: nothing on it moves afterwards | It should feel like opening a document, not like starting an app |
 | Reader records live in `localStorage` | No accounts, and no personal data to look after |
 | Only two server functions | Search and PDF cannot be prebuilt cheaply; the CDN keeps their answers |
 
@@ -36,8 +37,8 @@ sequenceDiagram
   participant B as Browser
   participant C as Vercel CDN
   participant F as Function
-  B->>C: Open a page
-  C-->>B: Prebuilt HTML
+  B->>C: Open a page, with the language cookie if there is one
+  C-->>B: The prebuilt Korean or English HTML
   B->>F: POST /api/search, with the words in the body
   F-->>B: Results
   B->>C: /api/pdf/…
@@ -47,6 +48,19 @@ sequenceDiagram
 ```
 
 An address that is not in the page tree is a 404. The PDF function also refuses any unknown page, language, style, query string or respelled address (`%63s` for `cs`) before it starts a browser. So nobody can make it open another site, and each PDF is made once per deployment and region. A firewall rule in Vercel (`Limit the two functions`) also stops an address that calls the PDF and search functions more than 200 times in ten minutes, so one visitor cannot use up the free allowance.
+
+## A page opens finished
+
+What the first paint shows is what stays. A browser test opens pages with React's files blocked, opens them again without, and fails if one element is in another place.
+
+| What could move | How it does not |
+|---|---|
+| Language | Each screen is built twice, in `(ko)/` and `en/`, at one address. `rewrites` in `next.config.ts` picks the file from the cookie, or else from the browser's language. No function runs |
+| Figures | The picture is worked out before it is drawn, words and all. The page holds it laid out for a wide and for a narrow column, and the style sheet shows the one that fits |
+| Text size, reading font | `src/lib/bootScript.ts` settles them before the first paint. A font that takes too long is used from the next page on |
+| The reader's own marks | Only their browser knows them. Their place is kept, blank, until they are there |
+
+So do not measure something in an effect and then change the layout. Work it out beforehand, let CSS do it, or keep its place.
 
 ## Layers
 
@@ -116,6 +130,7 @@ export const bfs: GraphAlgorithm = {
 |---|---|---|
 | `localStorage` | `mansoo-wiki.journal` | "I get it" marks, their comments, one note per page |
 | | `mansoo-wiki.view` | Language, reading font, figure style |
+| Cookie | `wiki-lang` | `ko` or `en`, the language this reader reads in. The only thing a page request carries |
 | | `mansoo-wiki.scale` | Text size |
 | | `mansoo-wiki.recent` | The last eight pages |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
@@ -162,6 +177,6 @@ The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itsel
 |---|---|
 | Print layout or fonts | The PDF server has almost no fonts of its own. Every character must come from `public/fonts/`; a browser test checks this |
 | Domains | The PDF function opens the production domain. Deploy only after a new domain's DNS works, or PDFs fail |
-| Topic addresses | `api`, `data`, `fonts`, `icons`, `alpaca`, `offline`, `print`, `search` and `wiki` are taken by the site |
-| `src/lib/bootScript.ts` | It runs before the first paint, to avoid a jump in text size or a flash of the wrong language |
+| Topic addresses | The names in `scripts/reserved.mjs` are taken by the site |
+| `src/lib/bootScript.ts` | It runs before the first paint. It is plain text to the compiler, so only the browser tests check it |
 | `public/sw.js` | It stays in visitors' browsers between visits. Test an update from the previous version, not only a first visit |

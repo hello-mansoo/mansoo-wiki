@@ -135,6 +135,8 @@ Most figures are this kind. Each frame adds things by `id` or removes them, and 
 | Look | `tone`: `ink` `blue` `red` `yellow` `gray` `done` `mute`. `fill`: `hachure` `solid`. `label` up to 60 characters, `size` 10 to 48 |
 | `guess` | `ask`, 2 to 8 `choices`, and an `answer` list taken from them. Not on the last frame |
 
+You place the things; the wiki looks after the words. A label too long for its box or circle gets smaller, a line that passes behind a word is broken around it, and on a phone words grow where there is room. A short line drawn across a word stays whole, as a strike. What nobody does for you is keep two words apart: leave room between them, and look at the figure once at phone width.
+
 ### Graph algorithms: `graph`
 
 Give the input only. The steps are computed, so they cannot be wrong, and readers can change the start.

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { BOOT_SCRIPT } from '@/lib/bootScript';
 import { SITE, siteUrl } from '@/lib/site';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
@@ -23,10 +22,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, maxi
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
