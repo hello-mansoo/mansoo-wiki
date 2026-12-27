@@ -1,7 +1,7 @@
 // How a reader sees the wiki in this browser: page language, reading font and figure style.
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import { createLocalStore, useHydrated } from '@/lib/localStore';
-import { KEYS } from '@/lib/storageKeys';
+import { KEYS, LANG_COOKIE } from '@/lib/storageKeys';
 import type { WikiLang } from './wikiSketch';
 
 export type { WikiLang };
@@ -19,29 +19,21 @@ const store = createLocalStore<WikiViewPrefs>(KEYS.view, (raw) => {
   };
 });
 
-export const setWikiView = (next: Partial<WikiViewPrefs>) => store.update((prefs) => ({ ...prefs, ...next }));
+export function setWikiView(next: Partial<WikiViewPrefs>) {
+  if (next.lang) document.cookie = `${LANG_COOKIE}=${next.lang};path=/;max-age=31536000;samesite=lax`;
+  return store.update((prefs) => ({ ...prefs, ...next }));
+}
 
-/** The reader's pick, else the browser's language. The server, which knows neither, writes Korean. */
+/** The language this page was written in on the server: each page is built once in Korean and once in English. */
+export const ServedLang = createContext<WikiLang>('ko');
+
+/** The reader's pick, else the browser's language. Until React has started, the language the page came in. */
 export function useWikiView(): WikiView {
   const prefs = store.use();
   const hydrated = useHydrated();
+  const served = useContext(ServedLang);
   return useMemo(() => {
-    const browser: WikiLang = hydrated && !/^ko\b/i.test(navigator.language) ? 'en' : 'ko';
+    const browser: WikiLang = !hydrated ? served : /^ko\b/i.test(navigator.language) ? 'ko' : 'en';
     return { ...prefs, pageLang: prefs.lang ?? browser };
-  }, [prefs, hydrated]);
-}
-
-/** Handwriting draws small, so figures set their words a little larger with it. */
-export const figureTextScale = (font: WikiFont) => (font === 'hand' ? 1.15 : 1);
-
-const FONT_FILES: Record<WikiFont, string | null> = { sans: null, serif: '/fonts/nanum-myeongjo/font.css', hand: '/fonts/nanum-pen-script/font.css' };
-
-/** Fonts are fetched only when chosen, so the default costs nothing. */
-export function loadWikiFont(font: WikiFont) {
-  const href = FONT_FILES[font];
-  if (!href || document.querySelector(`link[href="${href}"]`)) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = href;
-  document.head.append(link);
+  }, [prefs, hydrated, served]);
 }

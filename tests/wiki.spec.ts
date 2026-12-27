@@ -90,7 +90,7 @@ test('language: the switch turns the whole wiki, and is remembered', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
-  await expect(page.locator('html')).not.toHaveAttribute('data-wait');
+  await expect(page.locator('html')).not.toHaveAttribute('data-wait-lang');
 });
 
 test.describe('an English browser', () => {
@@ -205,6 +205,76 @@ test('text size changes at once, survives a reload and causes no jump @phone', a
   await page.waitForLoadState('networkidle');
   expect(await applied()).toBe(first);
   await noSideScroll(page);
+});
+
+/** Where every part of the page is, except what the reader's own marks fill in. */
+const places = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll('.site-bar *, .wiki *'))
+      .filter((el) => (el.tagName === 'svg' || !el.closest('svg')) && !el.closest('.wiki-progress, .wiki-home-stats, .wiki-shelf__row, .wiki-tree__read, .wiki-tree__unread, .wiki-bar__read, .wiki-bar__status'))
+      .map((el) => [el, el.getBoundingClientRect()] as const)
+      .filter(([, box]) => box.width && box.height)
+      .map(([el, box]) => `${el.tagName} ${[box.x, box.y, box.width, box.height].map(Math.round).join(' ')}`),
+  );
+const JOURNAL = { pages: { 'algorithms/bfs': { marks: [{ id: '1', at: '2026-01-01T00:00:00Z', hash: 'x', comment: '' }], note: { body: 'n', updatedAt: '2026-01-01T00:00:00Z' } } } };
+const READERS = {
+  'a first visit': { locale: 'ko-KR', keep: {} },
+  'an English browser': { locale: 'en-US', keep: {} },
+  'marks, a serif font and hand-drawn figures': { locale: 'ko-KR', keep: { view: { lang: 'ko', font: 'serif', figure: 'hand' }, journal: JOURNAL, recent: ['algorithms/bfs'] } },
+};
+for (const [who, { locale, keep }] of Object.entries(READERS))
+  test(`a page opens finished and nothing moves afterwards: ${who} @phone`, async ({ browser, contextOptions, baseURL }) => {
+    test.slow();
+    const context = await browser.newContext({ ...contextOptions, locale, extraHTTPHeaders: undefined });
+    await context.route(/^https:\/\//, (route) => route.abort());
+    await context.addInitScript((kept) => {
+      for (const [key, value] of Object.entries(kept)) localStorage.setItem(`mansoo-wiki.${key}`, JSON.stringify(value));
+      const moved: string[] = [];
+      Object.assign(window, { moved });
+      new PerformanceObserver((list) => list.getEntries().forEach((e) => moved.push(JSON.stringify(e)))).observe({ type: 'layout-shift', buffered: true });
+    }, keep);
+    const [first, whole] = [await context.newPage(), await context.newPage()];
+    await first.route(/\/_next\/static\/.*\.js/, (route) => route.abort()); // the page before React has done anything
+    for (const path of ['/', '/algorithms', '/algorithms/bfs', '/cs/process-thread']) {
+      for (const page of [first, whole]) {
+        await page.goto(baseURL + path);
+        await expect(page.locator('html')).not.toHaveAttribute('data-wait-font');
+      }
+      await expect(whole.locator('html')).not.toHaveAttribute('data-wait-mine');
+      expect(await places(first), path).toEqual(await places(whole));
+      expect(await whole.evaluate(() => (window as unknown as { moved: string[] }).moved), path).toEqual([]);
+    }
+    await context.close();
+  });
+
+test('a page comes in the language of the cookie, else of the browser, and an English file has no address of its own', async ({ request }) => {
+  const title = async (path: string, headers: Record<string, string>) => (await (await request.get(path, { headers })).text()).match(/<title>([^<]*)/)?.[1];
+  const [ko, en] = ['프로세스와 스레드 · Mansoo Wiki', 'Processes and threads · Mansoo Wiki'];
+  expect(await title('/cs/process-thread', { 'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8' })).toBe(ko);
+  expect(await title('/cs/process-thread', { 'accept-language': 'en-US,en;q=0.9' })).toBe(en);
+  expect(await title('/cs/process-thread', { 'accept-language': 'en-US', cookie: 'wiki-lang=ko' })).toBe(ko);
+  expect(await title('/cs/process-thread', { 'accept-language': 'ko', cookie: 'wiki-lang=en' })).toBe(en);
+  const direct = await request.get('/en/cs/process-thread', { maxRedirects: 0 });
+  expect([direct.status(), direct.headers().location]).toEqual([308, '/cs/process-thread']);
+});
+
+test('a reading font that comes late is used from the next page on, so no line breaks anew', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('mansoo-wiki.view', JSON.stringify({ lang: 'ko', font: 'serif', figure: 'lecture' })));
+  const font = () => page.locator('.wiki-main').evaluate((el) => getComputedStyle(el).fontFamily);
+  let hold = true;
+  await page.route('**/fonts/nanum-myeongjo/font.css', async (route) => {
+    while (hold) await new Promise((done) => setTimeout(done, 50));
+    await route.continue();
+  });
+  await page.goto('/algorithms/bfs', { waitUntil: 'commit' });
+  await expect(page.locator('html')).toHaveAttribute('data-font-late', '');
+  expect(await font()).not.toContain('Myeongjo');
+  hold = false;
+  await page.waitForLoadState('load');
+  expect(await font()).not.toContain('Myeongjo');
+  await page.getByRole('link', { name: 'Wiki', exact: true }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-font-late');
+  expect(await font()).toContain('Myeongjo');
 });
 
 test('a wrong address gets the alpaca and a way home', async ({ page }) => {

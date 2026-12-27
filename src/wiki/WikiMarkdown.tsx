@@ -113,13 +113,11 @@ export function WikiMarkdown({
   body,
   lang = "ko",
   figure = "lecture",
-  textScale = 1,
   print = false,
 }: {
   body: string;
   lang?: WikiLang;
   figure?: WikiFigure;
-  textScale?: number;
   print?: boolean;
 }) {
   const parsed = useMemo(() => {
@@ -133,8 +131,8 @@ export function WikiMarkdown({
     const figures = new Map<WikiNode, number>();
     const walk = (nodes: WikiNode[]) => nodes.forEach((n) => n.kind === "block" && (blockRule(n.name)?.picture ? figures.set(n, figures.size + 1) : walk(n.children)));
     walk(parsed.nodes);
-    return { lang, figure, textScale, figures, print };
-  }, [parsed, lang, figure, textScale, print]);
+    return { lang, figure, figures, print };
+  }, [parsed, lang, figure, print]);
   return (
     <BlockPageContext.Provider value={page}>
       <div className="wiki-body" lang={lang}>

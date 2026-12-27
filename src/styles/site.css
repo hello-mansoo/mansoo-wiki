@@ -123,7 +123,11 @@
   text-decoration: none;
 }
 
-/* The page was written in Korean and this reader reads English: blank for the moment it takes to change (bootScript.ts). */
-html[data-wait] .wiki {
+/* Blank for a moment rather than changing in front of the reader (bootScript.ts): a page that came in the other language,
+   a reading font on its way, a hand-drawn figure that only the browser draws, the reader's own marks. */
+html[data-wait-lang] .wiki,
+html[data-wait-font] .wiki-main,
+html[data-wait-figure] .wiki-sketch__board svg,
+html[data-wait-mine] :is(.wiki-progress, .wiki-home-stats, .wiki-bar__read span) {
   visibility: hidden;
 }

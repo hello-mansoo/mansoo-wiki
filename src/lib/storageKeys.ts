@@ -6,3 +6,9 @@ export const KEYS = {
   journal: 'mansoo-wiki.journal',
   search: 'mansoo-wiki.search',
 } as const;
+
+/** The one thing a page request carries: `ko` or `en`, so the page can come already written in that language. */
+export const LANG_COOKIE = 'wiki-lang';
+
+/** A page understood longer ago than this is offered again on home. */
+export const WEEK = 7 * 86_400_000;

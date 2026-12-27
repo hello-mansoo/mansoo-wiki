@@ -15,6 +15,6 @@ export type BlockView = ComponentType<BlockProps>;
  * The page's language and figure look, plus which number each picture gets ("그림 N"). `print` lays the page out for a
  * PDF: every fold, step and answer open, every figure step side by side, no controls.
  */
-export type BlockPage = { lang: WikiLang; figure: WikiFigure; textScale: number; figures: Map<WikiNode, number>; print: boolean };
-export const BlockPageContext = createContext<BlockPage>({ lang: "ko", figure: "lecture", textScale: 1, figures: new Map(), print: false });
+export type BlockPage = { lang: WikiLang; figure: WikiFigure; figures: Map<WikiNode, number>; print: boolean };
+export const BlockPageContext = createContext<BlockPage>({ lang: "ko", figure: "lecture", figures: new Map(), print: false });
 export const useBlockPage = () => useContext(BlockPageContext);

@@ -3,8 +3,8 @@
 exports[`array binary-search > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "ddbde7279a20",
-    "ko": "72323fca4e33",
+    "en": "74fcc1a54caf",
+    "ko": "dcd29704e5f5",
   },
   "steps": [
     "출발 | lo=0 hi=6 | 3",
@@ -17,8 +17,8 @@ exports[`array binary-search > keeps its steps and its drawing 1`] = `
 exports[`array insertion-sort > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "c7cb89f6c468",
-    "ko": "f2201b258a2f",
+    "en": "67aab9e1f7d8",
+    "ko": "854a6ebf533c",
   },
   "steps": [
     "출발 | [5, 2, 4, 1] | 0",
@@ -32,8 +32,8 @@ exports[`array insertion-sort > keeps its steps and its drawing 1`] = `
 exports[`array two-pointers > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "a78c88a15da8",
-    "ko": "c9d4fc893057",
+    "en": "019171c67bdb",
+    "ko": "7e58e50e67ce",
   },
   "steps": [
     "출발 | L=0 R=4 | R이 왼쪽으로",
@@ -47,8 +47,8 @@ exports[`array two-pointers > keeps its steps and its drawing 1`] = `
 exports[`frames > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "66d5ccca8c66",
-    "ko": "66d5ccca8c66",
+    "en": "6c290602ab48",
+    "ko": "6c290602ab48",
   },
   "steps": [
     "A | B",
@@ -60,8 +60,8 @@ exports[`frames > keeps its steps and its drawing 1`] = `
 exports[`graph bfs > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "e1b5dc16aed4",
-    "ko": "9bb60e975be8",
+    "en": "491acabc935e",
+    "ko": "eed0f2bca19a",
   },
   "steps": [
     "출발 | 줄: [A]   거리표: {A: 0} | B, C",
@@ -76,8 +76,8 @@ exports[`graph bfs > keeps its steps and its drawing 1`] = `
 exports[`graph dfs > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "67aef77c90c8",
-    "ko": "9a99cc4648b9",
+    "en": "29117fcb2177",
+    "ko": "187b879b6a05",
   },
   "steps": [
     "A 들어감 | 지금 경로: [A]   방문 순서: A | B",
@@ -95,8 +95,8 @@ exports[`graph dfs > keeps its steps and its drawing 1`] = `
 exports[`graph dijkstra > keeps its steps and its drawing 1`] = `
 {
   "drawing": {
-    "en": "4722fe6c44e8",
-    "ko": "76e2d818b7f3",
+    "en": "3109460c9be9",
+    "ko": "4aa882db36c9",
   },
   "steps": [
     "출발 | 확정: []   후보: {A: 0} | A",

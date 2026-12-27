@@ -1,6 +1,6 @@
 // `kind: "frames"`: a picture its author draws step by step, adding and removing things by id. It fits any subject and
 // needs no code, so try this before writing a new algorithm.
-import { ID, num, phoneSize, text } from "./helpers.ts";
+import { ID, num, text } from "./helpers.ts";
 import { TONES, type BuiltSketch, type SketchEl, type SketchFrame, type SketchKind, type SketchOptions, type SketchTone } from "./model.ts";
 
 export type FrameElInput = {
@@ -74,9 +74,6 @@ const labelTone = (tone: SketchTone): SketchTone => (tone === "done" ? "mute" : 
 function build(spec: FramesSpec, opts: SketchOptions): BuiltSketch {
   const W = spec.width ?? 640;
   const H = spec.height ?? 360;
-  const sized = (word: string, size: number, room: number) => (opts.narrow ? phoneSize(word, size, room) : size);
-  /** The room of a word centred on x: up to the nearer edge, on both sides. */
-  const around = (x: number) => 2 * Math.min(x, W - x);
   const live = new Map<string, FrameElInput>();
   const frames: SketchFrame[] = [];
   spec.frames.forEach((f) => {
@@ -92,16 +89,16 @@ function build(spec: FramesSpec, opts: SketchOptions): BuiltSketch {
       if (el.type === "box") {
         if (el.fill) els.push({ id: `${key}~f${tone}${el.fill}`, type: "rect", x: el.x, y: el.y, w: el.w!, h: el.h!, tone, fill: el.fill, stroke: false, layer: "under", order });
         els.push({ id: `${key}~b`, type: "rect", x: el.x, y: el.y, w: el.w!, h: el.h!, tone: el.fill && tone === "yellow" ? "ink" : tone, order });
-        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x + el.w! / 2, y: el.y + el.h! / 2 + 1, text: el.label, size: sized(el.label, el.size ?? 22, Math.min(el.w!, around(el.x + el.w! / 2))), tone: labelTone(tone), order });
+        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x + el.w! / 2, y: el.y + el.h! / 2 + 1, text: el.label, size: el.size ?? 22, tone: labelTone(tone), order });
       } else if (el.type === "circle") {
         if (el.fill) els.push({ id: `${key}~f${tone}${el.fill}`, type: "circle", x: el.x, y: el.y, d: el.r! * 2 - 4, tone, fill: el.fill, stroke: false, layer: "under", order });
         els.push({ id: `${key}~c`, type: "circle", x: el.x, y: el.y, d: el.r! * 2, tone: el.fill && tone === "yellow" ? "ink" : tone, order });
-        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x, y: el.y + 1, text: el.label, size: sized(el.label, el.size ?? 22, around(el.x)), tone: labelTone(tone), order });
+        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x, y: el.y + 1, text: el.label, size: el.size ?? 22, tone: labelTone(tone), order });
       } else if (el.type === "arrow" || el.type === "line") {
         els.push({ id: `${key}~l`, type: "line", x: el.x, y: el.y, x2: el.x2!, y2: el.y2!, tone, arrow: el.type === "arrow", width: 2.2, order });
-        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: (el.x + el.x2!) / 2, y: (el.y + el.y2!) / 2 - 14, text: el.label, size: sized(el.label, el.size ?? 19, around((el.x + el.x2!) / 2)), tone, order });
+        if (el.label) els.push({ id: `${key}~t${el.label}`, type: "text", x: (el.x + el.x2!) / 2, y: (el.y + el.y2!) / 2 - 14, text: el.label, size: el.size ?? 19, tone, order });
       } else {
-        els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x, y: el.y, text: el.label!, size: sized(el.label!, el.size ?? 22, W - el.x), tone, anchor: "start", order });
+        els.push({ id: `${key}~t${el.label}`, type: "text", x: el.x, y: el.y, text: el.label!, size: el.size ?? 22, tone, anchor: "start", order });
       }
     }
     frames.push({
@@ -111,7 +108,7 @@ function build(spec: FramesSpec, opts: SketchOptions): BuiltSketch {
       guess: f.guess ? { ask: f.guess.ask, choices: f.guess.choices, answer: f.guess.answer, multi: f.guess.answer.length > 1 } : undefined,
     });
   });
-  return { width: W, height: H, frames, controls: {} };
+  return { width: W, height: H, frames, controls: {}, grow: opts.narrow ? 1.15 : 1 };
 }
 
 export const frames: SketchKind<FramesSpec> = { check, build };

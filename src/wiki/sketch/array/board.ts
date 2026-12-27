@@ -32,8 +32,8 @@ export function arrayBoard(values: number[], target: number, { lang, narrow }: S
   const cw = Math.min(narrow ? 36 : 56, Math.floor((W - 40) / n) - 4);
   const gap = 4;
   const x0 = (W - (n * cw + (n - 1) * gap)) / 2;
-  const Y = 120;
-  const H = 260;
+  const Y = 138; // two pointers fit above one cell, under the line of text
+  const H = 278;
   const cellX = (i: number) => x0 + i * (cw + gap);
   const draw: ArrayBoard["draw"] = (arr, cells, pointers, news, extra = []) => {
     const els: SketchEl[] = [];
@@ -54,10 +54,10 @@ export function arrayBoard(values: number[], target: number, { lang, narrow }: S
       const k = (stack[side] = (stack[side] ?? 0) + 1) - 1;
       if (p.below) {
         els.push({ id: `pa${p.id}`, type: "line", x, y: Y + 118, x2: x, y2: Y + 82, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
-        els.push({ id: `pl${p.id}`, type: "text", x, y: Y + 132 + k * 22, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
+        els.push({ id: `pl${p.id}`, type: "text", x, y: Y + 132 + k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
       } else {
         els.push({ id: `pa${p.id}`, type: "line", x, y: Y - 44, x2: x, y2: Y - 8, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
-        els.push({ id: `pl${p.id}`, type: "text", x, y: Y - 58 - k * 24, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
+        els.push({ id: `pl${p.id}`, type: "text", x, y: Y - 58 - k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
       }
     }
     return [...els, ...extra];

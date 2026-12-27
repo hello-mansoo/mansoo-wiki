@@ -5,6 +5,7 @@
 import { entryOf, namesOf, text } from "./sketch/helpers.ts";
 import { WikiSketchError, type BuiltSketch, type SketchKind, type SketchOptions } from "./sketch/model.ts";
 import { SKETCH_KINDS, type SketchSpec } from "./sketch/registry.ts";
+import { clearWords } from "./sketch/words.ts";
 
 export { WikiSketchError, type BuiltSketch, type SketchEl, type SketchFrame, type SketchTone, type WikiLang } from "./sketch/model.ts";
 export { ARRAY_ALGORITHMS, canRunOn } from "./sketch/array/index.ts";
@@ -33,7 +34,7 @@ export function parseWikiSketch(source: string): SketchSpec {
 
 export function buildWikiSketch(spec: SketchSpec, options: SketchOptions): BuiltSketch {
   const kind = SKETCH_KINDS[spec.kind] as SketchKind<SketchSpec>;
-  return kind.build(spec, options);
+  return clearWords(kind.build(spec, options));
 }
 
 /**

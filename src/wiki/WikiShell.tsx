@@ -1,8 +1,9 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, ChevronRight, CloudOff, Languages, ListTree, Search, Settings2, X } from 'lucide-react';
 import { AlpacaMark } from '@/alpaca/Alpaca';
+import { bootScript, FONT_EVENT } from '@/lib/bootScript';
 import { useHydrated } from '@/lib/localStore';
 import { SITE } from '@/lib/site';
 import { FloatingToolbar, FloatingToolbarButton } from '@/ui/FloatingToolbar';
@@ -16,7 +17,7 @@ import { autoUpdateOffline } from './wikiOffline';
 import { WikiSearchDialog } from './WikiSearchView';
 import type { WikiTreeTopic } from './wikiTypes';
 import { WikiSettingsSheet } from './WikiViewMenu';
-import { loadWikiFont, setWikiView, useWikiView } from './wikiView';
+import { ServedLang, setWikiView, useWikiView, type WikiLang } from './wikiView';
 import { useWikiWords } from './wikiWords';
 
 /** In English mode a name shows its English form when it has one. */
@@ -39,21 +40,25 @@ const StandInContext = createContext(false);
 export function useAddress() {
   const pathname = usePathname();
   const hydrated = useHydrated();
-  return useContext(StandInContext) && !hydrated ? '/' : pathname;
+  // An English page is built under /en and shown at the page's one address (next.config.ts).
+  return useContext(StandInContext) && !hydrated ? '/' : pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 }
 
 const ShellContext = createContext<{ openContents: () => void }>({ openContents: () => undefined });
 export const useShell = () => useContext(ShellContext);
 
 /** What stays on screen from page to page: the top bar, the floating tools, the contents, and the sheets they open. */
-export function WikiShell({ children, standIn }: { children: ReactNode; standIn?: 'missing' | 'offline' }) {
+export function WikiShell({ children, lang = 'ko', standIn }: { children: ReactNode; lang?: WikiLang; standIn?: 'missing' | 'offline' }) {
   const offline = standIn === 'offline';
   return (
-    <OfflineContext.Provider value={offline}>
-      <StandInContext.Provider value={Boolean(standIn)}>
-        <Frame offline={offline}>{children}</Frame>
-      </StandInContext.Provider>
-    </OfflineContext.Provider>
+    <ServedLang.Provider value={lang}>
+      <script dangerouslySetInnerHTML={{ __html: bootScript(lang) }} />
+      <OfflineContext.Provider value={offline}>
+        <StandInContext.Provider value={Boolean(standIn)}>
+          <Frame offline={offline}>{children}</Frame>
+        </StandInContext.Provider>
+      </OfflineContext.Provider>
+    </ServedLang.Provider>
   );
 }
 
@@ -74,12 +79,21 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
 
   useEffect(() => {
     startUiScale();
-    // The first paint waited for this only when the page had to change from Korean (src/lib/bootScript.ts).
-    document.documentElement.removeAttribute('data-wait');
+    // What the page could not know before React started was left blank (src/lib/bootScript.ts).
+    for (const what of ['lang', 'figure', 'mine']) document.documentElement.removeAttribute(`data-wait-${what}`);
     // A saved copy updates itself quietly when small; a big update waits for the reader in the panel.
     if (!offline) void autoUpdateOffline().then((pending) => setOfflineNews(pending), () => undefined);
   }, [offline]);
-  useEffect(() => loadWikiFont(view.font), [view.font]);
+  // The first page's font is already settled (bootScript.ts); this is for a new page or a new choice.
+  const hydrated = useHydrated();
+  const settled = useRef(pathname);
+  useLayoutEffect(() => {
+    const { dataset } = document.documentElement;
+    if (!hydrated || (settled.current === pathname && (dataset.wikiFont ?? 'sans') === view.font)) return;
+    settled.current = pathname;
+    dataset.wikiFont = view.font;
+    window.dispatchEvent(new Event(FONT_EVENT));
+  }, [hydrated, pathname, view.font]);
   useEffect(() => {
     document.documentElement.lang = view.pageLang;
   }, [view.pageLang]);
@@ -105,7 +119,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
         </WikiLink>
         <UiScaleControl words={w} />
       </header>
-      <main className="wiki" aria-label={SITE.name} data-wiki-font={view.font}>
+      <main className="wiki" aria-label={SITE.name} lang={view.pageLang}>
         <FloatingToolbar label={w.tools} className="wiki-fab">
           <FloatingToolbarButton className="wiki-fab__toc" icon={<ListTree size={18} aria-hidden="true" />} label={w.contents} onClick={shell.openContents} aria-haspopup="dialog" aria-expanded={drawer} />
           {offline ? (
@@ -170,7 +184,7 @@ export function Progress({ done, total }: { done: number; total: number }) {
       <span className="wiki-progress__bar" aria-hidden="true">
         <span style={{ width: `${total ? Math.round((done / total) * 100) : 0}%` }} />
       </span>
-      <span className="wiki-progress__text" aria-hidden="true">
+      <span className="wiki-progress__text" aria-hidden="true" style={{ minWidth: `${2 * String(total).length + 0.6}ch` }}>
         {done}/{total}
       </span>
     </span>
@@ -244,11 +258,14 @@ function TreeNav({ route }: { route: WikiRoute }) {
                     <li key={page.slug}>
                       <WikiLink href={`/${page.id}`} aria-current={page.slug === route.slug ? 'page' : undefined} className={page.slug === route.slug ? 'active' : undefined}>
                         <span>{L(page.title, page.hasEn ? page.titleEn : null)}</span>
+                        {/* The check has its place before it is there, so a title never breaks differently because of it. */}
                         {read.has(page.id) ? (
                           <span className="wiki-tree__read" aria-label={w.understood} title={w.understood}>
                             <Check size={13} aria-hidden="true" />
                           </span>
-                        ) : null}
+                        ) : (
+                          <span className="wiki-tree__unread" />
+                        )}
                       </WikiLink>
                     </li>
                   ))}

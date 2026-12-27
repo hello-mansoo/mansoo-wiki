@@ -11,7 +11,7 @@ import { WikiMarkdown } from './WikiMarkdown';
 import { WikiPdfButton } from './WikiPdf';
 import { Column, useTopicTitle, useWikiLabel } from './WikiShell';
 import type { WikiPageStub, WikiPageView } from './wikiTypes';
-import { figureTextScale, setWikiView, useWikiView, type WikiLang } from './wikiView';
+import { setWikiView, useWikiView, type WikiLang } from './wikiView';
 import { useWikiWords, WIKI_WORDS } from './wikiWords';
 import { useHydrated } from '@/lib/localStore';
 
@@ -161,7 +161,7 @@ export function WikiArticle({ view }: { view: WikiPageView }) {
           {toc}
         </details>
       ) : null}
-      <WikiMarkdown body={body} lang={lang} figure={prefs.figure} textScale={figureTextScale(prefs.font)} />
+      <WikiMarkdown body={body} lang={lang} figure={prefs.figure} />
       {groups.length ? (
         <section className="wiki-links" aria-labelledby="links">
           <h2 id="links">{w.connections}</h2>
