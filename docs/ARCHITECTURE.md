@@ -83,11 +83,13 @@ flowchart TB
   reader --> base
 ```
 
-**An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`. `npm run lint` fails on an import that goes the wrong way or on a folder that is not in the list, and `src/imports.test.ts` fails on files that import each other in a circle.
+**An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`. `npm run lint` says so while you type, also for a folder that is not in the list. `src/imports.test.ts` follows every import to its file, so an unusual spelling does not get past it, and it fails on files that import each other in a circle.
 
 Styles follow the same layers: `src/styles/wiki/` has one file for each of `parts`, `blocks`, `figure`, `shell` and `screens`, `src/styles/ui.css` is for `src/ui`, and colours and sizes come from `src/styles/tokens.css`.
 
 If something lower needs something higher, hand it over as an argument or a prop. `src/ui` gets its words and data that way, so its parts work on any screen.
+
+One exception, for speed: `src/lib/bootScript.ts` runs before anything else is loaded, so it knows by name a few things the wiki keeps in the browser and shows on the page.
 
 Two smaller rules live there too:
 

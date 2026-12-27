@@ -128,7 +128,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
       <ol className="wiki-map__layers">
         {allLayers.map((col, c) => (
           <li key={c}>
-            <span className="wiki-muted">{lang === "en" ? `Stage ${c + 1}` : `${c + 1}단계`}</span>
+            <span className="wiki-muted">{words.mapView.stage(c + 1)}</span>
             {col.map((p) => (
               <WikiLink key={p.id} href={`/${p.id}`}>
                 {p.title}
@@ -139,7 +139,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
       </ol>
       {drawn.length ? (
         <details className="wiki-map__reasons">
-          <summary>{lang === "en" ? `Why these ${drawn.length} links` : `연결 ${drawn.length}개와 그 이유 보기`}</summary>
+          <summary>{words.mapView.why(drawn.length)}</summary>
           <ul>
             {drawn.map((l, i) => {
               // Read in order: what comes first → what comes after (↔ when neither comes first), then what kind of tie it is.

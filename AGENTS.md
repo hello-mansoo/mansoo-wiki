@@ -51,7 +51,9 @@ Try them in this order. The first ones need no code.
 5. **A kind of figure** → a `SketchKind` in `sketch/`, one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in `docs/WRITING.md`.
 6. **A screen or a reading font** → the rows in [How it grows](docs/ARCHITECTURE.md#how-it-grows).
 
-Forget one and the types or `npm test` say which.
+Forget one and the types or `npm test` say which. Two things only your eyes and `npm run test:e2e` see: a block without a style, and the width of a new font's letters.
+
+Two people who each added a figure meet in the snapshot file. Keep either side, run `npm test`, and commit the result.
 
 If you find yourself writing `if (name === "…")` for a block, a kind or an algorithm outside its own file, the registry entry is missing a field. Add the field.
 

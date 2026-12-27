@@ -160,6 +160,15 @@ const ko = {
   },
   mapView: {
     label: (pages: number, links: number): string => `토픽 지도: 문서 ${pages}개, 연결 ${links}개`,
+    stage: (n: number): string => `${n}단계`,
+    why: (links: number): string => `연결 ${links}개와 그 이유 보기`,
+  },
+  cross: {
+    title: "다른 토픽과 이어지는 곳",
+    hint: "이 토픽과 이어진 다른 토픽 문서를, 어떻게 이어지는지에 따라 나눠 모았어요.",
+    here: (page: string, rest: number): string => `이 토픽에서: ${page}${rest ? ` 외 ${rest}개` : ""}`,
+    more: (rest: number): string => `${rest}개 더 보기`,
+    less: "접기",
   },
   scale: { size: (p: string): string => `글자 크기 ${p}`, close: "글자 크기 닫기", device: "이 기기에만 적용돼요", reset: "100%로 되돌리기" },
   diagram: { title: "흐름도", rest: "흐름", zoom: "확대 축소", zoomIn: "확대", zoomOut: "축소", fit: "전체 보기", hint: "드래그 이동 · 휠/두 손가락 확대", caption: "드래그로 이동하고 +/− 또는 휠·두 손가락으로 확대할 수 있어요." },
@@ -327,6 +336,15 @@ const en: Words = {
   },
   mapView: {
     label: (pages, links) => `Topic map: ${pages} pages, ${links} links`,
+    stage: (n) => `Stage ${n}`,
+    why: (links) => `Why these ${links} links`,
+  },
+  cross: {
+    title: "Links to other topics",
+    hint: "Pages in other topics linked to this one, grouped by how they connect.",
+    here: (page, rest) => `In this topic: ${page}${rest ? ` and ${rest} more` : ""}`,
+    more: (rest) => `Show ${rest} more`,
+    less: "Show less",
   },
   scale: { size: (p) => `Text size ${p}`, close: "Close text size", device: "Applies to this device only", reset: "Reset to 100%" },
   diagram: { title: "Flowchart", rest: "Flow", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit all", hint: "Drag to move · wheel or two fingers to zoom", caption: "Drag to move, and use +/−, the wheel or two fingers to zoom." },

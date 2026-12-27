@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { READING_FONTS } from '../src/lib/readingFonts.ts';
-import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody } from '../src/wiki/model/wikiDomain.ts';
+import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG } from '../src/wiki/model/wikiDomain.ts';
 import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { RESERVED } from './reserved.mjs';
 
@@ -26,6 +26,7 @@ const topics = catalog.categories.flatMap((c) => c.topics);
 const ids = topics.flatMap((t) => t.sections.flatMap((s) => s.pages.map((slug) => `${t.slug}/${slug}`)));
 const known = new Set(ids);
 for (const list of [topics.map((t) => t.slug), ids]) for (const twice of new Set(list.filter((id, i) => list.indexOf(id) !== i))) problems.push(`catalog.json: ${twice}가 두 번 있어요`);
+for (const id of [...topics.map((t) => t.slug), ...ids]) if (!id.split('/').every((part) => WIKI_SLUG.test(part))) problems.push(`catalog.json: 주소 ${id}에는 영어 소문자, 숫자, -만 쓸 수 있어요`);
 /** What the screens show of a category, a topic and a section. A missing one would be an empty heading. */
 const named = (what, it, ...keys) => keys.forEach((key) => typeof it[key] === 'string' && it[key].trim() || problems.push(`catalog.json: ${what} ${it.slug}에 ${key}가 없어요`));
 for (const c of catalog.categories) named('분류', c, 'title', 'titleEn');
@@ -58,13 +59,13 @@ function checked(file, take) {
     return null;
   }
 }
-const onlyKorean = [];
+/** The same for an English file, which every topic and page has too. */
+const english = (file, take) => (has(file) ? checked(file, take) : void problems.push(`${file}: 영어판이 없어요`));
 
 const intros = new Map();
 for (const t of topics) {
   const [ko, en] = [`topics/${t.slug}.md`, `topics/${t.slug}.en.md`];
-  intros.set(t, { ko: checked(ko, (body) => ({ body }))?.body, en: has(en) ? checked(en, (body) => ({ body }))?.body : '' });
-  if (!has(en)) onlyKorean.push(ko);
+  intros.set(t, { ko: checked(ko, (body) => ({ body }))?.body, en: english(en, (body) => ({ body }))?.body });
 }
 
 const pages = new Map();
@@ -77,11 +78,10 @@ for (const t of topics)
         const { front, body } = splitWikiFile(text);
         return { front: parseWikiFrontMatter(front, known, id), stale: front.enStale === true, body };
       });
-      const en = !has(enFile) ? null : checked(enFile, (text) => {
+      const en = english(enFile, (text) => {
         const { front, body } = splitWikiFile(text);
         return { ...parseWikiTranslationFront(front), body };
       });
-      if (!has(enFile)) onlyKorean.push(file);
       if (page) pages.set(id, { id, topic: t, section: s, slug, front: page.front, body: page.body, en: en && { ...en, stale: page.stale } });
     }
 if (problems.length) {
@@ -176,4 +176,3 @@ for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Bool
 
 const mb = (n) => `${(n / 1024 / 1024).toFixed(1)}MB`;
 console.log(`문서 ${list.length}개, 토픽 ${topics.length}개, 연결 ${links.length}개를 만들었어요 (화면 데이터 ${mb([...out].filter(([n]) => n.startsWith('pages/')).reduce((n, [, v]) => n + Buffer.byteLength(v), 0))}).`);
-if (onlyKorean.length) console.log(`아직 영어판이 없는 문서 ${onlyKorean.length}개 (영어 화면에 한국어로 나와요):\n${onlyKorean.join('\n')}`);

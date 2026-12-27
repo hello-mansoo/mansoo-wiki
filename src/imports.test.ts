@@ -2,15 +2,16 @@
 // you open, you can read it from the bottom up, and take a part out without unpicking the rest.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 import { expect, it } from 'vitest';
 import { MAY_USE } from '../eslint.config.mjs';
 
 const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((name) => /\.tsx?$/.test(name) && !/\.test\./.test(name)).map((name) => path.join('src', name));
 const isFile = (name: string) => existsSync(name) && statSync(name).isFile();
 const importsOf = (file: string) =>
-  Array.from(readFileSync(file, 'utf8').matchAll(/(?:^import |^export |^\} |\bimport\()(?:[^'"\n]*from )?['"](@\/|\.\.?\/)([^'"]+)['"]/gm), ([, start, rest]) =>
-    ['', '.ts', '.tsx', '/index.ts'].map((end) => (start === '@/' ? path.join('src', rest) : path.join(path.dirname(file), start + rest)) + end).find(isFile),
-  ).filter((name) => name !== undefined);
+  ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles.map((to) => to.fileName.replace(/\.jsx?$/, '')).filter((to) => /^(@\/|\.)/.test(to))
+    .map((to) => (to.startsWith('@/') ? path.join('src', to.slice(2)) : path.join(path.dirname(file), to)))
+    .map((to) => ['', '.ts', '.tsx', '/index.ts'].map((end) => to + end).find(isFile)).filter((to) => to !== undefined);
 
 it('no file imports itself through others', () => {
   const graph = new Map(files.map((file) => [file, importsOf(file)]));

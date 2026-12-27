@@ -1,6 +1,6 @@
 # Writing a page
 
-A page is a Markdown file in `content/`. There is no database and no editor: write the file, or ask an AI assistant to write it, and the build turns it into a page. The build also checks it, and refuses anything a reader would meet as broken.
+A page is a Markdown file in `content/`. There is no database and no editor: write the file, or ask an AI assistant to write it, and the build turns it into a page. The build also checks it: a missing English file, a dead link, an unknown block or a figure that cannot be drawn stops it.
 
 ## 1. Add the files
 

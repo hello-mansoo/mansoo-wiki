@@ -74,7 +74,7 @@ Every page is built ahead of time. Only search and PDF run on a server, and the 
 
 ## Built to grow
 
-What changes often has one place to add to. Everything else about it follows, and a forgotten step does not compile.
+What changes often has one place to add to. Everything else about it follows, and the types, a test or the content build name a forgotten step.
 
 | To add | You write |
 |---|---|
