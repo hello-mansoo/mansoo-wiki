@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { READING_FONTS } from '../src/lib/readingFonts.ts';
 import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody } from '../src/wiki/model/wikiDomain.ts';
 import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { RESERVED } from './reserved.mjs';
@@ -137,8 +138,8 @@ mkdirSync(generated, { recursive: true });
 writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));
 writeFileSync(path.join(generated, 'search.json'), JSON.stringify(list.map((p) => searchDoc(JSON.parse(out.get(`pages/${p.id}.json`))))));
 
-// The two reading fonts load only when picked, from this site: the stylesheet and the small files it names.
-for (const [name, weights] of [['nanum-myeongjo', ['400', '700']], ['nanum-pen-script', ['400']]]) {
+// A reading font loads only when picked, from this site: the stylesheet and the small files it names.
+for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Boolean)) {
   const from = path.join(root, 'node_modules/@fontsource', name);
   const to = path.join(root, 'public/fonts', name);
   rmSync(to, { recursive: true, force: true });

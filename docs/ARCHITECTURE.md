@@ -66,21 +66,30 @@ So do not measure something in an effect and then change the layout. Work it out
 
 ```mermaid
 flowchart TB
-  app["<b>src/app</b><br/>routes"] --> wiki["<b>src/wiki</b><br/>everything about pages"]
-  wiki --> ui["<b>src/ui</b><br/>shared parts"]
-  wiki --> offline["<b>src/offline</b><br/>saved copy"]
-  wiki --> alpaca["<b>src/alpaca</b><br/>the character"]
-  app --> analytics["<b>src/analytics</b><br/>statistics"]
-  ui --> lib["<b>src/lib</b><br/>storage, site name"]
-  offline --> lib
-  analytics --> lib
+  app["<b>app</b><br/>addresses: which screen, in which language"]
+  screens["<b>wiki/screens</b><br/>home · topic · article · search · offline · print"]
+  shell["<b>wiki/shell</b><br/>what stays on screen: tools, contents, sheets"]
+  parts["<b>wiki/parts</b><br/>pieces that screens share: page text, map, links"]
+  blocks["<b>wiki/blocks</b><br/>one file per ::: block"]
+  figure["<b>wiki/figure</b><br/>puts a figure on screen"]
+  reader["<b>wiki/reader</b><br/>this reader: language, marks, offline copy"]
+  model["<b>wiki/model</b><br/>the rules of a page, pure"]
+  sketch["<b>wiki/sketch</b><br/>works a figure out, pure"]
+  base["<b>ui · alpaca · analytics · offline · lib</b><br/>know nothing about the wiki"]
+  app --> screens --> shell --> parts --> blocks --> figure --> sketch
+  blocks --> reader --> model --> sketch
+  parts --> reader
+  parts --> base
+  reader --> base
 ```
 
-A folder may use the ones below it, never the ones above. `src/ui` does not know there is a wiki: it gets its words and data as props, so its parts can be used on any screen. The list is `MAY_USE` in `eslint.config.mjs`, and `npm run lint` fails on an import that goes the wrong way.
+**An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`. `npm run lint` fails on an import that goes the wrong way or on a folder that is not in the list, and `src/imports.test.ts` fails on files that import each other in a circle.
+
+If something lower needs something higher, hand it over as an argument or a prop. `src/ui` gets its words and data that way, so its parts work on any screen.
 
 Two smaller rules live there too:
 
-- **Page rules are pure.** `wikiDomain.ts`, `wikiSketch.ts`, `sketch/`, `blocks/rules.ts` and `wikiSearch.ts` use no packages, no React and no Node APIs, because the content build, the server and the browser all run them.
+- **`wiki/sketch` and `wiki/model` are pure.** No packages, no React and no Node APIs, because the content build, the server and the browser all run them.
 - **A block does not know the other blocks.** It gets a `render` function for whatever is written inside it.
 
 ## How it grows
@@ -89,20 +98,24 @@ What changes often has a registry: one list, one file per entry, one type each e
 
 ```mermaid
 flowchart LR
-  text["Page text"] --> rules["<b>blocks/rules.ts</b><br/>which blocks exist, and where"]
+  text["Page text"] --> rules["<b>model/blockRules.ts</b><br/>which blocks exist, and where"]
   rules --> views["<b>blocks/views.tsx</b><br/>what each one looks like"]
   views -->|sketch| kinds["<b>sketch/registry.ts</b><br/>graph · array · frames"]
   kinds --> graphs["<b>sketch/graph/index.ts</b><br/>bfs · dfs · dijkstra"]
   kinds --> arrays["<b>sketch/array/index.ts</b><br/>binary-search · insertion-sort · two-pointers"]
 ```
 
+Paths are inside `src/wiki/` unless they start with another folder.
+
 | To add | Do this | What catches a mistake |
 |---|---|---|
 | **A page or topic** | Files in `content/` and a line in `catalog.json`. No code. [Guide](WRITING.md) | The content build |
 | **A figure on any subject** | `"kind": "frames"` in the page. No code | The content build |
-| **A graph or array algorithm** | One file in `src/wiki/sketch/graph/` or `array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures) | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
-| **A kind of figure** | A `SketchKind` (`check` and `build`) in `src/wiki/sketch/`, its spec type and one line in `registry.ts`, examples in `registry.test.ts` | The same |
-| **A block** | Its rule in `blocks/rules.ts`, its view in one file in `src/wiki/blocks/`, one line in `views.tsx`, one example in `views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
+| **A graph or array algorithm** | One file in `sketch/graph/` or `sketch/array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `sketch/registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures) | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
+| **A kind of figure** | A `SketchKind` (`check` and `build`) in `sketch/`, its spec type and one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in [Writing](WRITING.md#4-draw-figures) | The same |
+| **A block** | Its rule in `model/blockRules.ts`, its view in one file in `blocks/`, one line in `blocks/views.tsx`, one example in `blocks/views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
+| **A screen** | A component in `screens/`, a factory in `src/app/screens.tsx`, a thin `page.tsx` in `src/app/(ko)/<name>/` and in `src/app/en/<name>/`, `<name>` in `scripts/reserved.mjs` | Tests: a missing twin, an address a topic could take |
+| **A reading font** | Its `@fontsource` package, one line in `src/lib/readingFonts.ts`, a rule beside the others in `src/styles/wiki.css`, its name in `reader/wikiWords.ts` | Types and tests |
 | **A shared part** | A component in `src/ui/` that takes its words as props | Lint |
 
 An algorithm file holds only the algorithm, its words and its guesses. The board draws, so a new one looks and behaves like the rest without extra work:
@@ -120,7 +133,7 @@ export const bfs: GraphAlgorithm = {
 
 | Fixed on purpose | If you need it |
 |---|---|
-| Marks, notes and settings in `localStorage` (`src/lib/localStore.ts`, `wikiJournal.ts`) | Every screen reads them through hooks, so an account version starts there. It also changes the privacy promise |
+| Marks, notes and settings in `localStorage` (`src/lib/localStore.ts`, `src/wiki/reader/wikiJournal.ts`) | Every screen reads them through hooks, so an account version starts there. It also changes the privacy promise |
 | Two languages, Korean and English | Words sit beside what uses them, as `{ ko, en }`. A third language adds a key to each, and a file and a field per page |
 | Documents from files | Only `scripts/build-content.mjs` reads `content/`. Another source can write the same files |
 
@@ -130,9 +143,9 @@ export const bfs: GraphAlgorithm = {
 |---|---|---|
 | `localStorage` | `mansoo-wiki.journal` | "I get it" marks, their comments, one note per page |
 | | `mansoo-wiki.view` | Language, reading font, figure style |
-| Cookie | `wiki-lang` | `ko` or `en`, the language this reader reads in. The only thing a page request carries |
 | | `mansoo-wiki.scale` | Text size |
 | | `mansoo-wiki.recent` | The last eight pages |
+| Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing a page request carries |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
 | IndexedDB | `mansoo-wiki` | Topics saved for offline reading |
 | Cache Storage | `shell-…`, `files-v1` | The offline screen and the files it needs |

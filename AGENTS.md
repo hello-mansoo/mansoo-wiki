@@ -33,10 +33,11 @@ npm run test:e2e       # real browsers; run it when a screen changes
 
 ## Where things go
 
-- Imports point one way: `app` → `wiki` → `ui`, `offline`, `alpaca` → `lib`. Something lower needs something higher? Pass it in as an argument or a prop. Lint fails otherwise; fix the import, do not silence the rule.
-- Page rules (`wikiDomain.ts`, `wikiSketch.ts`, `sketch/`, `blocks/rules.ts`, `wikiSearch.ts`) are pure TypeScript that plain Node can run: relative imports **with `.ts`**, no packages, no `enum`, no constructor parameter properties.
+- Imports only go down: `app` → `wiki/screens` → `shell` → `parts` → `blocks` → `figure` → `sketch`, with `reader` → `model` → `sketch` beside them and `ui`, `offline`, `alpaca`, `lib` below ([picture](docs/ARCHITECTURE.md#layers)). Something lower needs something higher? Pass it in as an argument or a prop. Lint and `src/imports.test.ts` fail otherwise; fix the import, do not silence the rule.
+- `src/wiki/sketch/` and `src/wiki/model/` are pure TypeScript that plain Node can run: relative imports **with `.ts`**, no packages, no `enum`, no constructor parameter properties.
+- Nothing on a page moves after it has appeared. Work a layout out before drawing, let CSS choose, or keep the place ([how](docs/ARCHITECTURE.md#a-page-opens-finished)).
 - Look in `src/ui/` and `src/styles/tokens.css` before making a part, a colour or a size.
-- A component's words sit next to it as `{ ko, en }`. Words several screens share are in `src/wiki/wikiWords.ts`.
+- A component's words sit next to it as `{ ko, en }`. Words several screens share are in `src/wiki/reader/wikiWords.ts`.
 - Tests sit next to the code they test.
 
 ## Adding something
@@ -46,8 +47,9 @@ Try them in this order. The first ones need no code.
 1. **A page** → files in `content/` and a line in `catalog.json`.
 2. **A figure on any subject** → `"kind": "frames"` in the page. Most figures here are this kind.
 3. **An algorithm** → one file next to `sketch/graph/bfs.ts` or `sketch/array/binarySearch.ts`, one line in the `index.ts` there, one example in `sketch/registry.test.ts`, its name in `docs/WRITING.md`.
-4. **A block** → a rule in `blocks/rules.ts`, a view in its own file, one line in `blocks/views.tsx`, an example in `blocks/views.test.tsx`, a row in `docs/WRITING.md`.
+4. **A block** → a rule in `model/blockRules.ts`, a view in its own file in `blocks/`, one line in `blocks/views.tsx`, an example in `blocks/views.test.tsx`, a row in `docs/WRITING.md`.
 5. **A kind of figure** → a `SketchKind` in `sketch/`, one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in `docs/WRITING.md`.
+6. **A screen or a reading font** → the rows in [How it grows](docs/ARCHITECTURE.md#how-it-grows).
 
 Forget one and the types or `npm test` say which.
 

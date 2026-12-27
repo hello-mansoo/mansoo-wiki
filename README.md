@@ -82,7 +82,7 @@ What changes often has one place to add to. Everything else about it follows, an
 | An algorithm that computes its own figure | One file and one line in a registry |
 | A new kind of block or figure | One rule, one view, one line in a registry |
 
-Folders depend on each other in one direction, `app` → `wiki` → `ui` → `lib`, and lint keeps it that way. [How it grows](docs/ARCHITECTURE.md#how-it-grows) has the details, and what is fixed on purpose.
+Folders depend on each other in one direction, from `app` at the top down to `lib`, and lint keeps it that way. [How it grows](docs/ARCHITECTURE.md#how-it-grows) has the details, and what is fixed on purpose.
 
 ## Run it
 
@@ -108,9 +108,15 @@ No environment variables are needed to run it. The optional ones are listed in [
 content/          The documents: catalog.json, topics/, pages/<topic>/<page>.md and .en.md
 scripts/          Content build, content pull, image drawing
 src/app/          Routes
-src/wiki/         The wiki itself: article, search, journal, offline, PDF
+src/wiki/         The wiki itself, from the top layer down:
+  screens/        One file per screen
+  shell/          What stays on screen: tools, contents, sheets
+  parts/          Pieces the screens share
   blocks/         The ::: blocks a page can use, one file each
-  sketch/         The figures, one file per kind and algorithm
+  figure/         Puts a figure on screen
+  reader/         This reader's language, marks and offline copy
+  model/          The rules of a page
+  sketch/         Works the figures out, one file per kind and algorithm
 src/ui/           Shared parts: sheet, popover, segmented control, settings rows
 src/styles/       Design tokens and CSS
 src/alpaca/       The character, drawn once as SVG

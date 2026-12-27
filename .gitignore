@@ -16,4 +16,6 @@ content.private.mjs
 src/generated/
 public/data/
 # Copied from node_modules by the same script
-public/fonts/nanum-*/
+public/fonts/*/
+!public/fonts/dejavu/
+!public/fonts/pretendard/

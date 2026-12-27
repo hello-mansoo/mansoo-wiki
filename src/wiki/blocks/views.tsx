@@ -1,4 +1,4 @@
-// What each `:::` block looks like. Its other half, where the block may sit and what it may hold, is in rules.ts.
+// What each `:::` block looks like. Its other half, where the block may sit and what it may hold, is in model/blockRules.ts.
 import type { BlockProps, BlockView } from "./block";
 import { callout } from "./callout";
 import { Check } from "./Check";
