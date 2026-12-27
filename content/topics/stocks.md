@@ -6,10 +6,11 @@
 
 1. **시장의 기본**: 주식이란 → [호가창과 스프레드](/wiki/stocks/order-book-spread) → 주문 종류와 체결 → 정규장과 시간외 거래 → 지수와 상장지수펀드(ETF).
 2. **기업 가치 지표**: 시가총액과 재무제표 3종을 본 뒤 [주당순이익(EPS)](/wiki/stocks/eps) → [주가수익비율(PER)](/wiki/stocks/per), 주당순자산(BPS) → [주가순자산비율(PBR)](/wiki/stocks/pbr), [자기자본이익률(ROE)](/wiki/stocks/roe) → [PER·PBR·ROE의 관계](/wiki/stocks/per-pbr-roe) → [현재가치와 할인 현금흐름(DCF)](/wiki/stocks/dcf) 순서로 읽어요. 나머지 지표는 필요할 때 찾아 읽어도 돼요.
-3. **수익과 위험**: [수익률 계산](/wiki/stocks/return-calculation) → 배당과 총수익 → 변동성 → [최대 낙폭](/wiki/stocks/max-drawdown) → 분산 투자 → 리밸런싱 → 베타 → [레버리지 ETF의 경로 의존성](/wiki/stocks/leveraged-etf-decay).
-4. **레버리지·숏·파생**: [숏과 공매도](/wiki/stocks/short-selling) → [레버리지와 증거금](/wiki/stocks/leverage-margin) → [마진콜과 강제 청산](/wiki/stocks/margin-call-liquidation), 그다음 인버스 ETF, 선물, 옵션 기초.
-5. **전략과 검증**: [기대값·승률·손익비](/wiki/stocks/expectancy) → 모멘텀과 평균 회귀 → 백테스트 함정 → 거래 비용과 슬리피지 → 효율적 시장 가설 → 행동재무.
-6. **세금·계좌**: 제도는 바뀌니까 문서마다 붙은 기준일을 꼭 확인해요.
+3. **회사가 주식 수를 바꿀 때**: [유상증자](/wiki/stocks/rights-offering) → [무상증자와 주식 수가 바뀌는 일들](/wiki/stocks/bonus-issue). 공시 제목에 놀라기 전에 회사에 돈이 들어왔는지, 내 몫이 바뀌었는지부터 봐요.
+4. **수익과 위험**: [수익률 계산](/wiki/stocks/return-calculation) → 배당과 총수익 → 변동성 → [최대 낙폭](/wiki/stocks/max-drawdown) → 분산 투자 → 리밸런싱 → 베타 → [레버리지 ETF의 경로 의존성](/wiki/stocks/leveraged-etf-decay).
+5. **레버리지·숏·파생**: [숏과 공매도](/wiki/stocks/short-selling) → [레버리지와 증거금](/wiki/stocks/leverage-margin) → [마진콜과 강제 청산](/wiki/stocks/margin-call-liquidation), 그다음 인버스 ETF, 선물, 옵션 기초.
+6. **전략과 검증**: [기대값·승률·손익비](/wiki/stocks/expectancy) → 모멘텀과 평균 회귀 → 백테스트 함정 → 거래 비용과 슬리피지 → 효율적 시장 가설 → 행동재무.
+7. **세금·계좌**: 제도는 바뀌니까 문서마다 붙은 기준일을 꼭 확인해요.
 
 ## 문서마다 던질 질문
 

@@ -77,7 +77,9 @@ The pull refuses to run without either file, and writes nothing if a private wor
 
 **Make a release**
 
-The site goes live with each merge; a release only marks a point worth naming. Versions mean: *major*, readers' saved data or the way to write a page changes; *minor*, something new to use or a new topic; *patch*, fixes.
+The site goes live with each merge; a release only marks a point worth naming.
+
+**Documents never raise the version.** Adding or changing pages, figures in pages or whole topics goes live with its merge, and that is all: no version, no release. Only code has versions: *major*, readers' saved data or the way to write a page changes; *minor*, something new to use; *patch*, fixes.
 
 1. On a branch: `npm version <major|minor|patch> --no-git-tag-version`. Merge it.
 2. On `main`, once it is live: `gh release create v<version> --target main --title "v<version>" --notes-file <file>`. Say what is new for a reader first, then for a contributor.
