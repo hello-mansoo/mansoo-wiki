@@ -1,3 +1,5 @@
+import type { ReaderEvent } from '@/lib/readerEvents';
+
 // Google Analytics 4. Off unless NEXT_PUBLIC_GA_ID is set. Page views carry the path only: no search words, no notes.
 const raw = process.env.NEXT_PUBLIC_GA_ID ?? '';
 export const GA_ID = /^G-[A-Z0-9]+$/.test(raw) ? raw : null;
@@ -26,4 +28,9 @@ export function pageView(path: string) {
   const page_location = window.location.origin + path;
   gtag('set', { page_location });
   gtag('event', 'page_view', { page_location });
+}
+
+/** Counted for the page of the last page view. */
+export function readerEvent(what: ReaderEvent) {
+  if (GA_ID && ready) gtag('event', what);
 }

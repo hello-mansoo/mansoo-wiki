@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { FileDown, LoaderCircle } from 'lucide-react';
+import { tell } from '@/lib/readerEvents';
 import { OfflineContext } from './WikiLink';
 import type { WikiFigure, WikiLang } from '../reader/wikiView';
 import { useWikiWords } from '../reader/wikiWords';
@@ -21,6 +22,7 @@ export function WikiPdfButton({ id, title, lang, figure }: { id: string; title: 
       a.href = href;
       a.download = `${title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim()}.pdf`;
       a.click();
+      tell('pdf_downloaded');
       setTimeout(() => URL.revokeObjectURL(href), 30_000);
     } catch {
       setFailed(true);

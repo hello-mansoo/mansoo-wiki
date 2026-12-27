@@ -177,7 +177,9 @@ flowchart LR
 
 ## Privacy and security
 
-- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. The live site has JENNIFER Front on; the settings panel and the README say so, so change those words when that changes. GA4 page views carry the page path only.
+- Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. Both are on for the live site; the settings panel and the README say what is counted, so change those words when that changes. GA4 page views carry the page path only.
+- What else is counted is the list in `src/lib/readerEvents.ts`: a page read to the end, a figure stepped to its last step, a press of "Understood", a PDF. A component calls `tell(…)` and `src/analytics/` passes on the name alone, for the page that is open. The comment beside a mark, notes and search words never go along.
+- In GA4, *Enhanced measurement* must have **page changes based on browser history events** off, or every page after the first counts twice. **Site search** is off too: it would record the number in `/search?s=<number>`.
 - **What a reader types never goes into an address.** JENNIFER Front records the full address of the page and of every request. So search sends its words in a request body, and the search page is `/search?s=<number>`, with the words kept in the tab.
 - The Content Security Policy in `next.config.ts` lists every outside host. A new outside request fails until it is added there and in `src/app/headers.test.ts`, on purpose.
 - `content.private.mjs` and `.env.local` say what is private. Git ignores both. `scripts/publish.mjs` leaves out what they name, stops when any of it is left, and `scripts/publish.test.mjs` checks that it does.

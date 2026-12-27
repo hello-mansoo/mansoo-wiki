@@ -24,7 +24,7 @@ npm run test:e2e       # real browsers; run it when a screen changes. A pull req
 
 ## Rules that must hold
 
-1. **Reader data never leaves the browser.** No request carries marks, comments, notes or search words in an address.
+1. **What a reader writes never leaves the browser.** No request carries their journal, comments or notes, and no address carries search words. What is counted, and that is all, is the list in `src/lib/readerEvents.ts`; a new entry also changes what the settings panel and the README tell the reader.
 2. **Korean and English change together**, on screen and in documents.
 3. **Do not rename a key in `src/lib/storageKeys.ts`** or change the shape of what it holds. Readers have notes there.
 4. **Never commit** `.env.local`, `content.private.mjs`, keys or personal details.

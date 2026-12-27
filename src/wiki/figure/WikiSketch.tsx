@@ -1,4 +1,5 @@
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { tell } from '@/lib/readerEvents';
 import { SketchPicture } from './SketchPicture';
 import { buildWikiSketch, canDraw, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiFigure, type WikiLang } from '../sketch';
 
@@ -146,6 +147,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
     return { values: list?.join(', ') ?? '', target: goal == null ? '' : String(goal), error: '' };
   });
   const [move, setMove] = useState<Move>(null);
+  const finished = useRef(false);
 
   const last = built ? built.frames.length - 1 : 0;
   const at = Math.min(index, last);
@@ -165,6 +167,10 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
     if (next === at) return;
     setMove(next === at + 1 ? { to: next, how: 'on', run: 0 } : null);
     setIndex(next);
+    if (next === last && !finished.current) {
+      finished.current = true;
+      tell('figure_finished');
+    }
   };
   const onNext = () => {
     if (at >= last) return;

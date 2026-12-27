@@ -398,11 +398,45 @@ test('GA4 and JENNIFER Front load, and a page view carries the path only', async
   expect(decodeURIComponent(JSON.stringify(data.calls))).not.toContain('비밀');
 });
 
+/** What has been counted so far, besides page views. */
+const counted = (page: Page) =>
+  page.evaluate(() =>
+    (window as unknown as { dataLayer: IArguments[] }).dataLayer
+      .map((call) => Array.from(call) as [string, unknown])
+      .filter(([command, name]) => command === 'event' && name !== 'page_view')
+      .map((call) => call.slice(1)),
+  );
+
+test('reading to the end and finishing a figure count once for each page, and a mark counts without its comment', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  for (const slug of ['bfs', 'dfs']) {
+    await expect(page).toHaveURL(`/algorithms/${slug}`);
+    const before = (await counted(page)).length;
+    const next = page.locator('.wiki-sketch').first().locator('.wiki-sketch__ctrl .primary');
+    for (let round = 0; round < 2; round++) {
+      while (await next.isEnabled()) await next.click();
+      await page.locator('.wiki-sketch').first().getByRole('button', { name: '처음부터' }).click();
+    }
+    expect((await counted(page)).slice(before)).toEqual([['figure_finished']]);
+    await page.locator('.wiki-pager').scrollIntoViewIfNeeded();
+    await page.locator('.wiki-body > :last-child').scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await counted(page)).slice(before)).toEqual([['figure_finished'], ['read_to_end']]);
+    await page.locator('.wiki-bar__read').click();
+    await page.getByRole('textbox').fill('비밀');
+    await page.locator('.wiki-journey__compose .primary').click();
+    await expect(page.locator('.wiki-bar__status')).toBeVisible();
+    expect((await counted(page)).slice(before + 2)).toEqual([['understood']]);
+    if (slug === 'bfs') await page.locator('.wiki-pager__next').click();
+  }
+  expect(await page.evaluate(() => JSON.stringify((window as unknown as { dataLayer: IArguments[] }).dataLayer.map((call) => Array.from(call))))).not.toContain('비밀');
+});
+
 test('PDF downloads under the page title', async ({ page }) => {
   await page.goto('/algorithms/bfs');
   const download = page.waitForEvent('download');
   await page.locator('.wiki-pdf').click();
   expect((await download).suggestedFilename()).toBe('너비 우선 탐색.pdf');
+  expect(await counted(page)).toContainEqual(['pdf_downloaded']);
 });
 
 test('a PDF has one address: any other spelling is refused before a browser starts', async ({ request }) => {
