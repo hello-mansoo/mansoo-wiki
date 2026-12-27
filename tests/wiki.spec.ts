@@ -279,6 +279,13 @@ const places = (page: Page) =>
       .filter(([, box]) => box.width && box.height)
       .map(([el, box]) => `${el.tagName} ${[box.x, box.y, box.width, box.height].map(Math.round).join(' ')}`),
   );
+/** Opens a page in its reading font. On a slow computer the font may come late, and then that page keeps the usual one (tested below). */
+const openInItsFont = (page: Page, url: string) =>
+  expect(async () => {
+    await page.goto(url);
+    await expect(page.locator('html')).not.toHaveAttribute('data-wait-font');
+    expect(await page.locator('html').getAttribute('data-font-late')).toBeNull();
+  }).toPass();
 const JOURNAL = { pages: { 'algorithms/bfs': { marks: [{ id: '1', at: '2026-01-01T00:00:00Z', hash: 'x', comment: '' }], note: { body: 'n', updatedAt: '2026-01-01T00:00:00Z' } } } };
 const READERS = {
   'a first visit': { locale: 'ko-KR', keep: {} },
@@ -299,10 +306,7 @@ for (const [who, { locale, keep }] of Object.entries(READERS))
     const [first, whole] = [await context.newPage(), await context.newPage()];
     await first.route(/\/_next\/static\/.*\.js/, (route) => route.abort()); // the page before React has done anything
     for (const path of ['/', '/algorithms', '/algorithms/bfs', '/cs/process-thread']) {
-      for (const page of [first, whole]) {
-        await page.goto(baseURL + path);
-        await expect(page.locator('html')).not.toHaveAttribute('data-wait-font');
-      }
+      for (const page of [first, whole]) await openInItsFont(page, baseURL + path);
       await expect(whole.locator('html')).not.toHaveAttribute('data-wait-mine');
       expect(await places(first), path).toEqual(await places(whole));
       expect(await whole.evaluate(() => (window as unknown as { moved: string[] }).moved), path).toEqual([]);
