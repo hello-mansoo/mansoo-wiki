@@ -1,6 +1,6 @@
 // Every `:::` block a page may use, and where. Pure: the content build and the screen both read it.
 // A block has two halves: its rule here, and what it looks like in views.tsx. One without the other does not compile.
-import { parseWikiSketch, WikiSketchError } from "../wikiSketch.ts";
+import { parseWikiSketch, WikiSketchError } from "../sketch/index.ts";
 
 export interface BlockRule {
   /** The block may only sit directly inside this one. */

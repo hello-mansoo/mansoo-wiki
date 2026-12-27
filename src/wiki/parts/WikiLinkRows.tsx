@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { WikiLink } from "./WikiLink";
-import { WIKI_CROSS_WORDS, wikiCrossGroups, type WikiCrossGroup, type WikiStoredLink } from "./wikiConnections";
+import { WIKI_CROSS_WORDS, wikiCrossGroups, type WikiCrossGroup, type WikiStoredLink } from "../model/wikiConnections";
 
 /** One link as a row you tap: the page's title, its topic when that differs, why to go there, and where it ties in. */
 export function WikiLinkRow({ href, title, tag, reason, sub }: { href: string; title: string; tag?: string | null; reason?: string; sub?: ReactNode }) {

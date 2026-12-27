@@ -1,6 +1,6 @@
 // Wiki rules shared by the content build and the screen. No React, no DOM, no Node APIs.
 // A page file is a JSON front matter between two `---` lines, then GitHub-flavoured Markdown with `:::` blocks.
-import { blockRule, type WikiBlockName } from "./blocks/rules.ts";
+import { blockRule, type WikiBlockName } from "./blockRules.ts";
 
 export const WIKI_PAGE_KINDS = ["concept", "problem", "case", "note"] as const;
 export type WikiPageKind = (typeof WIKI_PAGE_KINDS)[number];

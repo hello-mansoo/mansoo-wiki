@@ -2,7 +2,7 @@
 import { createContext, useContext, useMemo } from 'react';
 import { createLocalStore, useHydrated } from '@/lib/localStore';
 import { KEYS, LANG_COOKIE } from '@/lib/storageKeys';
-import type { WikiLang } from './wikiSketch';
+import type { WikiLang } from '../sketch';
 
 export type { WikiLang };
 export type WikiFont = 'sans' | 'serif' | 'hand';

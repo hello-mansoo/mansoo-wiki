@@ -3,13 +3,13 @@ import { useSearchParams } from 'next/navigation';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { AlpacaLost } from '@/alpaca/Alpaca';
-import { searchAddress, searchWordsAt } from './searchAddress';
-import { searchOffline } from './wikiOffline';
-import { OfflineContext, useWikiNavigate, WikiLink } from './WikiLink';
+import { searchAddress, searchWordsAt } from '../reader/searchAddress';
+import { searchOffline } from '../reader/wikiOffline';
+import { OfflineContext, useWikiNavigate, WikiLink } from '../parts/WikiLink';
 import { Column, useWikiLabel } from './WikiShell';
-import type { WikiSearchView } from './wikiTypes';
-import { useWikiView, type WikiLang } from './wikiView';
-import { useWikiWords } from './wikiWords';
+import type { WikiSearchView } from '../model/wikiTypes';
+import { useWikiView, type WikiLang } from '../reader/wikiView';
+import { useWikiWords } from '../reader/wikiWords';
 
 /** Asks the site; without a network, or when the screen runs from the copy, searches the pages saved in this browser. */
 async function search(query: string, lang: WikiLang, offline: boolean): Promise<WikiSearchView> {

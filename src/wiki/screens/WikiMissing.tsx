@@ -1,8 +1,8 @@
 'use client';
 import { AlpacaLost } from '@/alpaca/Alpaca';
-import { Column, useAddress } from './WikiShell';
-import { WikiLink } from './WikiLink';
-import { useWikiWords } from './wikiWords';
+import { Column, useAddress } from '../shell/WikiShell';
+import { WikiLink } from '../parts/WikiLink';
+import { useWikiWords } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';
 
 export function WikiMissing() {

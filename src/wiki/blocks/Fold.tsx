@@ -1,4 +1,4 @@
-import type { WikiNode } from "../wikiDomain";
+import type { WikiNode } from "../model/wikiDomain";
 import { useBlockPage, type BlockProps } from "./block";
 
 const WORDS = { ko: { more: "더 보기" }, en: { more: "More" } };

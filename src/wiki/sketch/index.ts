@@ -2,14 +2,14 @@
 // here from the input, so no hand-typed step can be wrong; `frames` pictures are written by the author (built by a script).
 // Pure: no React, no DOM, no Node APIs. The server runs it on import, the screen draws what it returns.
 // This file is the way in; the kinds and algorithms live in sketch/, one file each, listed in a registry.
-import { entryOf, namesOf, text } from "./sketch/helpers.ts";
-import { WikiSketchError, type BuiltSketch, type SketchKind, type SketchOptions } from "./sketch/model.ts";
-import { SKETCH_KINDS, type SketchSpec } from "./sketch/registry.ts";
-import { clearWords } from "./sketch/words.ts";
+import { entryOf, namesOf, text } from "./helpers.ts";
+import { WikiSketchError, type BuiltSketch, type SketchKind, type SketchOptions } from "./model.ts";
+import { SKETCH_KINDS, type SketchSpec } from "./registry.ts";
+import { clearWords } from "./words.ts";
 
-export { WikiSketchError, type BuiltSketch, type SketchEl, type SketchFrame, type SketchTone, type WikiLang } from "./sketch/model.ts";
-export { ARRAY_ALGORITHMS, canRunOn } from "./sketch/array/index.ts";
-export type { SketchSpec } from "./sketch/registry.ts";
+export { WikiSketchError, type BuiltSketch, type SketchEl, type SketchFrame, type SketchTone, type WikiLang } from "./model.ts";
+export { ARRAY_ALGORITHMS, canRunOn } from "./array/index.ts";
+export type { SketchSpec } from "./registry.ts";
 
 /** Reads the JSON inside a sketch block (a fenced ```json block, or bare JSON) and checks it. Throws WikiSketchError. */
 export function parseWikiSketch(source: string): SketchSpec {

@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { WikiSources } from './WikiArticle';
-import { WikiMarkdown } from './WikiMarkdown';
-import type { WikiPageView } from './wikiTypes';
-import type { WikiFigure, WikiLang } from './wikiView';
-import { WIKI_WORDS } from './wikiWords';
+import { WikiMarkdown } from '../parts/WikiMarkdown';
+import type { WikiPageView } from '../model/wikiTypes';
+import type { WikiFigure, WikiLang } from '../reader/wikiView';
+import { WIKI_WORDS } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';
 
 /** `/print#algorithms/bfs/ko-lecture`: the page as printed, with every fold, step and answer open and every figure step side by side. */

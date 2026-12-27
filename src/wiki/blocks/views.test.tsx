@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import { ARRAY_ALGORITHMS } from "../sketch/array/index";
 import { GRAPH_ALGORITHMS } from "../sketch/graph/index";
 import { SKETCH_KINDS } from "../sketch/registry";
-import { parseWikiBlocks, parseWikiFrontMatter, splitWikiFile, validateWikiBody } from "../wikiDomain";
-import { WikiMarkdown } from "../WikiMarkdown";
-import { BLOCK_RULES, blockRule, type WikiBlockName } from "./rules";
+import { parseWikiBlocks, parseWikiFrontMatter, splitWikiFile, validateWikiBody } from "../model/wikiDomain";
+import { WikiMarkdown } from "../parts/WikiMarkdown";
+import { BLOCK_RULES, blockRule, type WikiBlockName } from "../model/blockRules";
 
 const SKETCH = JSON.stringify({ kind: "array", algorithm: "insertion-sort", values: [3, 1, 2], caption: "작은 정렬" });
 

@@ -1,8 +1,8 @@
 import { useContext, useState } from 'react';
 import { FileDown, LoaderCircle } from 'lucide-react';
 import { OfflineContext } from './WikiLink';
-import type { WikiFigure, WikiLang } from './wikiView';
-import { useWikiWords } from './wikiWords';
+import type { WikiFigure, WikiLang } from '../reader/wikiView';
+import { useWikiWords } from '../reader/wikiWords';
 
 /** A small PDF button on every page. The site prints its own paper layout of the page (/print) on A4 and sends it back. */
 export function WikiPdfButton({ id, title, lang, figure }: { id: string; title: string; lang: WikiLang; figure: WikiFigure }) {

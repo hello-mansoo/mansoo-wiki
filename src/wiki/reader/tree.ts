@@ -1,6 +1,6 @@
 // The table of contents: every topic, section and page title. It ships with the screen, so moving around needs no request.
 import raw from '@/generated/tree.json';
-import type { WikiTree, WikiTreePage, WikiTreeTopic } from './wikiTypes';
+import type { WikiTree, WikiTreePage, WikiTreeTopic } from '../model/wikiTypes';
 
 export const tree = raw as WikiTree;
 export const topics = tree.categories.flatMap((c) => c.topics);

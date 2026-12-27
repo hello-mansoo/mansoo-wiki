@@ -1,12 +1,12 @@
 'use client';
 import { useMemo } from 'react';
-import { WikiCrossTopic } from './WikiLinkRows';
-import { WikiMap } from './WikiMap';
-import { WikiMarkdown } from './WikiMarkdown';
-import { Column, useTopicTitle, useWikiLabel } from './WikiShell';
-import type { WikiTopicView } from './wikiTypes';
-import { useWikiView } from './wikiView';
-import { useWikiWords } from './wikiWords';
+import { WikiCrossTopic } from '../parts/WikiLinkRows';
+import { WikiMap } from '../parts/WikiMap';
+import { WikiMarkdown } from '../parts/WikiMarkdown';
+import { Column, useTopicTitle, useWikiLabel } from '../shell/WikiShell';
+import type { WikiTopicView } from '../model/wikiTypes';
+import { useWikiView } from '../reader/wikiView';
+import { useWikiWords } from '../reader/wikiWords';
 
 export function WikiTopic({ data }: { data: WikiTopicView }) {
   const w = useWikiWords();

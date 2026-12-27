@@ -3,7 +3,7 @@
 // figure (straight lines, flat fills), "hand" is a hand-drawn whiteboard (rough.js).
 import type { CSSProperties, ReactNode } from "react";
 import rough from "roughjs";
-import type { SketchEl, SketchFrame } from "./wikiSketch";
+import type { SketchEl, SketchFrame } from "../sketch";
 
 export type SketchStyle = "lecture" | "hand";
 type Shape = Exclude<SketchEl, { type: "text" }>;

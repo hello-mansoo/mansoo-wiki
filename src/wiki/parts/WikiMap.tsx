@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import type { WikiLinkKind } from "./wikiDomain";
-import { WIKI_PAIR_WORDS, wikiLinkPair, wikiReadableLinks } from "./wikiConnections";
-import { useWikiWords } from "./wikiWords";
-import type { WikiPageStub, WikiTopicLink } from "./wikiTypes";
+import type { WikiLinkKind } from "../model/wikiDomain";
+import { WIKI_PAIR_WORDS, wikiLinkPair, wikiReadableLinks } from "../model/wikiConnections";
+import { useWikiWords } from "../reader/wikiWords";
+import type { WikiPageStub, WikiTopicLink } from "../model/wikiTypes";
 import { useWikiNavigate, WikiLink } from "./WikiLink";
 
 type Link = WikiTopicLink;

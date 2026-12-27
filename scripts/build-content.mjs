@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody } from '../src/wiki/wikiDomain.ts';
-import { searchDoc } from '../src/wiki/wikiSearch.ts';
+import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody } from '../src/wiki/model/wikiDomain.ts';
+import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { RESERVED } from './reserved.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

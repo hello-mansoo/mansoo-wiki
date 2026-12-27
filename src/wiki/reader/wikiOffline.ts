@@ -1,10 +1,10 @@
 // The offline copy: download once, then only what changed (offlinePlan.ts). The files are the ones the site is built
 // from, under /data; each step and its bookkeeping are written together.
 import { askToPersist, offlineAll, offlineGet, offlineWrite, type OfflineStore } from '@/offline/offlineDb';
-import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from './offlinePlan';
-import { searchDoc, searchWiki, type WikiSearchDoc } from './wikiSearch';
-import type { WikiPageView, WikiSearchView, WikiTopicView } from './wikiTypes';
-import type { WikiLang } from './wikiSketch';
+import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from '../model/offlinePlan';
+import { searchDoc, searchWiki, type WikiSearchDoc } from '../model/wikiSearch';
+import type { WikiPageView, WikiSearchView, WikiTopicView } from '../model/wikiTypes';
+import type { WikiLang } from '../sketch';
 
 const META = 'copy';
 const AUTO_LIMIT = 20 * 1024 * 1024;

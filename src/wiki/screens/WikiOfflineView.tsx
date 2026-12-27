@@ -2,16 +2,16 @@
 import { useEffect, useState } from 'react';
 import { AlpacaLost } from '@/alpaca/Alpaca';
 import { useHydrated } from '@/lib/localStore';
-import { findPage } from './tree';
+import { findPage } from '../reader/tree';
 import { WikiArticle } from './WikiArticle';
 import { WikiHome } from './WikiHome';
 import { WikiMissing } from './WikiMissing';
-import { offlinePage, offlineTopic } from './wikiOffline';
-import { WikiSearchPage } from './WikiSearchView';
-import { Column, routeOf, useAddress } from './WikiShell';
+import { offlinePage, offlineTopic } from '../reader/wikiOffline';
+import { WikiSearchPage } from '../shell/WikiSearchView';
+import { Column, routeOf, useAddress } from '../shell/WikiShell';
 import { WikiTopic } from './WikiTopic';
-import type { WikiPageView, WikiTopicView } from './wikiTypes';
-import { useWikiWords } from './wikiWords';
+import type { WikiPageView, WikiTopicView } from '../model/wikiTypes';
+import { useWikiWords } from '../reader/wikiWords';
 
 /** Any address, answered from the copy in this browser. The service worker serves this screen when the site is unreachable. */
 export function WikiOfflineView() {

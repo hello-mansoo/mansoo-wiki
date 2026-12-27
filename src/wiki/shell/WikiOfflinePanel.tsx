@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CloudDownload, X } from 'lucide-react';
 import { storageEstimate } from '@/offline/offlineDb';
-import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from './offlinePlan';
-import { topics } from './tree';
-import { clearOffline, downloadOffline, offlineManifest, offlineMeta, saveOfflineChoice } from './wikiOffline';
+import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from '../model/offlinePlan';
+import { topics } from '../reader/tree';
+import { clearOffline, downloadOffline, offlineManifest, offlineMeta, saveOfflineChoice } from '../reader/wikiOffline';
 import { useWikiLabel } from './WikiShell';
-import { useWikiWords } from './wikiWords';
+import { useWikiWords } from '../reader/wikiWords';
 
 function size(n: number) {
   if (n < 1024) return `${n} B`;

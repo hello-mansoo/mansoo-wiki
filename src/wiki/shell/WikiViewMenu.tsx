@@ -4,8 +4,8 @@ import { Drawer } from "@/ui/Drawer";
 import { SegmentedControl } from "@/ui/SegmentedControl";
 import { ChoicePills, SettingsGroup, SettingsLink, SettingsRow, SettingsSection, Stepper, type PillOption } from "@/ui/Settings";
 import { stepUiScale } from "@/ui/uiScale";
-import { setWikiView, type WikiFigure, type WikiFont, type WikiLang, type WikiView } from "./wikiView";
-import { useWikiWords } from "./wikiWords";
+import { setWikiView, type WikiFigure, type WikiFont, type WikiLang, type WikiView } from "../reader/wikiView";
+import { useWikiWords } from "../reader/wikiWords";
 
 const FONT_VALUES: WikiFont[] = ["sans", "serif", "hand"];
 const FIGURE_VALUES: WikiFigure[] = ["lecture", "hand"];

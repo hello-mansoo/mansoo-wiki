@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { validateWikiBody, WikiFormatError } from "./wikiDomain";
-import { buildWikiSketch, parseWikiSketch, sketchNoteHtml, WikiSketchError, type SketchSpec } from "./wikiSketch";
+import { validateWikiBody, WikiFormatError } from "../model/wikiDomain";
+import { buildWikiSketch, parseWikiSketch, sketchNoteHtml, WikiSketchError, type SketchSpec } from ".";
 
 const GRAPH = { 1: ["2", "3"], 2: ["4", "5"], 3: ["5", "6"], 5: ["7"] } as Record<string, string[]>;
 const EDGES = Object.entries(GRAPH).flatMap(([a, bs]) => bs.map((b) => [a, b] as [string, string]));

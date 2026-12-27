@@ -2,17 +2,17 @@
 import { useEffect, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WikiBottomBar } from './WikiBottomBar';
-import { WIKI_PAGE_LINK_WORDS, wikiPageSides } from './wikiConnections';
-import { WIKI_LINK_KINDS, wikiHeadings, type WikiLinkKind } from './wikiDomain';
-import { rememberRecent } from './wikiJournal';
-import { WikiLink } from './WikiLink';
-import { WikiLinkRow } from './WikiLinkRows';
-import { WikiMarkdown } from './WikiMarkdown';
-import { WikiPdfButton } from './WikiPdf';
-import { Column, useTopicTitle, useWikiLabel } from './WikiShell';
-import type { WikiPageStub, WikiPageView } from './wikiTypes';
-import { setWikiView, useWikiView, type WikiLang } from './wikiView';
-import { useWikiWords, WIKI_WORDS } from './wikiWords';
+import { WIKI_PAGE_LINK_WORDS, wikiPageSides } from '../model/wikiConnections';
+import { WIKI_LINK_KINDS, wikiHeadings, type WikiLinkKind } from '../model/wikiDomain';
+import { rememberRecent } from '../reader/wikiJournal';
+import { WikiLink } from '../parts/WikiLink';
+import { WikiLinkRow } from '../parts/WikiLinkRows';
+import { WikiMarkdown } from '../parts/WikiMarkdown';
+import { WikiPdfButton } from '../parts/WikiPdf';
+import { Column, useTopicTitle, useWikiLabel } from '../shell/WikiShell';
+import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';
+import { setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
+import { useWikiWords, WIKI_WORDS } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';
 
 type Group = { label: string; kind: WikiLinkKind; items: WikiPageView['outgoing'] };

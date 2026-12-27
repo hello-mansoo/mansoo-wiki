@@ -5,12 +5,12 @@ import remarkCjkFriendly from "remark-cjk-friendly";
 import { Children, isValidElement, useMemo, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { MermaidDiagram } from "@/ui/MermaidDiagram";
 import { WikiLink } from "./WikiLink";
-import { BlockPageContext, useBlockPage, type BlockPage } from "./blocks/block";
-import { blockRule } from "./blocks/rules";
-import { BLOCK_VIEWS } from "./blocks/views";
-import { parseWikiBlocks, wikiHeadingId, WikiFormatError, type WikiNode } from "./wikiDomain";
-import type { WikiFigure, WikiLang } from "./wikiView";
-import { WIKI_WORDS } from "./wikiWords";
+import { BlockPageContext, useBlockPage, type BlockPage } from "../blocks/block";
+import { blockRule } from "../model/blockRules";
+import { BLOCK_VIEWS } from "../blocks/views";
+import { parseWikiBlocks, wikiHeadingId, WikiFormatError, type WikiNode } from "../model/wikiDomain";
+import type { WikiFigure, WikiLang } from "../reader/wikiView";
+import { WIKI_WORDS } from "../reader/wikiWords";
 
 // One "~" is a range (0~255), not a strike-through; only "~~" strikes.
 const PLUGINS: ComponentProps<typeof ReactMarkdown>["remarkPlugins"] = [[remarkGfm, { singleTilde: false }], remarkCjkFriendly];

@@ -1,7 +1,7 @@
 // Search over the whole wiki, as one pure function: the API runs it on the built index, and the offline copy runs it on
 // the pages saved in the browser. A word matches from the start of a word ("큐" finds "큐를"), every word must appear,
 // and titles weigh more than summaries, summaries more than text.
-import { PICTURE_BLOCKS } from './blocks/rules.ts';
+import { PICTURE_BLOCKS } from './blockRules.ts';
 import type { WikiPageView, WikiSearchView } from './wikiTypes.ts';
 
 export type WikiSearchDoc = {

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Lightbulb, ListTree, NotebookPen } from 'lucide-react';
 import { Drawer } from '@/ui/Drawer';
-import { addMark, entryOf, removeLastMark, saveNote, useWikiJournal, type WikiMark, type WikiNote } from './wikiJournal';
-import { useWikiNavigate } from './WikiLink';
-import { useShell } from './WikiShell';
-import type { WikiPageStub, WikiPageView } from './wikiTypes';
-import { useWikiWords } from './wikiWords';
+import { addMark, entryOf, removeLastMark, saveNote, useWikiJournal, type WikiMark, type WikiNote } from '../reader/wikiJournal';
+import { useWikiNavigate } from '../parts/WikiLink';
+import { useShell } from '../shell/WikiShell';
+import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';
+import { useWikiWords } from '../reader/wikiWords';
 
 const DAY = 86_400_000;
 const daysSince = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / DAY);

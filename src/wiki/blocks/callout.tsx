@@ -1,4 +1,4 @@
-import type { WikiLang } from "../wikiView";
+import type { WikiLang } from "../reader/wikiView";
 import { useBlockPage, type BlockProps, type BlockView } from "./block";
 
 /** A boxed remark with a label. Its colours are `.wiki-callout--<block name>` in the stylesheet. */

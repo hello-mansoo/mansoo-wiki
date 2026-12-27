@@ -1,6 +1,6 @@
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { SketchPicture, type SketchStyle } from "./SketchPicture";
-import { ARRAY_ALGORITHMS, buildWikiSketch, canRunOn, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "./wikiSketch";
+import { ARRAY_ALGORITHMS, buildWikiSketch, canRunOn, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "../sketch";
 
 /** Words of the picture's own controls, in the page's language (not the screen's). */
 const WORDS = {

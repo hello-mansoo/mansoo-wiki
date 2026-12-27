@@ -2,7 +2,7 @@
 // goes through all of these checks.
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildWikiSketch, parseWikiSketch, type SketchSpec, type WikiLang } from "../wikiSketch";
+import { buildWikiSketch, parseWikiSketch, type SketchSpec, type WikiLang } from ".";
 import type { ArrayAlgorithm } from "./array/board";
 import { ARRAY_ALGORITHMS } from "./array/index";
 import type { GraphAlgorithm } from "./graph/board";

@@ -1,5 +1,5 @@
 import { printPdf } from '@/lib/printPdf';
-import { findPage } from '@/wiki/tree';
+import { findPage } from '@/wiki/reader/tree';
 
 export const maxDuration = 60;
 

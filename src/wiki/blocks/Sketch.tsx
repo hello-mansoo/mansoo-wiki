@@ -1,5 +1,5 @@
-import { wikiSketchSource } from "../wikiDomain";
-import { WikiSketch, WikiSketchPrint } from "../WikiFigure";
+import { wikiSketchSource } from "../model/wikiDomain";
+import { WikiSketch, WikiSketchPrint } from "../figure/WikiFigure";
 import { useBlockPage, type BlockProps } from "./block";
 
 /** One hand-drawn step picture: stepped by hand on screen, every step side by side on paper. */

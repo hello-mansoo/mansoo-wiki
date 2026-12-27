@@ -1,6 +1,6 @@
 import { createContext, useContext, type ComponentType, type ReactNode } from "react";
-import type { WikiNode } from "../wikiDomain";
-import type { WikiFigure, WikiLang } from "../wikiView";
+import type { WikiNode } from "../model/wikiDomain";
+import type { WikiFigure, WikiLang } from "../reader/wikiView";
 
 export type BlockNode = Extract<WikiNode, { kind: "block" }>;
 

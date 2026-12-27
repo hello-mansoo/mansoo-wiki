@@ -9,16 +9,16 @@ import { SITE } from '@/lib/site';
 import { FloatingToolbar, FloatingToolbarButton } from '@/ui/FloatingToolbar';
 import { UiScaleControl } from '@/ui/UiScaleControl';
 import { startUiScale } from '@/ui/uiScale';
-import { categoryOf, findTopic, topics, tree } from './tree';
-import { useWikiJournal } from './wikiJournal';
-import { OfflineContext, WikiLink } from './WikiLink';
+import { categoryOf, findTopic, topics, tree } from '../reader/tree';
+import { useWikiJournal } from '../reader/wikiJournal';
+import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
-import { autoUpdateOffline } from './wikiOffline';
+import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchView';
-import type { WikiTreeTopic } from './wikiTypes';
+import type { WikiTreeTopic } from '../model/wikiTypes';
 import { WikiSettingsSheet } from './WikiViewMenu';
-import { ServedLang, setWikiView, useWikiView, type WikiLang } from './wikiView';
-import { useWikiWords } from './wikiWords';
+import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
+import { useWikiWords } from '../reader/wikiWords';
 
 /** In English mode a name shows its English form when it has one. */
 export function useWikiLabel() {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { WikiOfflineView } from '@/wiki/WikiOfflineView';
-import { WikiShell } from '@/wiki/WikiShell';
+import { WikiOfflineView } from '@/wiki/screens/WikiOfflineView';
+import { WikiShell } from '@/wiki/shell/WikiShell';
 
 export const metadata: Metadata = { title: { absolute: 'Mansoo Wiki' }, robots: { index: false } };
 
