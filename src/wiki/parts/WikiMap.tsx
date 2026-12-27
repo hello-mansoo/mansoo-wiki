@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
-import type { WikiLinkKind } from "../model/wikiDomain";
-import { WIKI_PAIR_WORDS, wikiLinkPair, wikiReadableLinks } from "../model/wikiConnections";
-import { useWikiWords } from "../reader/wikiWords";
-import type { WikiPageStub, WikiTopicLink } from "../model/wikiTypes";
-import { useWikiNavigate, WikiLink } from "./WikiLink";
+import { useMemo, useState } from 'react';
+import type { WikiLinkKind } from '../model/wikiDomain';
+import { WIKI_PAIR_WORDS, wikiLinkPair, wikiReadableLinks } from '../model/wikiConnections';
+import { useWikiWords } from '../reader/wikiWords';
+import type { WikiPageStub, WikiTopicLink } from '../model/wikiTypes';
+import type { WikiLang } from '../reader/wikiView';
+import { useWikiNavigate, WikiLink } from './WikiLink';
 
 type Link = WikiTopicLink;
 
@@ -20,8 +21,8 @@ export function wikiMapLayers(pages: WikiPageStub[], links: Link[]) {
     after.set(a, [...(after.get(a) ?? []), b]);
   };
   for (const l of links) {
-    if (l.kind === "builds_on") add(l.toId, l.fromId);
-    else if (l.kind === "then" || l.kind === "applies") add(l.fromId, l.toId);
+    if (l.kind === 'builds_on') add(l.toId, l.fromId);
+    else if (l.kind === 'then' || l.kind === 'applies') add(l.fromId, l.toId);
   }
   const layer = new Map<string, number>();
   const visiting = new Set<string>();
@@ -42,14 +43,14 @@ export function wikiMapLayers(pages: WikiPageStub[], links: Link[]) {
 }
 
 const KIND_STYLE: Record<WikiLinkKind, { stroke: string; dash?: string }> = {
-  builds_on: { stroke: "var(--ui-accent-hover)" },
-  then: { stroke: "var(--ui-muted)", dash: "7 5" },
-  applies: { stroke: "var(--ui-warning)", dash: "2 5" },
-  contrasts: { stroke: "var(--ui-running)", dash: "1 6" },
-  related: { stroke: "var(--ui-success)", dash: "1 6" },
+  builds_on: { stroke: 'var(--ui-accent-hover)' },
+  then: { stroke: 'var(--ui-muted)', dash: '7 5' },
+  applies: { stroke: 'var(--ui-warning)', dash: '2 5' },
+  contrasts: { stroke: 'var(--ui-running)', dash: '1 6' },
+  related: { stroke: 'var(--ui-success)', dash: '1 6' },
 };
 
-export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[]; links: Link[]; lang: "ko" | "en" }) {
+export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[]; links: Link[]; lang: WikiLang }) {
   const links = useMemo(() => wikiReadableLinks(stored), [stored]);
   const words = useWikiWords();
   const navigate = useWikiNavigate();
@@ -70,7 +71,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
   return (
     <div className="wiki-map">
       <div className="wiki-map__legend" aria-hidden="true">
-        {(["builds_on", "then", "applies"] as WikiLinkKind[]).map((k) => (
+        {(['builds_on', 'then', 'applies'] as WikiLinkKind[]).map((k) => (
           <span key={k}>
             <svg width="30" height="8">
               <line x1="0" y1="4" x2="30" y2="4" stroke={KIND_STYLE[k].stroke} strokeWidth="2.2" strokeDasharray={KIND_STYLE[k].dash} />
@@ -89,8 +90,8 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
             ))}
           </defs>
           {drawn.map((l, i) => {
-            const before = l.kind === "builds_on" ? pos.get(l.toId)! : pos.get(l.fromId)!;
-            const later = l.kind === "builds_on" ? pos.get(l.fromId)! : pos.get(l.toId)!;
+            const before = l.kind === 'builds_on' ? pos.get(l.toId)! : pos.get(l.fromId)!;
+            const later = l.kind === 'builds_on' ? pos.get(l.fromId)! : pos.get(l.toId)!;
             const same = before.x === later.x;
             const x1 = same ? before.x + W / 2 : before.x + W, y1 = same ? before.y + H : before.y + H / 2;
             const x2 = same ? later.x + W / 2 : later.x - 2, y2 = same ? later.y - 2 : later.y + H / 2;
@@ -106,7 +107,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
                 strokeWidth={hover === i ? 3.5 : 1.8}
                 strokeDasharray={s.dash}
                 opacity={hover === null || hover === i ? 1 : 0.2}
-                markerEnd={l.kind === "contrasts" || l.kind === "related" ? undefined : `url(#wiki-arrow-${l.kind})`}
+                markerEnd={l.kind === 'contrasts' || l.kind === 'related' ? undefined : `url(#wiki-arrow-${l.kind})`}
               />
             );
           })}
@@ -149,7 +150,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
                   <span className="wiki-pair">
                     <strong>{pair.first.title}</strong>
                     <span className="wiki-pair__arrow" aria-hidden="true">
-                      {pair.ordered ? "→" : "↔"}
+                      {pair.ordered ? '→' : '↔'}
                     </span>
                     <strong>{pair.second.title}</strong>
                     <span className={`wiki-pair__tag wiki-pair__tag--${l.kind}`}>{WIKI_PAIR_WORDS[lang][l.kind]}</span>

@@ -1,5 +1,5 @@
 import { homeScreen } from '@/app/screens';
 
-const screen = homeScreen('en');
+const screen = homeScreen();
 export const metadata = screen.metadata;
 export default screen.Screen;

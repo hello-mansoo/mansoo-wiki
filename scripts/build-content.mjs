@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { READING_FONTS } from '../src/lib/readingFonts.ts';
+import { fontFolder, READING_FONTS } from '../src/lib/readingFonts.ts';
 import { parseWikiBlocks, parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG, wikiHeadings, wikiSketchSource } from '../src/wiki/model/wikiDomain.ts';
 import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { parseWikiSketch } from '../src/wiki/sketch/index.ts';
@@ -187,10 +187,13 @@ writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));
 writeFileSync(path.join(generated, 'search.json'), JSON.stringify(list.map((p) => searchDoc(JSON.parse(out.get(`pages/${p.id}.json`))))));
 
 // A reading font loads only when picked, from this site: the stylesheet and the small files it names.
-for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Boolean)) {
+for (const old of readdirSync(path.join(root, 'public/fonts')).filter((name) => /-\d/.test(name))) rmSync(path.join(root, 'public/fonts', old), { recursive: true });
+for (const font of Object.values(READING_FONTS).filter(Boolean)) {
+  const { name, version, weights } = font;
   const from = path.join(root, 'node_modules/@fontsource', name);
-  const to = path.join(root, 'public/fonts', name);
-  rmSync(to, { recursive: true, force: true });
+  const installed = JSON.parse(readFileSync(path.join(from, 'package.json'), 'utf8')).version;
+  if (installed !== version) throw new Error(`src/lib/readingFonts.ts: ${name}의 version을 ${installed}로 바꿔 주세요`);
+  const to = path.join(root, 'public', fontFolder(font));
   mkdirSync(to, { recursive: true });
   cpSync(path.join(from, 'LICENSE'), path.join(to, 'LICENSE'));
   const css = weights.map((w) => readFileSync(path.join(from, `${w}.css`), 'utf8')).join('\n').replace(/,\s*url\([^)]*\.woff\)\s*format\(['"]woff['"]\)/g, '').replace(/url\(\.\/files\//g, 'url(');

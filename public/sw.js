@@ -2,7 +2,7 @@
 // it answers any page address when the site cannot be reached, and reads the pages saved in IndexedDB.
 const VERSION = new URL(self.location.href).searchParams.get('v') || 'dev';
 const SHELL_CACHE = `shell-${VERSION}`;
-const FILE_CACHE = 'files-v1';
+const FILE_CACHE = 'files-v2';
 const FILE_LIMIT = 300;
 const SHELL = '/offline';
 
@@ -15,7 +15,7 @@ self.addEventListener('install', (event) => {
       const html = await response.clone().text();
       const files = new Set(Array.from(html.matchAll(/\/_next\/static\/[^"'\\\s)<>]+/g), (m) => m[0]));
       await cache.put(SHELL, response);
-      await cache.addAll([...files, '/icons/icon-192.png']);
+      await cache.addAll([...files]);
       await self.skipWaiting();
     })(),
   );
@@ -33,8 +33,9 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Built files carry their content in their name, so a saved one never goes stale.
-const isFile = (url) => url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/');
+// A built file has its content in its name and a font its version in its folder, so a saved one never goes stale. A file
+// you change must get a new name. Icons keep theirs, so they come from the site.
+const isFile = (url) => url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/fonts/');
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;

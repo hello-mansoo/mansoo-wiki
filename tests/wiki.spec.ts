@@ -98,6 +98,42 @@ test('"이해했어요", its comment and the note stay in this browser only @pho
   await expect(page.locator('.wiki-bar__read')).not.toHaveClass(/has/);
 });
 
+test('what is typed in a note survives a search over it and a closed sheet @phone', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  const open = page.locator('.wiki-bar').getByRole('button', { name: '메모' });
+  const note = page.getByRole('dialog', { name: '메모' }).getByRole('textbox');
+  await open.click();
+  await note.fill('아직 저장하지 않은 글');
+  await page.keyboard.press('Control+k');
+  const words = page.locator('dialog.wiki-search input');
+  await words.fill('큐');
+  await expect(page.locator('.wiki-results a').first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.wiki-results a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(words).toHaveCount(0);
+  await expect(note).toHaveValue('아직 저장하지 않은 글');
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveCount(0);
+  await open.click();
+  await expect(note).toHaveValue('아직 저장하지 않은 글');
+});
+
+test('the contents drawer of a phone has the keyboard until it closes @phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'a wide page shows the contents beside the text');
+  await page.goto('/algorithms/bfs');
+  const open = page.locator('.wiki-bar__toc');
+  await open.click();
+  const contents = page.getByRole('dialog', { name: 'Wiki 목차' });
+  await expect(contents.locator('.wiki-tree__close')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  expect(await contents.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(contents).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
 test('a mark made in one tab shows in another', async ({ context, page }) => {
   await page.goto('/algorithms/bfs');
   const other = await context.newPage();
@@ -287,7 +323,7 @@ test('a reading font that comes late is used from the next page on, so no line b
   await page.addInitScript(() => localStorage.setItem('mansoo-wiki.view', JSON.stringify({ lang: 'ko', font: 'serif', figure: 'lecture' })));
   const font = () => page.locator('.wiki-main').evaluate((el) => getComputedStyle(el).fontFamily);
   let hold = true;
-  await page.route('**/fonts/nanum-myeongjo/font.css', async (route) => {
+  await page.route('**/fonts/nanum-myeongjo-*/font.css', async (route) => {
     while (hold) await new Promise((done) => setTimeout(done, 50));
     await route.continue();
   });

@@ -638,11 +638,6 @@ html[data-shelves~="noted"] .wiki-shelf[data-waiting="noted"] {
   font-weight: 700;
 }
 
-.wiki-journey__path li.waiting .wiki-journey__dot {
-  background: var(--ui-surface-soft);
-  color: var(--ui-muted);
-}
-
 .wiki-journey__when {
   display: flex;
   flex-wrap: wrap;

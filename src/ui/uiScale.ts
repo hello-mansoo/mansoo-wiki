@@ -8,15 +8,15 @@
 //   width, so the range is narrower (90–120%) and code that turns pointer or rectangle coordinates into CSS pixels
 //   divides by uiZoom() (Popover, diagram pan).
 
-import { KEYS } from "@/lib/storageKeys";
-import { TEXT_SIZES } from "@/lib/textSizes";
+import { KEYS } from '@/lib/storageKeys';
+import { TEXT_SIZES } from '@/lib/textSizes';
 
-const DEFAULT_VIEWPORT = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
+const DEFAULT_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
 
-type UiScaleMode = "viewport" | "zoom";
+type UiScaleMode = 'viewport' | 'zoom';
 
 type State = { scale: number; mode: UiScaleMode; baseWidth: number };
-let state: State = { scale: 1, mode: "zoom", baseWidth: 0 };
+let state: State = { scale: 1, mode: 'zoom', baseWidth: 0 };
 const listeners = new Set<() => void>();
 
 function snapScale(value: unknown): number {
@@ -26,16 +26,16 @@ function snapScale(value: unknown): number {
 }
 
 /** Touch-first devices honour the viewport meta; iPadOS reports itself as a Mac with touch points. */
-function detectUiScaleMode(nav: Pick<Navigator, "userAgent" | "maxTouchPoints"> = navigator, coarse = matchesCoarse()): UiScaleMode {
-  const ua = nav.userAgent || "";
-  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return "viewport";
-  if (/Macintosh/.test(ua) && (nav.maxTouchPoints ?? 0) > 1) return "viewport";
-  return coarse && (nav.maxTouchPoints ?? 0) > 0 ? "viewport" : "zoom";
+function detectUiScaleMode(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'> = navigator, coarse = matchesCoarse()): UiScaleMode {
+  const ua = nav.userAgent || '';
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return 'viewport';
+  if (/Macintosh/.test(ua) && (nav.maxTouchPoints ?? 0) > 1) return 'viewport';
+  return coarse && (nav.maxTouchPoints ?? 0) > 0 ? 'viewport' : 'zoom';
 }
 
 function matchesCoarse() {
   try {
-    return window.matchMedia?.("(pointer: coarse)").matches ?? false;
+    return window.matchMedia?.('(pointer: coarse)').matches ?? false;
   } catch {
     return false;
   }
@@ -44,7 +44,7 @@ function matchesCoarse() {
 /** Steps this device may use: zoom mode stays within 90–120%; viewport mode never lays out narrower than 320px. */
 export function allowedUiScaleSteps(mode: UiScaleMode, baseWidth: number): number[] {
   const { steps, zoom, narrowest } = TEXT_SIZES;
-  return steps.filter((step) => (mode === "zoom" ? step >= zoom[0] && step <= zoom[1] : step === 1 || baseWidth / step >= narrowest));
+  return steps.filter((step) => (mode === 'zoom' ? step >= zoom[0] && step <= zoom[1] : step === 1 || baseWidth / step >= narrowest));
 }
 
 export function viewportContentFor(baseWidth: number, scale: number) {
@@ -55,7 +55,7 @@ export function viewportContentFor(baseWidth: number, scale: number) {
 
 /** The factor between visual (pointer, getBoundingClientRect) and CSS pixels inside the app. 1 outside zoom mode. */
 export function uiZoom() {
-  return state.mode === "zoom" ? state.scale : 1;
+  return state.mode === 'zoom' ? state.scale : 1;
 }
 
 export function getUiScaleState(): Readonly<State> & { steps: number[] } {
@@ -73,13 +73,13 @@ export function subscribeUiScale(listener: () => void) {
 function apply() {
   const root = document.documentElement;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-  if (state.mode === "viewport") {
-    root.style.removeProperty("zoom");
-    meta?.setAttribute("content", viewportContentFor(state.baseWidth, state.scale));
+  if (state.mode === 'viewport') {
+    root.style.removeProperty('zoom');
+    meta?.setAttribute('content', viewportContentFor(state.baseWidth, state.scale));
   } else {
-    meta?.setAttribute("content", DEFAULT_VIEWPORT);
-    if (state.scale === 1) root.style.removeProperty("zoom");
-    else root.style.setProperty("zoom", String(state.scale));
+    meta?.setAttribute('content', DEFAULT_VIEWPORT);
+    if (state.scale === 1) root.style.removeProperty('zoom');
+    else root.style.setProperty('zoom', String(state.scale));
   }
   root.dataset.uiScale = String(Math.round(state.scale * 100));
   snapshot = { ...state, steps: allowedUiScaleSteps(state.mode, state.baseWidth) };
@@ -121,20 +121,20 @@ let started = false;
 
 /** Call once before the first render. Re-measures the device width after rotation or folding in viewport mode. */
 export function startUiScale() {
-  if (started || typeof window === "undefined") return;
+  if (started || typeof window === 'undefined') return;
   started = true;
   const mode = detectUiScaleMode();
   // The page script may already have changed the viewport, so it leaves the width it measured first.
   state = { mode, baseWidth: Number(document.documentElement.dataset.uiBase) || window.innerWidth, scale: 1 };
   state = { ...state, scale: fit(readStored()) };
   apply();
-  if (mode !== "viewport") return;
+  if (mode !== 'viewport') return;
   let pending = false;
   // Going to another page writes the viewport meta again, with the default size.
   new MutationObserver(() => {
     const meta = document.querySelector('meta[name="viewport"]');
     const wanted = viewportContentFor(state.baseWidth, state.scale);
-    if (!pending && meta && meta.getAttribute("content") !== wanted) meta.setAttribute("content", wanted);
+    if (!pending && meta && meta.getAttribute('content') !== wanted) meta.setAttribute('content', wanted);
   }).observe(document.head, { childList: true });
   let shape = `${screen.width}x${screen.height}`;
   const remeasure = () => {
@@ -142,7 +142,7 @@ export function startUiScale() {
     if (pending) return;
     pending = true;
     // Back to the device width for a frame to read it, then lay out again at the chosen size (rotation, fold/unfold).
-    document.querySelector('meta[name="viewport"]')?.setAttribute("content", DEFAULT_VIEWPORT);
+    document.querySelector('meta[name="viewport"]')?.setAttribute('content', DEFAULT_VIEWPORT);
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         pending = false;
@@ -152,10 +152,10 @@ export function startUiScale() {
       }),
     );
   };
-  window.addEventListener("orientationchange", remeasure);
-  window.matchMedia?.("(orientation: portrait)").addEventListener?.("change", remeasure);
+  window.addEventListener('orientationchange', remeasure);
+  window.matchMedia?.('(orientation: portrait)').addEventListener?.('change', remeasure);
   // Android reports the new screen on fold/unfold; iOS keeps portrait numbers, so rotation comes from the events above.
-  window.addEventListener("resize", () => {
+  window.addEventListener('resize', () => {
     if (`${screen.width}x${screen.height}` !== shape) remeasure();
   });
 }

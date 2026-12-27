@@ -30,7 +30,7 @@ npm run test:e2e       # real browsers; run it when a screen changes. A pull req
 4. **Never commit** `.env.local`, `content.private.mjs`, keys or personal details.
 5. **Do not edit build output**: `src/generated/`, `public/data/`, `public/fonts/nanum-*`.
 6. **Work on a branch, and leave `main` to the maintainer.** A merge there goes live by itself. Do not push to it, merge into it or make a release unless the maintainer asked for that.
-7. **Do not loosen a check to get past it.** No skipped or deleted test, no `-u` for a change you did not mean, no lint comment, no wider `MAY_USE`, no shorter `verify`. If a check is wrong, say so and change it on its own.
+7. **Do not loosen a check to get past it.** No skipped or deleted test, no `-u` for a change you did not mean, no lint comment, no `MAY_USE` entry that points up, no shorter `verify`. If a check is wrong, say so and change it on its own.
 8. **No new package without a reason** that you give in the pull request: what it saves, and what the reader has to download.
 
 ## Where things go
@@ -38,7 +38,9 @@ npm run test:e2e       # real browsers; run it when a screen changes. A pull req
 - Imports only go down: `app` → `wiki/screens` → `shell` → `parts` → `blocks` → `figure` → `sketch`, with `reader` → `model` → `sketch` beside them and `ui`, `offline`, `alpaca`, `lib` below ([picture](docs/ARCHITECTURE.md#layers)). Something lower needs something higher? Pass it in as an argument or a prop. Lint and `src/imports.test.ts` fail otherwise; fix the import.
 - `src/wiki/sketch/` and `src/wiki/model/` are pure TypeScript that plain Node can run: relative imports **with `.ts`**, no packages, no `enum`, no constructor parameter properties.
 - Nothing on a page moves after it has appeared. Work a layout out before drawing, let CSS choose, or keep the place ([how](docs/ARCHITECTURE.md#a-page-opens-finished)).
-- Look in `src/ui/` and `src/styles/tokens.css` before making a part, a colour or a size. Styles sit in the file of their layer in `src/styles/wiki/`.
+- Look in `src/ui/` and `src/styles/tokens.css` before making a part, a colour or a size. Anything that opens over the page is a `Drawer`, a `Dialog` or a `Popover`, because they hold the keyboard rules.
+- One type, one word list and one helper for one thing. Look before you write a second: `WikiLang` and `WikiFigure` in `sketch/model.ts`, dates in `reader/dates.ts`.
+- A file has the name of what it exports. Texts are in single quotes, JSX attributes in double; `npx eslint . --fix` does it. Styles sit in the file of their layer in `src/styles/wiki/`.
 - Words on a page itself (`blocks`, `figure`, `sketch`, `model`, `WikiMarkdown`) sit beside their component as `{ ko, en }` and follow the language of the page. Words around it (`screens`, `shell`, the other `parts`) are all in `src/wiki/reader/wikiWords.ts` and follow the language of the reader.
 - Tests sit next to the code they test.
 

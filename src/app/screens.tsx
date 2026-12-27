@@ -2,7 +2,7 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import { SiteScripts } from '@/analytics/SiteScripts';
-import { SITE } from '@/lib/site';
+import { SHARE, SITE } from '@/lib/site';
 import { readPage, readTopic } from '@/wiki/screens/readContent';
 import { topics } from '@/wiki/reader/tree';
 import { WikiArticle } from '@/wiki/screens/WikiArticle';
@@ -17,6 +17,12 @@ import type { WikiLang } from '@/wiki/reader/wikiView';
 type TopicProps = { params: Promise<{ topic: string }> };
 type PageProps = { params: Promise<{ topic: string; slug: string }> };
 
+/** What search engines and shared links say. A screen adds its own title and, where it has one, description. */
+export const siteMetadata = (lang: WikiLang): Metadata => {
+  const description = lang === 'en' ? SITE.descriptionEn : SITE.description;
+  return { description, openGraph: { ...SHARE, locale: lang === 'en' ? 'en_US' : 'ko_KR' } };
+};
+
 export const siteLayout = (lang: WikiLang) =>
   function SiteLayout({ children }: { children: ReactNode }) {
     return (
@@ -27,8 +33,8 @@ export const siteLayout = (lang: WikiLang) =>
     );
   };
 
-export const homeScreen = (lang: WikiLang) => ({
-  metadata: { description: lang === 'en' ? SITE.descriptionEn : SITE.description, alternates: { canonical: '/' } } satisfies Metadata,
+export const homeScreen = () => ({
+  metadata: { alternates: { canonical: '/' } } satisfies Metadata,
   Screen: () => <WikiHome />,
 });
 

@@ -1,12 +1,12 @@
-import { X } from "lucide-react";
-import { useRef, type ReactNode } from "react";
-import { useModal } from "./useModal";
-import { useOverlayViewport } from "./useOverlayViewport";
+import { X } from 'lucide-react';
+import { useRef, type ReactNode } from 'react';
+import { useModal } from './useModal';
+import { useOverlayViewport } from './useOverlayViewport';
 
 type DrawerProps = { open: boolean; title: string; children: ReactNode; onClose: () => void; className?: string; closeLabel: string };
 
 /** For settings and short tasks: a sheet from the bottom on a phone, a dialog in the middle on a wide screen. */
-export function Drawer({ open, title, children, onClose, className = "", closeLabel }: DrawerProps) {
+export function Drawer({ open, title, children, onClose, className = '', closeLabel }: DrawerProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);

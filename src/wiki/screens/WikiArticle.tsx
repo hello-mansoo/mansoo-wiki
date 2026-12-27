@@ -9,7 +9,7 @@ import { rememberRecent } from '../reader/wikiJournal';
 import { WikiLink } from '../parts/WikiLink';
 import { WikiLinkRow } from '../parts/WikiLinkRows';
 import { WikiMarkdown } from '../parts/WikiMarkdown';
-import { WikiPdfButton } from '../parts/WikiPdf';
+import { WikiPdfButton } from '../parts/WikiPdfButton';
 import { Column } from '../parts/Column';
 import { useTopicTitle, useWikiLabel } from '../reader/labels';
 import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';

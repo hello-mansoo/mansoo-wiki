@@ -2,6 +2,7 @@
 // the pages saved in the browser. A word matches from the start of a word ("큐" finds "큐를"), every word must appear,
 // and titles weigh more than summaries, summaries more than text.
 import { PICTURE_BLOCKS } from './blockRules.ts';
+import type { WikiLang } from '../sketch/index.ts';
 import type { WikiPageView, WikiSearchView } from './wikiTypes.ts';
 
 export type WikiSearchDoc = {
@@ -107,7 +108,7 @@ export function snippet(text: string, words: string[]) {
   return `${from > 0 ? '… ' : ''}${out.trim()}${to < text.length ? ' …' : ''}`;
 }
 
-export function searchWiki(docs: Iterable<WikiSearchDoc>, raw: string, lang: 'ko' | 'en' = 'ko', limit = 20): WikiSearchView {
+export function searchWiki(docs: Iterable<WikiSearchDoc>, raw: string, lang: WikiLang = 'ko', limit = 20): WikiSearchView {
   const query = raw.trim().slice(0, 100);
   const words = searchWords(query);
   if (!words.length) return { query, results: [] };

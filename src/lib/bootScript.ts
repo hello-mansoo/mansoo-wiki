@@ -1,6 +1,8 @@
-import { READING_FONTS } from './readingFonts';
+import { fontFolder, READING_FONTS } from './readingFonts';
 import { KEYS, LANG_COOKIE, WEEK } from './storageKeys';
 import { TEXT_SIZES } from './textSizes';
+
+const FONTS = Object.fromEntries(Object.entries(READING_FONTS).map(([key, font]) => [key, font && { family: font.family, folder: fontFolder(font) }]));
 
 /** Sent when the page, the reading font or the figure style has changed. `<html data-wiki-font data-wiki-figure>` name them. */
 export const FONT_EVENT = 'wiki:font';
@@ -18,9 +20,9 @@ export const FONT_EVENT = 'wiki:font';
 export const bootScript = (served: 'ko' | 'en') => `(function(){var d=document.documentElement;
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
 function wait(what,longest){d.setAttribute('data-wait-'+what,'');setTimeout(function(){d.removeAttribute('data-wait-'+what)},longest)}
-var FONTS=${JSON.stringify(READING_FONTS)},css={},turn=0;
+var FONTS=${JSON.stringify(FONTS)},css={},turn=0;
 var parsed=new Promise(function(r){document.addEventListener('DOMContentLoaded',r)});
-function files(f){return css[f.folder]=css[f.folder]||new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href='/fonts/'+f.folder+'/font.css';l.onload=l.onerror=r;document.head.appendChild(l)})}
+function files(f){return css[f.folder]=css[f.folder]||new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href=f.folder+'/font.css';l.onload=l.onerror=r;document.head.appendChild(l)})}
 function letters(f,where){return Promise.all([files(f),parsed]).then(function(){var t='';document.querySelectorAll(where).forEach(function(e){t+=e.textContent});
 return Promise.all([400,700].map(function(w){return document.fonts.load(w+' 1em "'+f.family+'"',t).catch(function(){})}))})}
 function font(){var f=FONTS[d.getAttribute('data-wiki-font')],all=[],mine=++turn;

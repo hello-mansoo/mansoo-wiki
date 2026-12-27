@@ -136,7 +136,7 @@ src/wiki/         The wiki itself, from the top layer down:
   reader/         This reader's language, marks and offline copy
   model/          The rules of a page
   sketch/         Works the figures out, one file per kind and algorithm
-src/ui/           Shared parts: sheet, popover, segmented control, settings rows
+src/ui/           Shared parts: sheet, dialog, popover, segmented control, settings rows
 src/styles/       Design tokens and CSS
 src/alpaca/       The character, drawn once as SVG
 tests/            Browser tests (unit tests sit next to the code)

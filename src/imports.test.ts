@@ -28,11 +28,18 @@ it('no file imports itself through others', () => {
   expect(circles).toEqual([]);
 });
 
+const layerOf = (file: string) => /^src\/(wiki\/[^/]+|[^/]+)\//.exec(file)?.[1] ?? '';
+
+it('MAY_USE lists nothing that nobody uses', () => {
+  const used = new Set(files.flatMap((file) => importsOf(file).map((to) => `${layerOf(file)} → ${layerOf(to)}`)));
+  const listed = Object.entries(MAY_USE).flatMap(([folder, others]) => others.filter((other) => !['lib', 'generated'].includes(other)).map((other) => `${folder} → ${other}`));
+  expect(listed.filter((pair) => !used.has(pair))).toEqual([]);
+});
+
 // Lint reads the words of an import and says so while you type. This follows it to the file, so it also sees import() and
 // an unusual way to write a path.
 it('every import goes down, however it is written', () => {
   const allowed: Record<string, string[]> = MAY_USE;
-  const layerOf = (file: string) => /^src\/(wiki\/[^/]+|[^/]+)\//.exec(file)?.[1] ?? '';
   const wrong = files.flatMap((file) => {
     const from = layerOf(file);
     const isBlock = from === 'wiki/blocks' && !file.endsWith('/views.tsx');

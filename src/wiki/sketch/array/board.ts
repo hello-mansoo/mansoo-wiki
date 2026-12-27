@@ -1,5 +1,5 @@
 // The board every array algorithm draws on: one row of numbered cells, with pointers above and below.
-import type { SketchEl, SketchFrame, SketchOptions, SketchTone, WikiLang } from "../model.ts";
+import type { SketchEl, SketchFrame, SketchOptions, SketchTone, WikiLang } from '../model.ts';
 
 /**
  * One array algorithm: a file in this folder plus one line in index.ts. It works through the board's values and returns
@@ -13,7 +13,7 @@ export interface ArrayAlgorithm {
   run(board: ArrayBoard): SketchFrame[];
 }
 
-export type Cell = { tone?: "yellow" | "done" | "blue"; strong?: boolean };
+export type Cell = { tone?: 'yellow' | 'done' | 'blue'; strong?: boolean };
 export type Pointer = { id: string; i: number; label: string; tone: SketchTone; below?: boolean };
 export type ArrayBoard = {
   lang: WikiLang;
@@ -35,34 +35,34 @@ export function arrayBoard(values: number[], target: number, { lang, narrow }: S
   const Y = 138; // two pointers fit above one cell, under the line of text
   const H = 278;
   const cellX = (i: number) => x0 + i * (cw + gap);
-  const draw: ArrayBoard["draw"] = (arr, cells, pointers, news, extra = []) => {
+  const draw: ArrayBoard['draw'] = (arr, cells, pointers, news, extra = []) => {
     const els: SketchEl[] = [];
     const ord = (i: number) => (news.includes(i) ? 1 + news.indexOf(i) * 0.8 : 0);
     arr.forEach((v, i) => {
       const x = cellX(i);
       const c = cells[i] ?? {};
-      if (c.tone === "yellow") els.push({ id: `fy${i}`, type: "rect", x: x + 3, y: Y + 3, w: cw - 6, h: 44, tone: "yellow", fill: "hachure", stroke: false, layer: "under", order: ord(i) });
-      if (c.tone === "done") els.push({ id: `fd${i}`, type: "rect", x: x + 2, y: Y + 2, w: cw - 4, h: 46, tone: "done", fill: "solid", stroke: false, layer: "under", order: ord(i) });
-      els.push({ id: `c${i}`, type: "rect", x, y: Y, w: cw, h: 50, tone: c.tone === "blue" ? "blue" : "ink", width: c.strong ? 2.8 : 1.8 });
-      els.push({ id: `v${i}-${v}`, type: "text", x: x + cw / 2, y: Y + 26, text: String(v), size: (String(v).length > 2 ? 17 : String(v).length > 1 ? 21 : 26) * ts, tone: c.tone === "done" ? "mute" : "ink", order: ord(i) });
-      els.push({ id: `i${i}`, type: "text", x: x + cw / 2, y: Y + 68, text: String(i), size: 15 * ts, tone: "mute" });
+      if (c.tone === 'yellow') els.push({ id: `fy${i}`, type: 'rect', x: x + 3, y: Y + 3, w: cw - 6, h: 44, tone: 'yellow', fill: 'hachure', stroke: false, layer: 'under', order: ord(i) });
+      if (c.tone === 'done') els.push({ id: `fd${i}`, type: 'rect', x: x + 2, y: Y + 2, w: cw - 4, h: 46, tone: 'done', fill: 'solid', stroke: false, layer: 'under', order: ord(i) });
+      els.push({ id: `c${i}`, type: 'rect', x, y: Y, w: cw, h: 50, tone: c.tone === 'blue' ? 'blue' : 'ink', width: c.strong ? 2.8 : 1.8 });
+      els.push({ id: `v${i}-${v}`, type: 'text', x: x + cw / 2, y: Y + 26, text: String(v), size: (String(v).length > 2 ? 17 : String(v).length > 1 ? 21 : 26) * ts, tone: c.tone === 'done' ? 'mute' : 'ink', order: ord(i) });
+      els.push({ id: `i${i}`, type: 'text', x: x + cw / 2, y: Y + 68, text: String(i), size: 15 * ts, tone: 'mute' });
     });
     const stack: Record<string, number> = {};
     for (const p of pointers) {
       const x = cellX(p.i) + cw / 2;
-      const side = `${p.i}:${p.below ? "b" : "a"}`;
+      const side = `${p.i}:${p.below ? 'b' : 'a'}`;
       const k = (stack[side] = (stack[side] ?? 0) + 1) - 1;
       if (p.below) {
-        els.push({ id: `pa${p.id}`, type: "line", x, y: Y + 118, x2: x, y2: Y + 82, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
-        els.push({ id: `pl${p.id}`, type: "text", x, y: Y + 132 + k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
+        els.push({ id: `pa${p.id}`, type: 'line', x, y: Y + 118, x2: x, y2: Y + 82, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
+        els.push({ id: `pl${p.id}`, type: 'text', x, y: Y + 132 + k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
       } else {
-        els.push({ id: `pa${p.id}`, type: "line", x, y: Y - 44, x2: x, y2: Y - 8, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
-        els.push({ id: `pl${p.id}`, type: "text", x, y: Y - 58 - k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
+        els.push({ id: `pa${p.id}`, type: 'line', x, y: Y - 44, x2: x, y2: Y - 8, tone: p.tone, arrow: true, width: 2.4, order: 0.5 });
+        els.push({ id: `pl${p.id}`, type: 'text', x, y: Y - 58 - k * 22 * ts, text: p.label, size: 20 * ts, tone: p.tone, order: 0.5 });
       }
     }
     return [...els, ...extra];
   };
-  const header: ArrayBoard["header"] = (s, id) => ({ id, type: "text", x: 12, y: 24, text: s, size: 20 * ts, tone: "ink", anchor: "start" });
+  const header: ArrayBoard['header'] = (s, id) => ({ id, type: 'text', x: 12, y: 24, text: s, size: 20 * ts, tone: 'ink', anchor: 'start' });
 
   const board: ArrayBoard = { lang, values, target, draw, header };
   return { board, width: W, height: H };

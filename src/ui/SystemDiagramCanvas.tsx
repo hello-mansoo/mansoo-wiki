@@ -1,7 +1,7 @@
-import { Maximize2, Minus, Plus } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { systemDiagramBounds, type SystemDiagram, type SystemNode } from "./systemDiagram";
-import { layoutPx, layoutRect } from "./uiScale";
+import { Maximize2, Minus, Plus } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { systemDiagramBounds, type SystemDiagram, type SystemNode } from './systemDiagram';
+import { layoutPx, layoutRect } from './uiScale';
 
 export type DiagramWords = { title: string; zoom: string; zoomIn: string; zoomOut: string; fit: string; hint: string };
 type View = { x: number; y: number; k: number };
@@ -10,11 +10,11 @@ const MAX_K = 3;
 
 function clampK(k: number) { return Math.min(MAX_K, Math.max(MIN_K, k)); }
 
-function anchor(node: SystemNode, side: "left" | "right" | "top" | "bottom") {
+function anchor(node: SystemNode, side: 'left' | 'right' | 'top' | 'bottom') {
   const { w, h } = node;
-  if (side === "left") return { x: node.x, y: node.y + h / 2 };
-  if (side === "right") return { x: node.x + w, y: node.y + h / 2 };
-  if (side === "top") return { x: node.x + w / 2, y: node.y };
+  if (side === 'left') return { x: node.x, y: node.y + h / 2 };
+  if (side === 'right') return { x: node.x + w, y: node.y + h / 2 };
+  if (side === 'top') return { x: node.x + w / 2, y: node.y };
   return { x: node.x + w / 2, y: node.y + h };
 }
 
@@ -23,8 +23,8 @@ function edgePath(from: SystemNode, to: SystemNode) {
   const fcx = from.x + from.w / 2, fcy = from.y + from.h / 2, tcx = to.x + to.w / 2, tcy = to.y + to.h / 2;
   const dx = tcx - fcx, dy = tcy - fcy;
   const horizontal = Math.abs(dx) * 0.8 > Math.abs(dy);
-  const a = horizontal ? anchor(from, dx >= 0 ? "right" : "left") : anchor(from, dy >= 0 ? "bottom" : "top");
-  const b = horizontal ? anchor(to, dx >= 0 ? "left" : "right") : anchor(to, dy >= 0 ? "top" : "bottom");
+  const a = horizontal ? anchor(from, dx >= 0 ? 'right' : 'left') : anchor(from, dy >= 0 ? 'bottom' : 'top');
+  const b = horizontal ? anchor(to, dx >= 0 ? 'left' : 'right') : anchor(to, dy >= 0 ? 'top' : 'bottom');
   const c1 = horizontal ? { x: a.x + (b.x - a.x) / 2, y: a.y } : { x: a.x, y: a.y + (b.y - a.y) / 2 };
   const c2 = horizontal ? { x: a.x + (b.x - a.x) / 2, y: b.y } : { x: b.x, y: a.y + (b.y - a.y) / 2 };
   const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
@@ -92,7 +92,7 @@ export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram
   useEffect(() => { fit(true); }, [fit, diagram.id]);
   useEffect(() => {
     const el = viewportRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
+    if (!el || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(() => fit(true));
     observer.observe(el);
     return () => observer.disconnect();
@@ -116,15 +116,15 @@ export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram
       const rect = layoutRect(el);
       zoomAt(Math.exp(-event.deltaY * 0.0015), layoutPx(event.clientX) - rect.left, layoutPx(event.clientY) - rect.top);
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
   }, [zoomAt]);
 
   // No pointer capture: capture would redirect the click to the viewport and swallow node clicks. The
   // gesture listens on window while a pointer is down, so panning past the viewport edge still works.
   const [gestureActive, setGestureActive] = useState(false);
   const onPointerDown = (event: React.PointerEvent) => {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
     pointers.current.set(event.pointerId, { x: layoutPx(event.clientX), y: layoutPx(event.clientY) });
     const pts = [...pointers.current.values()];
     const center = pts.length >= 2 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : { x: layoutPx(event.clientX), y: layoutPx(event.clientY) };
@@ -158,10 +158,10 @@ export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram
       const pts = [...pointers.current.values()];
       setView((current) => { gesture.current = { start: current, dist: 0, center: { x: pts[0].x, y: pts[0].y } }; return current; });
     };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", up);
-    return () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
   }, [gestureActive]);
 
   const edges = useMemo(() => diagramEdges(diagram), [diagram]);
@@ -190,7 +190,7 @@ export function SystemDiagramCanvas({ diagram, words }: { diagram: SystemDiagram
             </defs>
             {edges.map(({ edge, d, caption }, index) => {
               return (
-                <g key={`${edge.from}-${edge.to}-${index}`} className={`sysmap__edge${edge.dashed ? " is-dashed" : ""}`}>
+                <g key={`${edge.from}-${edge.to}-${index}`} className={`sysmap__edge${edge.dashed ? ' is-dashed' : ''}`}>
                   <path d={d} markerEnd={`url(#arrow-${diagram.id})`} />
                   {caption ? <>
                     <line className="sysmap__caption-leader" x1={caption.point.x} y1={caption.point.y} x2={caption.x + caption.w / 2} y2={caption.y + caption.h / 2} />

@@ -86,6 +86,7 @@ Reuse these before making a new one. They hold no text of their own; the caller 
 | `SettingsSection`, `SettingsGroup`, rows | Anything a reader can change |
 | `SegmentedControl` | Two to four choices, all visible |
 | `FloatingToolbar` | Tools that belong to the current screen |
+| `Dialog` | Something large over the page: search, the offline copy |
 | `Popover` | A small answer next to what was pressed |
 
 ## Figures

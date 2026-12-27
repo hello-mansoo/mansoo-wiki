@@ -6,6 +6,7 @@ import type { WikiPageView } from '../model/wikiTypes';
 import type { WikiFigure, WikiLang } from '../reader/wikiView';
 import { WIKI_WORDS } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';
+import { fontFolder, READING_FONTS } from '@/lib/readingFonts';
 
 /** `/print#algorithms/bfs/ko-lecture`: the page as printed, with every fold, step and answer open and every figure step side by side. */
 function readAddress() {
@@ -14,7 +15,7 @@ function readAddress() {
   return { id: `${topic}/${slug}`, lang: (lang === 'en' ? 'en' : 'ko') as WikiLang, figure: (figure === 'hand' ? 'hand' : 'lecture') as WikiFigure };
 }
 
-const FONTS: Record<WikiFigure, string[]> = { lecture: [], hand: ['/fonts/nanum-pen-script/font.css'] };
+const FONTS: Record<WikiFigure, string[]> = { lecture: [], hand: [`${fontFolder(READING_FONTS.hand)}/font.css`] };
 const cssText = (text: string) => `"${text.replace(/["\\]/g, '\\$&').replace(/\s+/g, ' ')}"`;
 
 export function WikiPrintView() {

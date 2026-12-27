@@ -15,7 +15,7 @@ import { WikiContents } from './WikiContents';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
 import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchDialog';
-import { WikiSettingsSheet } from './WikiViewMenu';
+import { WikiSettingsSheet } from './WikiSettingsSheet';
 import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
 import { useWikiWords } from '../reader/wikiWords';
 

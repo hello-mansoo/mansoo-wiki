@@ -1,8 +1,8 @@
-import { createContext, useContext, type ComponentType, type ReactNode } from "react";
-import type { WikiNode } from "../model/wikiDomain";
-import type { WikiFigure, WikiLang } from "../reader/wikiView";
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
+import type { WikiNode } from '../model/wikiDomain';
+import type { WikiFigure, WikiLang } from '../reader/wikiView';
 
-export type BlockNode = Extract<WikiNode, { kind: "block" }>;
+export type BlockNode = Extract<WikiNode, { kind: 'block' }>;
 
 /**
  * What a block's view gets: its place in the page, and `render` for whatever is written inside it. A view never imports
@@ -16,5 +16,5 @@ export type BlockView = ComponentType<BlockProps>;
  * PDF: every fold, step and answer open, every figure step side by side, no controls.
  */
 export type BlockPage = { lang: WikiLang; figure: WikiFigure; figures: Map<WikiNode, number>; print: boolean };
-export const BlockPageContext = createContext<BlockPage>({ lang: "ko", figure: "lecture", figures: new Map(), print: false });
+export const BlockPageContext = createContext<BlockPage>({ lang: 'ko', figure: 'lecture', figures: new Map(), print: false });
 export const useBlockPage = () => useContext(BlockPageContext);

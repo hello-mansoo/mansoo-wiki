@@ -1,6 +1,6 @@
 // Every `:::` block a page may use, and where. Pure: the content build and the screen both read it.
 // A block has two halves: its rule here, and what it looks like in views.tsx. One without the other does not compile.
-import { parseWikiSketch, WikiSketchError } from "../sketch/index.ts";
+import { parseWikiSketch, WikiSketchError } from '../sketch/index.ts';
 
 export interface BlockRule {
   /** The block may only sit directly inside this one. */
@@ -29,12 +29,12 @@ function sketchProblems(source: string) {
  * is its label, e.g. "**JavaScript를 안다면**".
  */
 export const BLOCK_RULES = {
-  steps: { holds: "step" },
-  step: { inside: "steps" },
-  predict: { inside: "step" },
+  steps: { holds: 'step' },
+  step: { inside: 'steps' },
+  predict: { inside: 'step' },
   check: {},
-  compare: { holds: "col" },
-  col: { inside: "compare" },
+  compare: { holds: 'col' },
+  col: { inside: 'compare' },
   why: {},
   edge: {},
   assume: {},

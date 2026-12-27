@@ -83,13 +83,16 @@ flowchart TB
   reader --> base
 ```
 
-**An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`. `npm run lint` says so while you type, also for a folder that is not in the list. `src/imports.test.ts` follows every import to its file, so an unusual spelling does not get past it, and it fails on files that import each other in a circle.
+**An import may only go down.** So whatever you open, you can understand it by reading downwards, and a new thing is put on top without touching what is below. The exact list is `MAY_USE` in `eslint.config.mjs`: `lib` for everyone, and otherwise only what is used. `npm run lint` says so while you type, also for a folder that is not in the list. `src/imports.test.ts` follows every import to its file, so an unusual spelling does not get past it, and it fails on files that import each other in a circle.
 
 Styles follow the same layers: `src/styles/wiki/` has one file for each of `parts`, `blocks`, `figure`, `shell` and `screens`, `src/styles/ui.css` is for `src/ui`, and colours and sizes come from `src/styles/tokens.css`.
 
 If something lower needs something higher, hand it over as an argument or a prop. `src/ui` gets its words and data that way, so its parts work on any screen.
 
-One exception, for speed: `src/lib/bootScript.ts` runs before anything else is loaded, so it knows by name a few things the wiki keeps in the browser and shows on the page.
+Two files in `lib` know the wiki by name, where no import can show it. Change them together with what they name:
+
+- `src/lib/bootScript.ts` runs before anything else is loaded. It reads what the wiki keeps in the browser and marks the page for it. `src/lib/bootScript.test.ts` runs it and compares it with what React does later.
+- `src/lib/printPdf.ts` opens `/print#…` in a browser and waits for `data-print` from `wiki/screens/WikiPrintView.tsx`.
 
 Two smaller rules live there too:
 
@@ -152,9 +155,10 @@ export const bfs: GraphAlgorithm = {
 | Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing of ours that a page request carries; statistics scripts may add their own |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
 | IndexedDB | `mansoo-wiki` | Topics saved for offline reading |
-| Cache Storage | `shell-…`, `files-v1` | The offline screen and the files it needs |
+| Cache Storage | `shell-…`, `files-v2` | The offline screen and the files it needs |
 
 - All keys are declared in `src/lib/storageKeys.ts`. Readers already have data under them, so **renaming a key or changing its shape loses someone's notes** unless the parser still reads the old form.
+- `src/lib/storageKeys.test.ts` and `wikiJournal.test.ts` hold these names and the first shape of the journal.
 - Each page has a content `hash`. A mark remembers it, which is how the site can say that a page has changed since.
 - Storage belongs to one address. Marks made on one domain do not appear on another.
 
@@ -174,8 +178,8 @@ flowchart LR
 
 - Visit statistics (GA4) and performance monitoring (JENNIFER Front) load only when their IDs are set. The live site has JENNIFER Front on; the settings panel and the README say so, so change those words when that changes. GA4 page views carry the page path only.
 - **What a reader types never goes into an address.** JENNIFER Front records the full address of the page and of every request. So search sends its words in a request body, and the search page is `/search?s=<number>`, with the words kept in the tab.
-- The Content Security Policy in `next.config.ts` lists every outside host. A new outside request fails until it is added there, on purpose.
-- `content.private.mjs` and `.env.local` say what is private. Git ignores both.
+- The Content Security Policy in `next.config.ts` lists every outside host. A new outside request fails until it is added there and in `src/app/headers.test.ts`, on purpose.
+- `content.private.mjs` and `.env.local` say what is private. Git ignores both. `scripts/publish.mjs` leaves out what they name, stops when any of it is left, and `scripts/publish.test.mjs` checks that it does.
 
 ## Settings and deployment
 
@@ -195,5 +199,6 @@ The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itsel
 | Print layout or fonts | The PDF server has almost no fonts of its own. Every character must come from `public/fonts/`; a browser test checks this |
 | Domains | The PDF function opens the production domain. Deploy only after a new domain's DNS works, or PDFs fail |
 | Topic addresses | The names in `scripts/reserved.mjs` are taken by the site |
-| `src/lib/bootScript.ts` | It runs before the first paint. It is plain text to the compiler, so only the browser tests check it |
+| `src/lib/bootScript.ts` | It runs before the first paint. It is plain text to the compiler. `bootScript.test.ts` and the browser tests check it |
 | `public/sw.js` | It stays in visitors' browsers between visits. Test an update from the previous version, not only a first visit |
+| A file in `public/fonts/` | Browsers keep it for good. Change it, change its folder's name: `version` in `src/lib/readingFonts.ts` |

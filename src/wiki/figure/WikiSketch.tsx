@@ -1,46 +1,46 @@
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
-import { SketchPicture, type SketchStyle } from "./SketchPicture";
-import { buildWikiSketch, canDraw, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiLang } from "../sketch";
+import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { SketchPicture } from './SketchPicture';
+import { buildWikiSketch, canDraw, parseWikiSketch, sketchNoteText, WikiSketchError, type SketchFrame, type SketchSpec, type WikiFigure, type WikiLang } from '../sketch';
 
 /** Words of the picture's own controls, in the page's language (not the screen's). */
 const WORDS = {
   ko: {
-    figure: "그림",
-    prev: "이전",
-    next: "다음",
-    restart: "처음부터",
-    start: "출발점",
-    guessOn: "넘기기 전에 맞혀 보기",
-    check: "확인하고 넘기기",
-    right: "맞았어요!",
+    figure: '그림',
+    prev: '이전',
+    next: '다음',
+    restart: '처음부터',
+    start: '출발점',
+    guessOn: '넘기기 전에 맞혀 보기',
+    check: '확인하고 넘기기',
+    right: '맞았어요!',
     wrong: (a: string) => `아쉬워요. 정답은 ${a}예요.`,
-    all: "모든 단계 한눈에 보기 (마지막 상태 포함)",
-    final: "마지막 상태",
-    values: "값 (쉼표로 구분)",
-    target: "목표",
-    rerun: "다시 돌리기",
-    badValues: "정수(-999~999)를 2~10개, 쉼표로 적어 주세요.",
-    broken: "그림을 그리지 못했어요",
-    pick: "골라 주세요",
+    all: '모든 단계 한눈에 보기 (마지막 상태 포함)',
+    final: '마지막 상태',
+    values: '값 (쉼표로 구분)',
+    target: '목표',
+    rerun: '다시 돌리기',
+    badValues: '정수(-999~999)를 2~10개, 쉼표로 적어 주세요.',
+    broken: '그림을 그리지 못했어요',
+    pick: '골라 주세요',
   },
   en: {
-    figure: "Figure",
-    prev: "Back",
-    next: "Next",
-    restart: "Restart",
-    start: "Start at",
-    guessOn: "Guess before each step",
-    check: "Check and go on",
-    right: "Right!",
+    figure: 'Figure',
+    prev: 'Back',
+    next: 'Next',
+    restart: 'Restart',
+    start: 'Start at',
+    guessOn: 'Guess before each step',
+    check: 'Check and go on',
+    right: 'Right!',
     wrong: (a: string) => `Not quite. The answer is ${a}.`,
-    all: "See every step at once (final state included)",
-    final: "final state",
-    values: "Values (comma separated)",
-    target: "Target",
-    rerun: "Run again",
-    badValues: "Give 2 to 10 whole numbers between -999 and 999, separated by commas.",
-    broken: "This picture could not be drawn",
-    pick: "Pick one or more",
+    all: 'See every step at once (final state included)',
+    final: 'final state',
+    values: 'Values (comma separated)',
+    target: 'Target',
+    rerun: 'Run again',
+    badValues: 'Give 2 to 10 whole numbers between -999 and 999, separated by commas.',
+    broken: 'This picture could not be drawn',
+    pick: 'Pick one or more',
   },
 } as const;
 
@@ -61,16 +61,16 @@ export function SketchNote({ note }: { note: string }) {
   return <>{parts}</>;
 }
 
-function Thumb({ frame, width, height, style, label, final }: { frame: SketchFrame; width: number; height: number; style: SketchStyle; label: string; final: boolean }) {
+function Thumb({ frame, width, height, style, label, final }: { frame: SketchFrame; width: number; height: number; style: WikiFigure; label: string; final: boolean }) {
   return (
-    <figure className={final ? "final" : undefined}>
+    <figure className={final ? 'final' : undefined}>
       <SketchPicture frame={frame} width={width} height={height} style={style} label={label} />
       <figcaption>{label}</figcaption>
     </figure>
   );
 }
 
-type Props = { source: string; figureNo: number; lang: WikiLang; figure: SketchStyle };
+type Props = { source: string; figureNo: number; lang: WikiLang; figure: WikiFigure };
 
 /** For a PDF: every step side by side with its note, the final state marked, then the caption. */
 export function WikiSketchPrint({ source, figureNo, lang, figure }: Props) {
@@ -80,10 +80,10 @@ export function WikiSketchPrint({ source, figureNo, lang, figure }: Props) {
       const spec = parseWikiSketch(source);
       return { spec, ...buildWikiSketch(spec, { lang, narrow: false }) };
     } catch (error) {
-      return { error: error instanceof WikiSketchError ? error.problems.join("; ") : String(error) };
+      return { error: error instanceof WikiSketchError ? error.problems.join('; ') : String(error) };
     }
   }, [source, lang]);
-  if ("error" in built)
+  if ('error' in built)
     return (
       <p className="wiki-body__error">
         {w.broken}: {built.error}
@@ -101,7 +101,7 @@ export function WikiSketchPrint({ source, figureNo, lang, figure }: Props) {
             height={built.height}
             style={figure}
             final={i === last}
-            label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ""} — ${sketchNoteText(f.note)}`}
+            label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ''} — ${sketchNoteText(f.note)}`}
           />
         ))}
       </div>
@@ -115,7 +115,7 @@ export function WikiSketchPrint({ source, figureNo, lang, figure }: Props) {
 }
 
 /** How the step on screen came about: by going on from the one before it, or by starting over. Otherwise nothing moves. */
-type Move = { to: number; how: "on" | "over"; run: number } | null;
+type Move = { to: number; how: 'on' | 'over'; run: number } | null;
 
 /**
  * A `::: sketch` block: one picture stepped by hand, with guesses, every step side by side, and a rerun. The picture is
@@ -127,7 +127,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
     try {
       return { spec: parseWikiSketch(source), error: null };
     } catch (error) {
-      return { spec: null, error: error instanceof WikiSketchError ? error.problems.join("; ") : String(error) };
+      return { spec: null, error: error instanceof WikiSketchError ? error.problems.join('; ') : String(error) };
     }
   }, [source]);
   const [start, setStart] = useState<string>();
@@ -139,11 +139,11 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
   const [guessOn, setGuessOn] = useState(false);
   const [asking, setAsking] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
-  const [result, setResult] = useState("");
+  const [result, setResult] = useState('');
   const [showAll, setShowAll] = useState(false);
   const [draft, setDraft] = useState(() => {
     const { values: list, target: goal } = built?.controls ?? {};
-    return { values: list?.join(", ") ?? "", target: goal == null ? "" : String(goal), error: "" };
+    return { values: list?.join(', ') ?? '', target: goal == null ? '' : String(goal), error: '' };
   });
   const [move, setMove] = useState<Move>(null);
 
@@ -163,7 +163,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
   const go = (to: number) => {
     const next = Math.max(0, Math.min(last, to));
     if (next === at) return;
-    setMove(next === at + 1 ? { to: next, how: "on", run: 0 } : null);
+    setMove(next === at + 1 ? { to: next, how: 'on', run: 0 } : null);
     setIndex(next);
   };
   const onNext = () => {
@@ -171,32 +171,32 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
     if (guessOn && frame.guess && !asking) {
       setAsking(true);
       setPicked([]);
-      setResult("");
+      setResult('');
       return;
     }
-    setResult("");
+    setResult('');
     go(at + 1);
   };
   const onCheck = () => {
     const g = frame.guess!;
     const mine = [...picked].sort();
     const ok = mine.length === g.answer.length && [...g.answer].sort().every((v, k) => v === mine[k]);
-    setResult(ok ? w.right : w.wrong(g.answer.join(", ")));
+    setResult(ok ? w.right : w.wrong(g.answer.join(', ')));
     setAsking(false);
     go(at + 1);
   };
   const restart = () => {
-    setMove((m) => ({ to: 0, how: "over", run: (m?.run ?? 0) + 1 }));
+    setMove((m) => ({ to: 0, how: 'over', run: (m?.run ?? 0) + 1 }));
     setAsking(false);
-    setResult("");
+    setResult('');
     setIndex(0);
   };
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("input, select, textarea")) return;
-    if (event.key === "ArrowRight") {
+    if ((event.target as HTMLElement).closest('input, select, textarea')) return;
+    if (event.key === 'ArrowRight') {
       event.preventDefault();
       onNext();
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
       setAsking(false);
       go(at - 1);
@@ -210,7 +210,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
     const typed = Number(draft.target);
     const goal = draft.target.trim() && Number.isInteger(typed) && Math.abs(typed) <= 1998 ? typed : controls.target;
     if (!canDraw(spec, { values: list, target: goal })) return setDraft((d) => ({ ...d, error: controls.needs ?? w.badValues }));
-    setDraft((d) => ({ ...d, error: "" }));
+    setDraft((d) => ({ ...d, error: '' }));
     setValues(list);
     setTarget(goal);
     restart();
@@ -224,13 +224,13 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
         {pictures.map(({ frames, width, height }, narrow) => (
           <SketchPicture
             key={`${narrow} ${moved?.run ?? 0}`}
-            className={narrow ? "wiki-sketch__narrow" : "wiki-sketch__wide"}
+            className={narrow ? 'wiki-sketch__narrow' : 'wiki-sketch__wide'}
             frame={frames[at]}
             width={width}
             height={height}
             style={figure}
             label={sketchNoteText(frame.note)}
-            after={moved?.how === "on" ? frames[at - 1] : moved ? "nothing" : undefined}
+            after={moved?.how === 'on' ? frames[at - 1] : moved ? 'nothing' : undefined}
           />
         ))}
       </div>
@@ -241,7 +241,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
       {asking && g ? (
         <div className="wiki-sketch__guess">
           <p>
-            {g.ask} <span className="wiki-muted">{g.multi ? w.pick : ""}</span>
+            {g.ask} <span className="wiki-muted">{g.multi ? w.pick : ''}</span>
           </p>
           <div className="wiki-sketch__chips">
             {g.choices.map((c) => (
@@ -280,7 +280,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
         </button>
         {controls.starts ? (
           <label>
-            {w.start}{" "}
+            {w.start}{' '}
             <select
               value={controls.start}
               onChange={(e) => {
@@ -332,7 +332,7 @@ export function WikiSketch({ source, figureNo, lang, figure }: Props) {
                 height={built.height}
                 style={figure}
                 final={i === last}
-                label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ""} — ${sketchNoteText(f.note)}`}
+                label={`${letter(i)} ${f.title}${i === last ? ` · ${w.final}` : ''} — ${sketchNoteText(f.note)}`}
               />
             ))}
           </div>

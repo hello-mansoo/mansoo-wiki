@@ -33,7 +33,7 @@ html:has(.wiki-print) body {
   display: none;
 }
 
-/* The print copy is laid out off screen at the A4 text width, then sent to the server (WikiPdf.tsx, wikiPdf.ts). */
+/* The print copy is laid out off screen at the A4 text width, then sent to the server (WikiPdfButton.tsx, wikiPdf.ts). */
 
 .wiki-print {
   container-type: inline-size;
