@@ -137,7 +137,7 @@ const ko = {
     offlineHint: '네트워크가 없어도 읽을 수 있게 받아 둬요',
     offlineNews: '새 내용이 있어요',
     newContent: '새 내용 있음',
-    deviceOnly: '설정, 이해했어요 기록, 메모는 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 함께 지워져요. 사이트를 고치는 데 쓰려고 어떤 문서가 열렸는지와 열리는 속도는 재지만, 적은 글과 검색어는 보내지 않아요.',
+    deviceOnly: '설정, 이해했어요 기록, 메모는 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 함께 지워져요. 사이트를 고치는 데 쓰려고 어떤 문서를 열고 끝까지 읽었는지, 그림을 끝까지 넘겼는지, 이해했어요를 눌렀는지, PDF를 받았는지 세고, 얼마나 빨리 열리는지 재요(Google 애널리틱스, JENNIFER Front). 적은 글과 검색어는 보내지 않아요.',
   },
   offlinePanel: {
     never: '아직 받지 않음',
@@ -315,7 +315,7 @@ const en: Words = {
     offlineHint: 'Keep a copy to read without a network',
     offlineNews: 'New content available',
     newContent: 'New content',
-    deviceOnly: 'Settings, marks and notes are saved in this browser only. Clearing browser data removes them. The site measures which pages are opened and how fast, but never sends what you write or search for.',
+    deviceOnly: 'Settings, marks and notes are saved in this browser only. Clearing browser data removes them. To improve the site, it counts pages opened and read to the end, figures stepped to the end, presses of “Understood” and PDFs downloaded, and it measures speed (Google Analytics, JENNIFER Front). It never sends what you write or search for.',
   },
   offlinePanel: {
     never: 'Not saved yet',

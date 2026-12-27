@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Lightbulb, ListTree, NotebookPen } from 'lucide-react';
+import { tell } from '@/lib/readerEvents';
 import { Drawer } from '@/ui/Drawer';
 import { daysBetween } from '../reader/dates';
 import { addMark, entryOf, removeLastMark, saveNote, useWikiJournal, type WikiMark, type WikiNote } from '../reader/wikiJournal';
@@ -74,7 +75,9 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
           text={comment}
           setText={setComment}
           onMark={() => {
-            say(addMark(page.id, page.hash, comment) ? W.bar.marked(count + 1) : W.bar.notKept);
+            const kept = addMark(page.id, page.hash, comment);
+            if (kept) tell('understood');
+            say(kept ? W.bar.marked(count + 1) : W.bar.notKept);
             setComment('');
             close();
           }}

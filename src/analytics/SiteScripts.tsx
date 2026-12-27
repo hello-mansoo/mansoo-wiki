@@ -2,7 +2,8 @@
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { useEffect } from 'react';
-import { GA_ID, pageView } from './ga4';
+import { READER_EVENT, type ReaderEvent } from '@/lib/readerEvents';
+import { GA_ID, pageView, readerEvent } from './ga4';
 
 const raw = process.env.NEXT_PUBLIC_JENNIFER_FRONT_ID ?? '';
 const JENNIFER_ID = /^[0-9a-f]{8}$/.test(raw) ? raw : null;
@@ -13,6 +14,11 @@ const JENNIFER_SETUP = `(function(j,ennifer){j['dmndata']=[];j['jenniferFront']=
 export function SiteScripts() {
   const pathname = usePathname();
   useEffect(() => pageView(pathname), [pathname]);
+  useEffect(() => {
+    const count = (event: Event) => readerEvent((event as CustomEvent<ReaderEvent>).detail);
+    window.addEventListener(READER_EVENT, count);
+    return () => window.removeEventListener(READER_EVENT, count);
+  }, []);
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
     // The version in the address makes every deployment install its own offline screen.

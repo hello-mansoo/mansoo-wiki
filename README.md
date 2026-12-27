@@ -20,7 +20,7 @@
 Most notes tell you *what* the answer is. These pages show *how it gets there*: a starting state, one event at a time, the rule that changes it, and the point where the rule breaks.
 
 - **For readers.** 300+ pages on computer science, economics, finance and more, each in Korean and English. No account.
-- **Yours stays yours.** What you mark as understood, your comments and your notes are saved in your own browser and never sent to a server. The live site measures visits and page speed ([JENNIFER Front](https://jennifersoft.com)); that never includes what you type.
+- **Yours stays yours.** What you mark as understood, your comments and your notes are saved in your own browser only. The live site counts visits, pages read to the end, finished figures, presses of "Understood" and PDF downloads (Google Analytics), and measures page speed ([JENNIFER Front](https://jennifersoft.com)). What you write or search for is never sent to either.
 - **Small on purpose.** No database and no login. The documents are Markdown files in this repository.
 
 ## Make your own
@@ -147,7 +147,7 @@ tests/            Browser tests (unit tests sit next to the code)
 Found a mistake, or want to improve something? Start with [CONTRIBUTING.md](CONTRIBUTING.md). AI assistants read [AGENTS.md](AGENTS.md). Three things matter most:
 
 1. **Korean and English change together**, in documents and on screen.
-2. **Reader data never leaves the browser.**
+2. **What a reader writes never leaves the browser.**
 3. **`npm run verify` passes** before you open a pull request.
 
 ## Licence and credits

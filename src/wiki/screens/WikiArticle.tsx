@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WikiBottomBar } from './WikiBottomBar';
 import { WIKI_PAGE_LINK_WORDS, wikiPageSides } from '../model/wikiConnections';
@@ -16,6 +16,24 @@ import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';
 import { setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
 import { useWikiWords, WIKI_WORDS } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';
+import { tell } from '@/lib/readerEvents';
+
+/** Counts once that the last part of the text came on screen. Google's own scroll event sees only the first page of a visit. */
+function useReadToEnd(lang: WikiLang) {
+  const told = useRef(false);
+  useEffect(() => {
+    const end = document.querySelector('.wiki-main .wiki-body')?.lastElementChild;
+    if (!end || told.current) return;
+    const watch = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watch.disconnect();
+      told.current = true;
+      tell('read_to_end');
+    });
+    watch.observe(end);
+    return () => watch.disconnect();
+  }, [lang]);
+}
 
 type Group = { label: string; kind: WikiLinkKind; items: WikiPageView['outgoing'] };
 
@@ -78,6 +96,7 @@ export function WikiArticle({ view }: { view: WikiPageView }) {
   // English when the reader reads in English and the page has it; otherwise Korean, with a line saying why.
   const en = prefs.pageLang === 'en' ? view.en : null;
   const lang: WikiLang = en ? 'en' : 'ko';
+  useReadToEnd(lang);
   const body = en?.body ?? p.body;
   const headings = useMemo(() => wikiHeadings(body), [body]);
   const groups = useMemo(() => linkGroups(view, lang), [view, lang]);
