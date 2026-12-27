@@ -1,3 +1,4 @@
+import { READING_FONTS } from './readingFonts';
 import { KEYS, LANG_COOKIE, WEEK } from './storageKeys';
 
 /** Sent when the reading font or the page has changed. `<html data-wiki-font>` names the font. */
@@ -15,14 +16,14 @@ export const FONT_EVENT = 'wiki:font';
 export const bootScript = (served: 'ko' | 'en') => `(function(){var d=document.documentElement,L=localStorage;
 function read(k){try{return JSON.parse(L.getItem(k))||{}}catch(e){return {}}}
 function wait(what,longest){d.setAttribute('data-wait-'+what,'');setTimeout(function(){d.removeAttribute('data-wait-'+what)},longest)}
-var FONTS={serif:['Nanum Myeongjo','nanum-myeongjo'],hand:['Nanum Pen Script','nanum-pen-script']},css={},turn=0;
+var FONTS=${JSON.stringify(READING_FONTS)},css={},turn=0;
 var parsed=new Promise(function(r){document.addEventListener('DOMContentLoaded',r)});
 function font(){var name=d.getAttribute('data-wiki-font'),f=FONTS[name],mine=++turn;
 d.removeAttribute('data-font-late');d.removeAttribute('data-wait-font');if(!f)return;
 d.setAttribute('data-wait-font','');
-css[name]=css[name]||new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href='/fonts/'+f[1]+'/font.css';l.onload=l.onerror=r;document.head.appendChild(l)});
+css[name]=css[name]||new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href='/fonts/'+f.folder+'/font.css';l.onload=l.onerror=r;document.head.appendChild(l)});
 function show(late){if(mine!==turn)return;turn++;
-if(late){d.setAttribute('data-font-late','');var t=(document.querySelector('.wiki-main')||d).textContent;css[name].then(function(){[400,700].forEach(function(w){document.fonts.load(w+' 1em "'+f[0]+'"',t).catch(function(){})})})}
+if(late){d.setAttribute('data-font-late','');var t=(document.querySelector('.wiki-main')||d).textContent;css[name].then(function(){[400,700].forEach(function(w){document.fonts.load(w+' 1em "'+f.family+'"',t).catch(function(){})})})}
 d.removeAttribute('data-wait-font')}
 setTimeout(show,1500,true);
 Promise.all([css[name],parsed]).then(function(){d.offsetHeight;return document.fonts.ready}).then(function(){show()})}

@@ -1,6 +1,7 @@
 'use client';
 import { AlpacaLost } from '@/alpaca/Alpaca';
-import { Column, useAddress } from '../shell/WikiShell';
+import { Column } from '../parts/Column';
+import { useAddress } from '../reader/address';
 import { WikiLink } from '../parts/WikiLink';
 import { useWikiWords } from '../reader/wikiWords';
 import { useHydrated } from '@/lib/localStore';

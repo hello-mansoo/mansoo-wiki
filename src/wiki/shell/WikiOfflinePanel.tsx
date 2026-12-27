@@ -4,7 +4,7 @@ import { storageEstimate } from '@/offline/offlineDb';
 import { EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from '../model/offlinePlan';
 import { topics } from '../reader/tree';
 import { clearOffline, downloadOffline, offlineManifest, offlineMeta, saveOfflineChoice } from '../reader/wikiOffline';
-import { useWikiLabel } from './WikiShell';
+import { useWikiLabel } from '../reader/labels';
 import { useWikiWords } from '../reader/wikiWords';
 
 function size(n: number) {

@@ -1,11 +1,12 @@
 // How a reader sees the wiki in this browser: page language, reading font and figure style.
 import { createContext, useContext, useMemo } from 'react';
 import { createLocalStore, useHydrated } from '@/lib/localStore';
+import { isReadingFont, type ReadingFont } from '@/lib/readingFonts';
 import { KEYS, LANG_COOKIE } from '@/lib/storageKeys';
 import type { WikiLang } from '../sketch';
 
 export type { WikiLang };
-export type WikiFont = 'sans' | 'serif' | 'hand';
+export type WikiFont = ReadingFont;
 export type WikiFigure = 'lecture' | 'hand';
 export type WikiViewPrefs = { lang: WikiLang | null; font: WikiFont; figure: WikiFigure };
 export type WikiView = WikiViewPrefs & { pageLang: WikiLang };
@@ -14,13 +15,14 @@ const store = createLocalStore<WikiViewPrefs>(KEYS.view, (raw) => {
   const v = (raw ?? {}) as Partial<WikiViewPrefs>;
   return {
     lang: v.lang === 'ko' || v.lang === 'en' ? v.lang : null,
-    font: v.font === 'serif' || v.font === 'hand' ? v.font : 'sans',
+    font: isReadingFont(v.font) ? v.font : 'sans',
     figure: v.figure === 'hand' ? 'hand' : 'lecture',
   };
 });
 
 export function setWikiView(next: Partial<WikiViewPrefs>) {
-  if (next.lang) document.cookie = `${LANG_COOKIE}=${next.lang};path=/;max-age=31536000;samesite=lax`;
+  // Without a choice there is no cookie: the server goes by the browser's language, as the page does.
+  if (next.lang !== undefined) document.cookie = `${LANG_COOKIE}=${next.lang ?? ''};path=/;max-age=${next.lang ? 31_536_000 : 0};samesite=lax`;
   return store.update((prefs) => ({ ...prefs, ...next }));
 }
 

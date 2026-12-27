@@ -6,7 +6,7 @@ import { readPage, readTopic } from '@/wiki/screens/readContent';
 import { topics } from '@/wiki/reader/tree';
 import { WikiArticle } from '@/wiki/screens/WikiArticle';
 import { WikiHome } from '@/wiki/screens/WikiHome';
-import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/shell/WikiSearchView';
+import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/screens/WikiSearchPage';
 import { WikiShell } from '@/wiki/shell/WikiShell';
 import { WikiTopic } from '@/wiki/screens/WikiTopic';
 import type { WikiLang } from '@/wiki/reader/wikiView';

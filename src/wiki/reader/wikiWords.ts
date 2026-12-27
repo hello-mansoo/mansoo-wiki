@@ -1,4 +1,4 @@
-import { useWikiView } from "./wikiView";
+import { useWikiView, type WikiFont } from "./wikiView";
 
 /** Every word the screens show, in Korean and English. The language is the page language the reader chose. */
 const ko = {
@@ -130,7 +130,7 @@ const ko = {
     larger: "글자 크게",
     font: "글꼴",
     figure: "그림",
-    fonts: { sans: ["기본", "화면 글꼴"], serif: ["명조", "교재처럼"], hand: ["손글씨", "나눔손글씨 펜"] } as Record<string, [string, string]>,
+    fonts: { sans: ["기본", "화면 글꼴"], serif: ["명조", "교재처럼"], hand: ["손글씨", "나눔손글씨 펜"] } as Record<WikiFont, [string, string]>,
     figures: { lecture: ["교안", "반듯한 선"], hand: ["손그림", "칠판에 그린 듯"] } as Record<string, [string, string]>,
     device: "이 기기",
     offline: "오프라인 사본",

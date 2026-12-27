@@ -1,4 +1,5 @@
 import { CloudDownload } from "lucide-react";
+import { READING_FONTS } from "@/lib/readingFonts";
 import { useUiScale } from "@/ui/UiScaleControl";
 import { Drawer } from "@/ui/Drawer";
 import { SegmentedControl } from "@/ui/SegmentedControl";
@@ -7,7 +8,7 @@ import { stepUiScale } from "@/ui/uiScale";
 import { setWikiView, type WikiFigure, type WikiFont, type WikiLang, type WikiView } from "../reader/wikiView";
 import { useWikiWords } from "../reader/wikiWords";
 
-const FONT_VALUES: WikiFont[] = ["sans", "serif", "hand"];
+const FONT_VALUES = Object.keys(READING_FONTS) as WikiFont[];
 const FIGURE_VALUES: WikiFigure[] = ["lecture", "hand"];
 
 function FigureGlyph({ hand }: { hand: boolean }) {

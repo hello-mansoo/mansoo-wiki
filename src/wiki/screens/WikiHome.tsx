@@ -8,7 +8,10 @@ import { WEEK } from '@/lib/storageKeys';
 import { findPage, topics, totalPages, tree } from '../reader/tree';
 import { useRecent, useWikiJournal } from '../reader/wikiJournal';
 import { WikiLink } from '../parts/WikiLink';
-import { Column, Progress, understoodIn, useTopicTitle, useUnderstood, useWikiLabel } from '../shell/WikiShell';
+import { Column } from '../parts/Column';
+import { Progress } from '../parts/Progress';
+import { useTopicTitle, useWikiLabel } from '../reader/labels';
+import { understoodIn, useUnderstood } from '../reader/understood';
 import { useWikiWords } from '../reader/wikiWords';
 
 type ShelfProps = { name: 'recent' | 'again' | 'noted'; title: string; hint?: string; items: Array<{ id: string; meta?: string }> };
