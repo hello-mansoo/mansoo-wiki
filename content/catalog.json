@@ -547,7 +547,9 @@
                 "gdp",
                 "inflation-cpi",
                 "employment",
-                "current-account"
+                "current-account",
+                "consumer-sentiment",
+                "data-releases"
               ]
             },
             {
@@ -692,6 +694,15 @@
                 "peg",
                 "dividend-yield-payout",
                 "dcf"
+              ]
+            },
+            {
+              "slug": "corporate-actions",
+              "title": "회사가 주식 수를 바꿀 때",
+              "titleEn": "When the share count changes",
+              "pages": [
+                "rights-offering",
+                "bonus-issue"
               ]
             },
             {
