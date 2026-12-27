@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { READING_FONTS } from '../src/lib/readingFonts.ts';
-import { parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG } from '../src/wiki/model/wikiDomain.ts';
+import { fontFolder, READING_FONTS } from '../src/lib/readingFonts.ts';
+import { parseWikiBlocks, parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG, wikiHeadings, wikiSketchSource } from '../src/wiki/model/wikiDomain.ts';
 import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
+import { parseWikiSketch } from '../src/wiki/sketch/index.ts';
 import { RESERVED } from './reserved.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,12 +40,31 @@ for (const dir of readdirSync(path.join(content, 'pages')))
   for (const file of readdirSync(path.join(content, 'pages', dir)))
     if (!known.has(`${dir}/${file.replace(/(\.en)?\.md$/, '')}`)) problems.push(`pages/${dir}/${file}: catalog.json에 없는 문서예요`);
 
-/** Links in a body go to this site's addresses, and only to pages that exist. */
+/** Links in a body go to this site's addresses, and only to pages that exist. Any other link is a full https address. */
 function siteLinks(file, body) {
+  const prose = body.replace(/^(`{3,}|~{3,})[\s\S]*?^\1\s*$/gm, '').replace(/`[^`\n]*`/g, '');
+  for (const [, to] of prose.matchAll(/(?:\]\(\s*|^\[[^\]]+\]:\s*)<?([^)\s>]+)>?(?=\s*\)|\s+["']|\s*$)/gm))
+    if (!/^(https:\/\/[^\s…]+\.|\/wiki\/|#)/.test(to)) problems.push(`${file}: 링크 ${to}는 /wiki/<토픽>/<문서>나 https:// 주소로 적어 주세요`);
+  if (/!\[[^\]]*\]\(/.test(prose)) problems.push(`${file}: 그림은 ::: sketch나 mermaid로 넣어 주세요. 그림 파일은 아직 보여 주지 못해요`);
+  if (/\]\(\s*<?\/wiki\/[^)\s]*\s+["'][^)]*\)|^\[[^\]]+\]:\s*<?\/wiki\//m.test(prose)) problems.push(`${file}: 이 위키로 가는 링크는 [글](/wiki/<토픽>/<문서>) 모양으로만 적어 주세요`);
   return body.replace(/\]\(\/wiki\/([^)\s#]*)(#[^)\s]*)?\)/g, (whole, target, anchor = '') => {
     if (!known.has(target) && !topics.some((t) => t.slug === target)) problems.push(`${file}: 없는 문서로 가는 링크 /wiki/${target}`);
     return `](/${target}${anchor})`;
   });
+}
+
+/** What a page is made of, whatever its language: how many headings, which blocks, how many steps each figure has. */
+function outline(body) {
+  const steps = (block) => parseWikiSketch(wikiSketchSource(block)).frames?.length ?? '';
+  const walk = (nodes) => nodes.flatMap((n) => (n.kind !== 'block' ? [] : n.name === 'sketch' ? [`sketch ${steps(n)}`] : [n.name, ...walk(n.children)]));
+  return [`## ${wikiHeadings(body).length}`, ...walk(parseWikiBlocks(body))];
+}
+/** Korean and English say the same thing. Only a reader can tell whether they do; this finds a part that is in one of them only. */
+function sameShape(file, enFile, ko, en) {
+  const [a, b] = [outline(ko), outline(en)];
+  const at = a.findIndex((part, i) => part !== b[i]);
+  if (at >= 0 || a.length !== b.length) problems.push(`${enFile}: ${file}과 구성이 달라요. ${(at < 0 ? a.length : at) + 1}번째에서 한국어는 ${a[at] ?? '끝'}, 영어는 ${b[at < 0 ? a.length : at] ?? '끝'}`);
+  if ((en.match(/[가-힣]/g) ?? []).length > en.length * 0.05) problems.push(`${enFile}: 한국어로 쓰여 있어요`);
 }
 
 /** A file's text, ready to show. Every problem in it is noted under its own name, and the build stops before it writes. */
@@ -65,7 +85,9 @@ const english = (file, take) => (has(file) ? checked(file, take) : void problems
 const intros = new Map();
 for (const t of topics) {
   const [ko, en] = [`topics/${t.slug}.md`, `topics/${t.slug}.en.md`];
-  intros.set(t, { ko: checked(ko, (body) => ({ body }))?.body, en: english(en, (body) => ({ body }))?.body });
+  const intro = { ko: checked(ko, (body) => ({ body }))?.body, en: english(en, (body) => ({ body }))?.body };
+  if (intro.ko && intro.en) sameShape(ko, en, intro.ko, intro.en);
+  intros.set(t, intro);
 }
 
 const pages = new Map();
@@ -82,6 +104,8 @@ for (const t of topics)
         const { front, body } = splitWikiFile(text);
         return { ...parseWikiTranslationFront(front), body };
       });
+      if (page && en) sameShape(file, enFile, page.body, en.body);
+      if (page && !page.front.sources.length) problems.push(`${file}: 출처(sources)가 하나도 없어요`);
       if (page) pages.set(id, { id, topic: t, section: s, slug, front: page.front, body: page.body, en: en && { ...en, stale: page.stale } });
     }
 if (problems.length) {
@@ -163,10 +187,13 @@ writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));
 writeFileSync(path.join(generated, 'search.json'), JSON.stringify(list.map((p) => searchDoc(JSON.parse(out.get(`pages/${p.id}.json`))))));
 
 // A reading font loads only when picked, from this site: the stylesheet and the small files it names.
-for (const { folder: name, weights } of Object.values(READING_FONTS).filter(Boolean)) {
+for (const old of readdirSync(path.join(root, 'public/fonts')).filter((name) => /-\d/.test(name))) rmSync(path.join(root, 'public/fonts', old), { recursive: true });
+for (const font of Object.values(READING_FONTS).filter(Boolean)) {
+  const { name, version, weights } = font;
   const from = path.join(root, 'node_modules/@fontsource', name);
-  const to = path.join(root, 'public/fonts', name);
-  rmSync(to, { recursive: true, force: true });
+  const installed = JSON.parse(readFileSync(path.join(from, 'package.json'), 'utf8')).version;
+  if (installed !== version) throw new Error(`src/lib/readingFonts.ts: ${name}의 version을 ${installed}로 바꿔 주세요`);
+  const to = path.join(root, 'public', fontFolder(font));
   mkdirSync(to, { recursive: true });
   cpSync(path.join(from, 'LICENSE'), path.join(to, 'LICENSE'));
   const css = weights.map((w) => readFileSync(path.join(from, `${w}.css`), 'utf8')).join('\n').replace(/,\s*url\([^)]*\.woff\)\s*format\(['"]woff['"]\)/g, '').replace(/url\(\.\/files\//g, 'url(');

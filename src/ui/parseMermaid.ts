@@ -1,6 +1,4 @@
-import type { SystemDiagram, SystemEdge, SystemGroup, SystemNode, SystemTone } from "./systemDiagram";
-
-const tones: SystemTone[] = ["market", "engine", "risk", "money", "report", "learn", "store", "human"];
+import { TONES, type SystemDiagram, type SystemEdge, type SystemGroup, type SystemNode } from './systemDiagram';
 
 function stableId(value: string) {
   let hash = 2166136261;
@@ -13,14 +11,14 @@ function stableId(value: string) {
 
 function plainText(value: string) {
   return value
-    .replace(/<br\s*\/?\s*>/gi, "\n")
-    .replace(/<\/?small>/gi, "")
-    .replace(/<[^>]+>/g, "")
+    .replace(/<br\s*\/?\s*>/gi, '\n')
+    .replace(/<\/?small>/gi, '')
+    .replace(/<[^>]+>/g, '')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
     .trim();
 }
 
@@ -30,11 +28,11 @@ type DraftGroup = { id: string; label: string; nodes: DraftNode[] };
 /** Reads the flowchart subset the pages use; anything else returns null and is shown as code. `rest` names the boxes outside every group. */
 export function parseMermaid(source: string, rest: string): SystemDiagram | null {
   const lines = source.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const header = /^(?:flowchart|graph)\s+(LR|RL|TB|TD|BT)$/i.exec(lines[0] ?? "");
+  const header = /^(?:flowchart|graph)\s+(LR|RL|TB|TD|BT)$/i.exec(lines[0] ?? '');
   if (!header) return null;
   const direction = header[1].toUpperCase();
   const groups: DraftGroup[] = [];
-  const loose: DraftGroup = { id: "ungrouped", label: rest, nodes: [] };
+  const loose: DraftGroup = { id: 'ungrouped', label: rest, nodes: [] };
   let activeGroup: DraftGroup | null = null;
   const edges: SystemEdge[] = [];
 
@@ -52,17 +50,17 @@ export function parseMermaid(source: string, rest: string): SystemDiagram | null
 
     const edge = /^([\w:-]+)\s*(<-->|-->|-\.->|---)\s*(?:\|([^|]+)\|\s*)?([\w:-]+)$/.exec(line);
     if (edge) {
-      const item: SystemEdge = { from: edge[1], to: edge[4], label: edge[3] ? plainText(edge[3]) : undefined, dashed: edge[2] === "-.->" };
+      const item: SystemEdge = { from: edge[1], to: edge[4], label: edge[3] ? plainText(edge[3]) : undefined, dashed: edge[2] === '-.->' };
       edges.push(item);
-      if (edge[2] === "<-->") edges.push({ ...item, from: item.to, to: item.from });
+      if (edge[2] === '<-->') edges.push({ ...item, from: item.to, to: item.from });
       continue;
     }
 
     const node = /^([\w:-]+)\s*(?:\["([\s\S]*)"\]|\[([^\]]+)\]|\("([\s\S]*)"\)|\(([^)]+)\)|\{"([\s\S]*)"\})$/.exec(line);
     if (!node) continue;
     const text = plainText(node[2] ?? node[3] ?? node[4] ?? node[5] ?? node[6] ?? node[1]);
-    const [label, ...detail] = text.split("\n");
-    (activeGroup ?? loose).nodes.push({ id: node[1], label, sub: detail.join(" · ") || undefined });
+    const [label, ...detail] = text.split('\n');
+    (activeGroup ?? loose).nodes.push({ id: node[1], label, sub: detail.join(' · ') || undefined });
   }
 
   if (loose.nodes.length) groups.push(loose);
@@ -70,7 +68,7 @@ export function parseMermaid(source: string, rest: string): SystemDiagram | null
   const validEdges = edges.filter((edge) => allNodeIds.has(edge.from) && allNodeIds.has(edge.to));
   if (!allNodeIds.size) return null;
 
-  const columnCount = direction === "TB" || direction === "TD" || direction === "BT"
+  const columnCount = direction === 'TB' || direction === 'TD' || direction === 'BT'
     ? Math.min(2, groups.length)
     : Math.min(3, groups.length);
   const groupWidth = 290;
@@ -91,7 +89,7 @@ export function parseMermaid(source: string, rest: string): SystemDiagram | null
     const row = Math.floor(index / columnCount);
     const x = 10 + column * (groupWidth + columnGap);
     const y = rowTops[row];
-    const tone = tones[index % tones.length];
+    const tone = index % TONES;
     renderedGroups.push({ id: group.id, label: group.label, x, y, w: groupWidth, h: groupHeights[index], tone });
     group.nodes.forEach((node, nodeIndex) => {
       renderedNodes.push({

@@ -2,6 +2,7 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import { SiteScripts } from '@/analytics/SiteScripts';
+import { SHARE, SITE } from '@/lib/site';
 import { readPage, readTopic } from '@/wiki/screens/readContent';
 import { topics } from '@/wiki/reader/tree';
 import { WikiArticle } from '@/wiki/screens/WikiArticle';
@@ -15,6 +16,12 @@ import type { WikiLang } from '@/wiki/reader/wikiView';
 // address: next.config.ts picks the file. The files there only say which language; what a screen is, is here.
 type TopicProps = { params: Promise<{ topic: string }> };
 type PageProps = { params: Promise<{ topic: string; slug: string }> };
+
+/** What search engines and shared links say. A screen adds its own title and, where it has one, description. */
+export const siteMetadata = (lang: WikiLang): Metadata => {
+  const description = lang === 'en' ? SITE.descriptionEn : SITE.description;
+  return { description, openGraph: { ...SHARE, locale: lang === 'en' ? 'en_US' : 'ko_KR' } };
+};
 
 export const siteLayout = (lang: WikiLang) =>
   function SiteLayout({ children }: { children: ReactNode }) {

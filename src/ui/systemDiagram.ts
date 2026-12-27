@@ -1,7 +1,8 @@
 /** The diagram model the canvas draws: groups, nodes and edges with their places already worked out. */
-export type SystemTone = "market" | "engine" | "risk" | "money" | "report" | "learn" | "store" | "human";
-export type SystemGroup = { id: string; label: string; x: number; y: number; w: number; h: number; tone: SystemTone };
-export type SystemNode = { id: string; label: string; sub?: string; x: number; y: number; w: number; h: number; tone: SystemTone };
+/** Groups take their colours in turn: `.tone-0` to `.tone-7` in src/styles/ui.css. */
+export const TONES = 8;
+export type SystemGroup = { id: string; label: string; x: number; y: number; w: number; h: number; tone: number };
+export type SystemNode = { id: string; label: string; sub?: string; x: number; y: number; w: number; h: number; tone: number };
 export type SystemEdge = { from: string; to: string; label?: string; dashed?: boolean };
 export type SystemDiagram = { id: string; groups: SystemGroup[]; nodes: SystemNode[]; edges: SystemEdge[] };
 

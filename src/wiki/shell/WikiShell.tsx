@@ -8,13 +8,14 @@ import { SITE } from '@/lib/site';
 import { FloatingToolbar, FloatingToolbarButton } from '@/ui/FloatingToolbar';
 import { UiScaleControl } from '@/ui/UiScaleControl';
 import { startUiScale } from '@/ui/uiScale';
+import { useModal } from '@/ui/useModal';
 import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
 import { WikiContents } from './WikiContents';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
 import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchDialog';
-import { WikiSettingsSheet } from './WikiViewMenu';
+import { WikiSettingsSheet } from './WikiSettingsSheet';
 import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
 import { useWikiWords } from '../reader/wikiWords';
 
@@ -50,6 +51,16 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   // The contents drawer belongs to the page it was opened on, so going anywhere closes it.
   const drawer = drawerAt === pathname;
   const closeDrawer = () => setDrawerAt(null);
+  const contentsRef = useRef<HTMLElement>(null);
+  const contentsCloseRef = useRef<HTMLButtonElement>(null);
+  useModal(drawer, contentsRef, contentsCloseRef, closeDrawer);
+  // An unfolded phone or a turned tablet may have room for the contents beside the page. Then nothing is open any more.
+  useEffect(() => {
+    if (!drawer) return;
+    const check = () => contentsRef.current && getComputedStyle(contentsRef.current).position !== 'fixed' && setDrawerAt(null);
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, [drawer]);
 
   useEffect(() => {
     startUiScale();
@@ -115,10 +126,10 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
           <FloatingToolbarButton icon={<Settings2 size={18} aria-hidden="true" />} label={offlineNews ? w.settingsNews : w.settings} title={w.settings} dot={offlineNews} onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" />
         </FloatingToolbar>
         <div className="wiki-grid">
-          <nav className={`wiki-tree${drawer ? ' wiki-tree--open' : ''}`} aria-label={w.wikiContents}>
+          <nav ref={contentsRef} className={`wiki-tree${drawer ? ' wiki-tree--open' : ''}`} aria-label={w.wikiContents} role={drawer ? 'dialog' : undefined} aria-modal={drawer || undefined} tabIndex={drawer ? -1 : undefined}>
             <div className="wiki-tree__top">
               <strong>{w.contents}</strong>
-              <button type="button" className="wiki-tree__close" onClick={closeDrawer} aria-label={w.closeContents}>
+              <button ref={contentsCloseRef} type="button" className="wiki-tree__close" onClick={closeDrawer} aria-label={w.closeContents}>
                 <X size={18} />
               </button>
             </div>

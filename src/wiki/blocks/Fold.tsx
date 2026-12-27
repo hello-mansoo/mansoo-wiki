@@ -1,7 +1,7 @@
-import type { WikiNode } from "../model/wikiDomain";
-import { useBlockPage, type BlockProps } from "./block";
+import type { WikiNode } from '../model/wikiDomain';
+import { useBlockPage, type BlockProps } from './block';
 
-const WORDS = { ko: { more: "더 보기" }, en: { more: "More" } };
+const WORDS = { ko: { more: '더 보기' }, en: { more: 'More' } };
 
 /** A folded box: the first bold line is its label, the rest opens on tap (e.g. "JavaScript를 안다면"). */
 export function Fold({ node, render }: BlockProps) {
@@ -9,13 +9,13 @@ export function Fold({ node, render }: BlockProps) {
   const [first, ...rest] = node.children;
   let label = WORDS[lang].more;
   let body: WikiNode[] = node.children;
-  if (first?.kind === "markdown") {
-    const lines = first.text.replace(/^\n+/, "").split("\n");
-    const m = /^\*\*(.+?)\*\*\s*$/.exec(lines[0] ?? "");
+  if (first?.kind === 'markdown') {
+    const lines = first.text.replace(/^\n+/, '').split('\n');
+    const m = /^\*\*(.+?)\*\*\s*$/.exec(lines[0] ?? '');
     if (m) {
       label = m[1];
-      const remaining = lines.slice(1).join("\n");
-      body = remaining.trim() ? [{ kind: "markdown", text: remaining }, ...rest] : rest;
+      const remaining = lines.slice(1).join('\n');
+      body = remaining.trim() ? [{ kind: 'markdown', text: remaining }, ...rest] : rest;
     }
   }
   return (

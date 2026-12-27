@@ -1,24 +1,24 @@
-import { useState, type KeyboardEvent } from "react";
-import { useBlockPage, type BlockNode, type BlockProps } from "./block";
+import { useState, type KeyboardEvent } from 'react';
+import { useBlockPage, type BlockNode, type BlockProps } from './block';
 
 const WORDS = {
   ko: {
     steps: (n: number) => `단계 상자, ${n}단계`,
     allSteps: (n: number) => `전체 ${n}단계`,
     stepOf: (i: number, n: number) => `${i} / ${n} 단계`,
-    oneByOne: "한 단계씩",
-    showAll: "모두 펼치기",
-    prev: "이전",
-    next: "다음",
+    oneByOne: '한 단계씩',
+    showAll: '모두 펼치기',
+    prev: '이전',
+    next: '다음',
   },
   en: {
     steps: (n: number) => `Step box, ${n} steps`,
     allSteps: (n: number) => `All ${n} steps`,
     stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
-    oneByOne: "One at a time",
-    showAll: "Show all",
-    prev: "Back",
-    next: "Next",
+    oneByOne: 'One at a time',
+    showAll: 'Show all',
+    prev: 'Back',
+    next: 'Next',
   },
 };
 
@@ -26,17 +26,18 @@ const WORDS = {
 export function Steps({ node, render }: BlockProps) {
   const { lang, print } = useBlockPage();
   const w = WORDS[lang];
-  const steps = node.children.filter((c): c is BlockNode => c.kind === "block" && c.name === "step");
+  const steps = node.children.filter((c): c is BlockNode => c.kind === 'block' && c.name === 'step');
   const [index, setIndex] = useState(0);
   const [all, setAll] = useState(print);
   const last = steps.length - 1;
   const go = (next: number) => setIndex(Math.max(0, Math.min(last, next)));
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
-    if (all) return;
-    if (event.key === "ArrowRight") {
+    // A figure inside a step turns its own steps.
+    if (all || event.defaultPrevented) return;
+    if (event.key === 'ArrowRight') {
       go(index + 1);
       event.preventDefault();
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === 'ArrowLeft') {
       go(index - 1);
       event.preventDefault();
     }
@@ -64,7 +65,7 @@ export function Steps({ node, render }: BlockProps) {
         <>
           <div className="wiki-steps__dots" aria-hidden="true">
             {steps.map((_, i) => (
-              <span key={i} className={i === index ? "active" : i < index ? "done" : undefined} />
+              <span key={i} className={i === index ? 'active' : i < index ? 'done' : undefined} />
             ))}
           </div>
           <div className="wiki-steps__body" key={index}>{render(steps[index].children)}</div>

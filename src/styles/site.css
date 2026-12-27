@@ -125,6 +125,7 @@
 
 /* Blank for a moment rather than changing in front of the reader (bootScript.ts): a page that came in the other language,
    a font on its way, a hand-drawn figure that only the browser draws, the reader's own marks. */
+html[data-wait-page] body,
 html[data-wait-lang] .wiki,
 html[data-wait-font] .wiki-main,
 html[data-wait-figure] .wiki-sketch__board svg,

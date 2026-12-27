@@ -1,11 +1,11 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 /**
  * Tools that float at the top right of a screen instead of a second bar:
  * a translucent capsule in a zero-height sticky dock, so it takes no row and stays in reach while scrolling. Icons only on
  * a narrow screen; a short label (and a shortcut) beside the icon when the screen is wide.
  */
-export function FloatingToolbar({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
+export function FloatingToolbar({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={`ui-floating-dock ${className}`.trim()}>
       <div className="ui-floating-toolbar" role="toolbar" aria-label={label}>
@@ -27,7 +27,7 @@ type ToolButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   dot?: boolean;
 };
 
-export function FloatingToolbarButton({ icon, label, text, kbd, dot, className = "", title, children, ...props }: ToolButtonProps) {
+export function FloatingToolbarButton({ icon, label, text, kbd, dot, className = '', title, children, ...props }: ToolButtonProps) {
   return (
     <button type="button" className={`ui-floating-toolbar__btn ${className}`.trim()} aria-label={label} title={title ?? label} {...props}>
       {icon}

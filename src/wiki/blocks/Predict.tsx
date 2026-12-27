@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { useBlockPage, type BlockProps } from "./block";
+import { useState } from 'react';
+import { useBlockPage, type BlockProps } from './block';
 
 const WORDS = {
-  ko: { open: "다음 상태를 먼저 예측해 보고 답 보기", close: "예측 답 숨기기", answer: "예측해 볼 답" },
-  en: { open: "Predict the next state, then show the answer", close: "Hide the answer", answer: "Answer to predict" },
+  ko: { open: '다음 상태를 먼저 예측해 보고 답 보기', close: '예측 답 숨기기', answer: '예측해 볼 답' },
+  en: { open: 'Predict the next state, then show the answer', close: 'Hide the answer', answer: 'Answer to predict' },
 };
 
 /** Inside a step: asks for the next state before it shows it. */

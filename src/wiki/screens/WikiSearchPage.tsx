@@ -28,7 +28,7 @@ function SearchHead({ q }: { q: string }) {
 export function WikiSearchPage() {
   const w = useWikiWords();
   const q = searchWordsAt(useSearchParams().get('s'));
-  const found = useSearch(q, 0);
+  const found = useSearch(q);
   return (
     <Column>
       <SearchHead q={q} />

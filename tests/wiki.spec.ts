@@ -1,4 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { READING_FONTS } from '../src/lib/readingFonts.ts';
 import { widthOf } from '../src/wiki/sketch/helpers.ts';
 
@@ -22,6 +25,7 @@ const test = base.extend<{ outside: string[] }>({
 });
 
 const stored = (page: Page, name: string) => page.evaluate((key) => JSON.parse(localStorage.getItem(`mansoo-wiki.${key}`) ?? 'null'), name);
+const topicCount = JSON.parse(readFileSync('content/catalog.json', 'utf8')).categories.flatMap((c: { topics: unknown[] }) => c.topics).length;
 /** Opens the search dialog with the / key and returns its text box. */
 async function openSearch(page: Page) {
   const words = page.locator('dialog input, [role=dialog] input').first();
@@ -58,7 +62,7 @@ for (const font of Object.keys(READING_FONTS))
 test('home shows the cover and every topic, and a topic opens a page @phone @safari', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Mansoo Wiki' })).toBeVisible();
-  await expect(page.locator('.wiki-topic-card')).toHaveCount(13);
+  await expect(page.locator('.wiki-topic-card')).toHaveCount(topicCount);
   await noSideScroll(page);
   await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
   await expect(page).toHaveURL('/algorithms');
@@ -94,6 +98,42 @@ test('"이해했어요", its comment and the note stay in this browser only @pho
   await page.goto('/algorithms/bfs');
   await page.locator('.wiki-bar__status button').click();
   await expect(page.locator('.wiki-bar__read')).not.toHaveClass(/has/);
+});
+
+test('what is typed in a note survives a search over it and a closed sheet @phone', async ({ page }) => {
+  await page.goto('/algorithms/bfs');
+  const open = page.locator('.wiki-bar').getByRole('button', { name: '메모' });
+  const note = page.getByRole('dialog', { name: '메모' }).getByRole('textbox');
+  await open.click();
+  await note.fill('아직 저장하지 않은 글');
+  await page.keyboard.press('Control+k');
+  const words = page.locator('dialog.wiki-search input');
+  await words.fill('큐');
+  await expect(page.locator('.wiki-results a').first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.wiki-results a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(words).toHaveCount(0);
+  await expect(note).toHaveValue('아직 저장하지 않은 글');
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveCount(0);
+  await open.click();
+  await expect(note).toHaveValue('아직 저장하지 않은 글');
+});
+
+test('the contents drawer of a phone has the keyboard until it closes @phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'a wide page shows the contents beside the text');
+  await page.goto('/algorithms/bfs');
+  const open = page.locator('.wiki-bar__toc');
+  await open.click();
+  const contents = page.getByRole('dialog', { name: 'Wiki 목차' });
+  await expect(contents.locator('.wiki-tree__close')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  expect(await contents.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(contents).toHaveCount(0);
+  await expect(open).toBeFocused();
 });
 
 test('a mark made in one tab shows in another', async ({ context, page }) => {
@@ -239,6 +279,13 @@ const places = (page: Page) =>
       .filter(([, box]) => box.width && box.height)
       .map(([el, box]) => `${el.tagName} ${[box.x, box.y, box.width, box.height].map(Math.round).join(' ')}`),
   );
+/** Opens a page in its reading font. On a slow computer the font may come late, and then that page keeps the usual one (tested below). */
+const openInItsFont = (page: Page, url: string) =>
+  expect(async () => {
+    await page.goto(url);
+    await expect(page.locator('html')).not.toHaveAttribute('data-wait-font');
+    expect(await page.locator('html').getAttribute('data-font-late')).toBeNull();
+  }).toPass();
 const JOURNAL = { pages: { 'algorithms/bfs': { marks: [{ id: '1', at: '2026-01-01T00:00:00Z', hash: 'x', comment: '' }], note: { body: 'n', updatedAt: '2026-01-01T00:00:00Z' } } } };
 const READERS = {
   'a first visit': { locale: 'ko-KR', keep: {} },
@@ -259,16 +306,39 @@ for (const [who, { locale, keep }] of Object.entries(READERS))
     const [first, whole] = [await context.newPage(), await context.newPage()];
     await first.route(/\/_next\/static\/.*\.js/, (route) => route.abort()); // the page before React has done anything
     for (const path of ['/', '/algorithms', '/algorithms/bfs', '/cs/process-thread']) {
-      for (const page of [first, whole]) {
-        await page.goto(baseURL + path);
-        await expect(page.locator('html')).not.toHaveAttribute('data-wait-font');
-      }
+      for (const page of [first, whole]) await openInItsFont(page, baseURL + path);
       await expect(whole.locator('html')).not.toHaveAttribute('data-wait-mine');
       expect(await places(first), path).toEqual(await places(whole));
       expect(await whole.evaluate(() => (window as unknown as { moved: string[] }).moved), path).toEqual([]);
     }
     await context.close();
   });
+
+// A page is painted while it is still coming in. Cut between the picture and the word of a button, one would push the other.
+test('a page that comes in two pieces is shown when it is whole @phone', async ({ page, baseURL }) => {
+  const slow = createServer(async (request, response) => {
+    const answer = await fetch(baseURL + request.url!, { headers: { 'accept-language': 'ko-KR' } });
+    const body = Buffer.from(await answer.arrayBuffer());
+    response.writeHead(answer.status, { 'content-type': answer.headers.get('content-type') ?? '' });
+    const cut = body.indexOf('<span>메모</span>');
+    if (request.url === '/cs/process-thread') {
+      response.write(body.subarray(0, cut));
+      await new Promise((done) => setTimeout(done, 600));
+      response.end(body.subarray(cut));
+    } else response.end(body);
+  });
+  await new Promise<void>((done) => slow.listen(0, done));
+  await page.addInitScript(() => {
+    const moved: string[] = [];
+    Object.assign(window, { moved });
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => moved.push(JSON.stringify(e)))).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(`http://localhost:${(slow.address() as AddressInfo).port}/cs/process-thread`);
+  await expect(page.locator('.wiki-bar').getByText('메모')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
+  slow.closeAllConnections();
+  slow.close();
+});
 
 test('a page comes in the language of the cookie, else of the browser, and an English file has no address of its own', async ({ request }) => {
   const title = async (path: string, headers: Record<string, string>) => (await (await request.get(path, { headers })).text()).match(/<title>([^<]*)/)?.[1];
@@ -285,7 +355,7 @@ test('a reading font that comes late is used from the next page on, so no line b
   await page.addInitScript(() => localStorage.setItem('mansoo-wiki.view', JSON.stringify({ lang: 'ko', font: 'serif', figure: 'lecture' })));
   const font = () => page.locator('.wiki-main').evaluate((el) => getComputedStyle(el).fontFamily);
   let hold = true;
-  await page.route('**/fonts/nanum-myeongjo/font.css', async (route) => {
+  await page.route('**/fonts/nanum-myeongjo-*/font.css', async (route) => {
     while (hold) await new Promise((done) => setTimeout(done, 50));
     await route.continue();
   });

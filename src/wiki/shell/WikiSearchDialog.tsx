@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { Dialog } from '@/ui/Dialog';
 import { SearchResults, useSearch } from '../parts/SearchResults';
 import { useWikiNavigate } from '../parts/WikiLink';
 import { searchAddress } from '../reader/searchAddress';
@@ -8,23 +9,10 @@ import { useWikiWords } from '../reader/wikiWords';
 export function WikiSearchDialog({ onClose }: { onClose: () => void }) {
   const w = useWikiWords();
   const navigate = useWikiNavigate();
-  const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState('');
-  const found = useSearch(q, 180);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
+  const found = useSearch(q, { wait: 180, typing: true });
   return (
-    <dialog
-      ref={ref}
-      className="wiki-search"
-      aria-label={w.searchDialog}
-      onClose={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <Dialog className="wiki-search" aria-label={w.searchDialog} onClose={onClose}>
       <form
         className="wiki-search__bar"
         onSubmit={(e) => {
@@ -53,6 +41,6 @@ export function WikiSearchDialog({ onClose }: { onClose: () => void }) {
           <p className="wiki-muted">{w.noResults}</p>
         )}
       </div>
-    </dialog>
+    </Dialog>
   );
 }

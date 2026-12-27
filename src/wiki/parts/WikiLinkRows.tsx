@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
-import { WikiLink } from "./WikiLink";
-import { WIKI_CROSS_WORDS, wikiCrossGroups, type WikiCrossGroup, type WikiStoredLink } from "../model/wikiConnections";
-import { WIKI_WORDS } from "../reader/wikiWords";
+import { useState, type ReactNode } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { WikiLink } from './WikiLink';
+import { WIKI_CROSS_WORDS, wikiCrossGroups, type WikiCrossGroup } from '../model/wikiConnections';
+import type { WikiTopicLink } from '../model/wikiTypes';
+import { WIKI_WORDS } from '../reader/wikiWords';
+import type { WikiLang } from '../reader/wikiView';
 
 /** One link as a row you tap: the page's title, its topic when that differs, why to go there, and where it ties in. */
 export function WikiLinkRow({ href, title, tag, reason, sub }: { href: string; title: string; tag?: string | null; reason?: string; sub?: ReactNode }) {
@@ -25,7 +27,7 @@ export function WikiLinkRow({ href, title, tag, reason, sub }: { href: string; t
 
 const FIRST_ROWS = 5;
 
-function CrossGroup({ group, lang, topicTitle }: { group: WikiCrossGroup; lang: "ko" | "en"; topicTitle: (slug: string) => string }) {
+function CrossGroup({ group, lang, topicTitle }: { group: WikiCrossGroup; lang: WikiLang; topicTitle: (slug: string) => string }) {
   const [all, setAll] = useState(false);
   const words = WIKI_CROSS_WORDS[lang][group.relation];
   const w = WIKI_WORDS[lang].cross;
@@ -64,7 +66,7 @@ function CrossGroup({ group, lang, topicTitle }: { group: WikiCrossGroup; lang: 
 }
 
 /** A topic's links to other topics, grouped by what each page is to this topic. */
-export function WikiCrossTopic({ topic, links, lang, topicTitle }: { topic: string; links: WikiStoredLink[]; lang: "ko" | "en"; topicTitle: (slug: string) => string }) {
+export function WikiCrossTopic({ topic, links, lang, topicTitle }: { topic: string; links: WikiTopicLink[]; lang: WikiLang; topicTitle: (slug: string) => string }) {
   const groups = wikiCrossGroups(topic, links);
   const w = WIKI_WORDS[lang].cross;
   if (!groups.length) return null;

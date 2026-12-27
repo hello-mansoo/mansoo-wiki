@@ -21,7 +21,8 @@ it('every screen with an address of its own also opens offline', () => {
   expect(Object.keys(FIXED_SCREENS).sort()).toEqual(addresses.sort());
 });
 
-it('a screen in en/ asks for English', () => {
+it('a screen or a layout in en/ asks for English', () => {
   for (const [folder, other] of [['(ko)', 'en'], ['en', 'ko']])
     for (const name of pages(folder)) expect(readFileSync(`src/app/${folder}/${name}`, 'utf8'), `${folder}/${name}`).not.toMatch(new RegExp(`Screen\\('${other}'\\)`));
+  for (const [folder, lang] of [['(ko)', 'ko'], ['en', 'en']]) expect(readFileSync(`src/app/${folder}/layout.tsx`, 'utf8').match(/\('(\w+)'\)/g)).toEqual([`('${lang}')`, `('${lang}')`]);
 });

@@ -19,12 +19,12 @@ flowchart LR
   branch["Branch<br/>from main"] --> change["Change<br/>+ test"] --> verify["npm run<br/>verify"] --> pr["Pull<br/>request"] --> review["Review<br/>and merge"]
 ```
 
-- Do not push to `main` directly.
+- `main` takes pull requests only. GitHub runs `verify` and the browser tests on each one, also from a fork.
 - **Changed a screen?** Run `npm run test:e2e` as well.
 - **One pull request, one purpose.** Say what changes for the reader and how you checked it. Add before and after pictures for visual changes.
 - **Commit messages** say what is different now, in plain words: `Keep the outline open on tablets`.
 - **Fixing a bug?** Add a test that fails without the fix.
-- **Licence.** Code you contribute is under the [MIT License](LICENSE). Text you contribute to a document may be edited and published as part of this wiki.
+- **Licence.** Code you contribute is under the [MIT License](LICENSE); the documents and the alpaca [are not](LICENSE-CONTENT.md). Text you contribute to a document may be edited and published as part of this wiki.
 
 ## Changing a document
 
@@ -50,7 +50,7 @@ Read [layers](docs/ARCHITECTURE.md#layers) and [how it grows](docs/ARCHITECTURE.
 npm run content:pull
 ```
 
-This reads the private wiki without changing it. It needs two files that git ignores:
+This reads the private wiki without changing it. It needs two files that git ignores, both filled in:
 
 | File | Holds | Start from |
 |---|---|---|
@@ -68,4 +68,18 @@ The pull refuses to run without either file, and writes nothing if a private wor
 | in both places, on different lines | Joins the two, and lists it |
 | in both places, on the same lines | Writes nothing and says which file. Carry the change to the source, then name the file: `npm run content:pull -- pages/<topic>/<page>.md` |
 
-**Review with extra care:** `public/sw.js`, `src/lib/storageKeys.ts`, `src/lib/bootScript.ts`, the headers in `next.config.ts`, and anything that adds an outside request.
+**Review with extra care**
+
+- What stays with readers: `public/sw.js`, `src/lib/storageKeys.ts`, `src/lib/bootScript.ts`.
+- What protects them: the headers in `next.config.ts`, and anything that adds an outside request.
+- What checks everything else: `package.json`, `vercel.json`, `.github/`, `eslint.config.mjs`, deleted or loosened tests, changed snapshots, new packages.
+- From a fork: read the change before you allow its Vercel preview, because the build runs its code.
+
+**Make a release**
+
+The site goes live with each merge; a release only marks a point worth naming. Versions mean: *major*, readers' saved data or the way to write a page changes; *minor*, something new to use or a new topic; *patch*, fixes.
+
+1. On a branch: `npm version <major|minor|patch> --no-git-tag-version`. Merge it.
+2. On `main`, once it is live: `gh release create v<version> --target main --title "v<version>" --notes-file <file>`. Say what is new for a reader first, then for a contributor.
+
+**Undo a bad deployment:** in Vercel, promote the last good deployment. Then revert the merge in a pull request, or the next merge brings the fault back.

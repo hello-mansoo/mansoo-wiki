@@ -1,21 +1,23 @@
 // What every picture is made of, whichever kind or algorithm drew it.
 
-export type WikiLang = "ko" | "en";
+export type WikiLang = 'ko' | 'en';
+/** How a figure is drawn: "lecture" is a clean textbook figure, "hand" a hand-drawn whiteboard. */
+export type WikiFigure = 'lecture' | 'hand';
 /** "board" is the colour behind the picture. Only words.ts uses it; an author picks one of TONES. */
-export type SketchTone = "ink" | "blue" | "red" | "yellow" | "gray" | "done" | "mute" | "board";
-export const TONES: readonly SketchTone[] = ["ink", "blue", "red", "yellow", "gray", "done", "mute"];
+export type SketchTone = 'ink' | 'blue' | 'red' | 'yellow' | 'gray' | 'done' | 'mute' | 'board';
+export const TONES: readonly SketchTone[] = ['ink', 'blue', 'red', 'yellow', 'gray', 'done', 'mute'];
 
 /**
  * One drawn thing. `id` keeps it the same thing across steps; a new id (or a new look) is drawn in with a pen stroke.
  * words.ts sets a word's `halo`: a line that runs behind it is broken around it.
  */
 export type SketchEl =
-  | { id: string; type: "circle"; x: number; y: number; d: number; tone: SketchTone; fill?: "hachure" | "solid"; stroke?: boolean; width?: number; layer?: Layer; order?: number }
-  | { id: string; type: "ellipse"; x: number; y: number; w: number; h: number; tone: SketchTone; width?: number; layer?: Layer; order?: number }
-  | { id: string; type: "rect"; x: number; y: number; w: number; h: number; tone: SketchTone; fill?: "hachure" | "solid"; stroke?: boolean; width?: number; layer?: Layer; order?: number }
-  | { id: string; type: "line"; x: number; y: number; x2: number; y2: number; tone: SketchTone; arrow?: boolean; width?: number; layer?: Layer; order?: number }
-  | { id: string; type: "text"; x: number; y: number; text: string; size: number; tone: SketchTone; anchor?: "start" | "middle" | "end"; halo?: boolean; layer?: Layer; order?: number };
-type Layer = "under" | "mid" | "top";
+  | { id: string; type: 'circle'; x: number; y: number; d: number; tone: SketchTone; fill?: 'hachure' | 'solid'; stroke?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: 'ellipse'; x: number; y: number; w: number; h: number; tone: SketchTone; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: 'rect'; x: number; y: number; w: number; h: number; tone: SketchTone; fill?: 'hachure' | 'solid'; stroke?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: 'line'; x: number; y: number; x2: number; y2: number; tone: SketchTone; arrow?: boolean; width?: number; layer?: Layer; order?: number }
+  | { id: string; type: 'text'; x: number; y: number; text: string; size: number; tone: SketchTone; anchor?: 'start' | 'middle' | 'end'; halo?: boolean; layer?: Layer; order?: number };
+type Layer = 'under' | 'mid' | 'top';
 
 export type SketchGuess = { ask: string; choices: string[]; answer: string[]; multi: boolean };
 /** `note` may use **bold** (red) and ==mark== (highlighter). */
@@ -43,8 +45,8 @@ export interface SketchKind<Spec> {
 export class WikiSketchError extends Error {
   readonly problems: string[];
   constructor(problems: string[]) {
-    super(problems.join("; "));
+    super(problems.join('; '));
     this.problems = problems;
-    this.name = "WikiSketchError";
+    this.name = 'WikiSketchError';
   }
 }

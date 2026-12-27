@@ -1,5 +1,5 @@
-import { ChevronRight, Minus, Plus } from "lucide-react";
-import type { ReactNode } from "react";
+import { ChevronRight, Minus, Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 /**
  * Settings laid out like a settings app: a titled section, a white card
@@ -22,23 +22,12 @@ export function SettingsGroup({ children }: { children: ReactNode }) {
   return <div className="ui-settings__group">{children}</div>;
 }
 
-/**
- * One setting. `labelFor` names the control's id so the name labels it (screen readers, `getByLabel`); `stack` puts the
- * control under the name on a phone, `stack="always"` everywhere (a text box, a long list).
- */
-export function SettingsRow({ label, children, stack = false, hint, labelFor }: { label: ReactNode; children: ReactNode; stack?: boolean | "always"; hint?: ReactNode; labelFor?: string }) {
-  const stackClass = stack === "always" ? " ui-settings__row--block" : stack ? " ui-settings__row--stack" : "";
+/** One setting. `stack` puts the control under the name on a phone. */
+export function SettingsRow({ label, children, stack = false }: { label: string; children: ReactNode; stack?: boolean }) {
   return (
-    <div className={`ui-settings__row${stackClass}`}>
+    <div className={`ui-settings__row${stack ? ' ui-settings__row--stack' : ''}`}>
       <span className="ui-settings__name">
-        {labelFor ? (
-          <label className="ui-settings__label" htmlFor={labelFor}>
-            {label}
-          </label>
-        ) : (
-          <span className="ui-settings__label">{label}</span>
-        )}
-        {hint ? <small>{hint}</small> : null}
+        <span className="ui-settings__label">{label}</span>
       </span>
       <div className="ui-settings__control">{children}</div>
     </div>
@@ -100,7 +89,7 @@ export function ChoicePills<T extends string>({ name, label, options, value, onP
   return (
     <div className="ui-pills" role="radiogroup" aria-label={label}>
       {options.map((o) => (
-        <label key={o.value} className={o.value === value ? "active" : undefined} title={o.hint}>
+        <label key={o.value} className={o.value === value ? 'active' : undefined} title={o.hint}>
           <input type="radio" name={name} checked={o.value === value} onChange={() => onPick(o.value)} />
           {o.preview ? <span className="ui-pills__preview" aria-hidden="true">{o.preview}</span> : null}
           <span className="ui-pills__label">{o.label}</span>

@@ -16,7 +16,7 @@ export default defineConfig({
     command: 'npm run build && npx next start -p 4320',
     env: { NEXT_PUBLIC_GA_ID: 'G-TEST000000', NEXT_PUBLIC_JENNIFER_FRONT_ID: '0123abcd', NEXT_DIST_DIR: '.next-e2e', PORT: '4320' },
     url: 'http://localhost:4320',
-    timeout: 120_000,
+    timeout: 300_000,
     reuseExistingServer: !process.env.CI,
   },
 });

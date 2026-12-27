@@ -5,20 +5,21 @@ import ts from 'eslint-config-next/typescript';
 /**
  * The layers, lowest first: which folders of src/ each folder may use. Dependencies point one way, so a new thing is put on
  * top of what is there and nothing below has to know about it. A lower folder that needs something from a higher one takes
- * it as an argument instead (see `words` in src/ui). The picture is in docs/ARCHITECTURE.md#layers.
+ * it as an argument instead (see `words` in src/ui). Apart from `lib`, which is for everyone, the list holds only
+ * what is really used (src/imports.test.ts). The picture is in docs/ARCHITECTURE.md#layers.
  */
 export const MAY_USE = {
   lib: [],
-  alpaca: [],
+  alpaca: ['lib'],
   offline: ['lib'],
   analytics: ['lib'],
   ui: ['lib'],
   'wiki/sketch': [],
   'wiki/model': ['wiki/sketch'],
   'wiki/reader': ['lib', 'offline', 'generated', 'wiki/sketch', 'wiki/model'],
-  'wiki/figure': ['wiki/sketch'],
-  'wiki/blocks': ['ui', 'wiki/model', 'wiki/reader', 'wiki/figure'],
-  'wiki/parts': ['lib', 'ui', 'alpaca', 'wiki/sketch', 'wiki/model', 'wiki/reader', 'wiki/figure', 'wiki/blocks'],
+  'wiki/figure': ['lib', 'wiki/sketch'],
+  'wiki/blocks': ['lib', 'wiki/model', 'wiki/reader', 'wiki/figure'],
+  'wiki/parts': ['lib', 'ui', 'wiki/model', 'wiki/reader', 'wiki/blocks'],
   'wiki/shell': ['lib', 'ui', 'alpaca', 'offline', 'wiki/model', 'wiki/reader', 'wiki/parts'],
   'wiki/screens': ['lib', 'ui', 'alpaca', 'wiki/model', 'wiki/reader', 'wiki/parts', 'wiki/shell'],
   app: ['lib', 'analytics', 'wiki/model', 'wiki/reader', 'wiki/shell', 'wiki/screens'],
@@ -45,6 +46,8 @@ const imports = (folder, ...extra) => {
 const PURE = { regex: '^(?!\\.)', message: 'This file runs in the content build, the server and the browser: no packages, no React, no Node APIs, only relative imports.' };
 
 const config = [
+  // One way to write a text everywhere, and the usual one in JSX. `npx eslint . --fix` puts it right.
+  { rules: { quotes: ['error', 'single', { avoidEscape: true, allowTemplateLiterals: true }], 'jsx-quotes': ['error', 'prefer-double'] } },
   { ignores: ['.next*/**', 'node_modules/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**', 'src/generated/**', 'public/**'] },
   ...next,
   ...ts,

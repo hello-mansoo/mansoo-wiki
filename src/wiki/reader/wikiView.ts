@@ -3,11 +3,10 @@ import { createContext, useContext, useMemo } from 'react';
 import { createLocalStore, useHydrated } from '@/lib/localStore';
 import { isReadingFont, type ReadingFont } from '@/lib/readingFonts';
 import { KEYS, LANG_COOKIE } from '@/lib/storageKeys';
-import type { WikiLang } from '../sketch';
+import type { WikiFigure, WikiLang } from '../sketch';
 
-export type { WikiLang };
+export type { WikiFigure, WikiLang };
 export type WikiFont = ReadingFont;
-export type WikiFigure = 'lecture' | 'hand';
 export type WikiViewPrefs = { lang: WikiLang | null; font: WikiFont; figure: WikiFigure };
 export type WikiView = WikiViewPrefs & { pageLang: WikiLang };
 

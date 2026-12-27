@@ -1,7 +1,7 @@
-import { useRef, useState, useSyncExternalStore } from "react";
-import { Popover } from "./Popover";
-import { Stepper } from "./Settings";
-import { getUiScaleState, setUiScale, stepUiScale, subscribeUiScale } from "./uiScale";
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { Popover } from './Popover';
+import { Stepper } from './Settings';
+import { getUiScaleState, setUiScale, stepUiScale, subscribeUiScale } from './uiScale';
 
 const first = getUiScaleState();
 export function useUiScale() {
@@ -49,7 +49,7 @@ export function UiScaleControl({ words }: { words: UiScaleWords }) {
           />
           <div className="ui-scale-panel__steps" aria-hidden="true">
             {steps.map((step) => (
-              <span key={step} className={step === scale ? "active" : undefined}>
+              <span key={step} className={step === scale ? 'active' : undefined}>
                 {Math.round(step * 100)}
               </span>
             ))}
