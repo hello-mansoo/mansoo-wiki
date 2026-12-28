@@ -9,6 +9,7 @@
 3. **네트워크**: [계층 모델](/wiki/cs/network-layers) → [IP 주소·포트·CIDR](/wiki/cs/ip-port-cidr) → [TCP와 UDP](/wiki/cs/tcp-udp) → [TCP 3-way handshake](/wiki/cs/tcp-handshake) → [HTTP 요청과 상태 코드](/wiki/cs/http) → [HTTPS와 TLS](/wiki/cs/https-tls) → [DNS 조회](/wiki/cs/dns) → [주소창에 URL을 치면 일어나는 일](/wiki/cs/url-to-page) → [보안 그룹과 바뀌는 IP](/wiki/cs/security-group-ip).
 4. **보안·웹**: [해시·암호화·인코딩](/wiki/cs/hash-encrypt-encode) → [공개키 암호와 전자서명](/wiki/cs/public-key-signature) → [인증과 인가](/wiki/cs/authn-authz) → [쿠키·세션·브라우저 저장소](/wiki/cs/cookie-session-storage) → [XSS·CSRF와 같은 출처 정책](/wiki/cs/web-attacks-xss-csrf) → [캐시와 CDN](/wiki/cs/cache-cdn).
 5. **로그인·결제 만들기**: [액세스 토큰과 리프레시 토큰](/wiki/cs/access-refresh-token) → [JWT](/wiki/cs/jwt) → [OAuth 2.0과 OpenID Connect](/wiki/cs/oauth-oidc) → [로그인은 실제로 어떻게 만들까](/wiki/cs/login-flow) → [멱등성·재시도·웹훅](/wiki/cs/idempotency-webhook) → [결제는 실제로 어떻게 만들까](/wiki/cs/payment-flow).
+6. **캐싱**: [캐싱, 어디에 둘까](/wiki/cs/caching-where) → [캐시는 언제까지 유효할까](/wiki/cs/cache-lifetime) → [캐시와 일관성](/wiki/data-db/cache-consistency). 서버 메모리, Redis, 디스크 중 어디에 두고 언제 버릴지를 정하는 법이에요.
 
 **무엇부터 읽을까요?** 처음부터 차근차근 볼 거라면 1부터 읽어요. 로그인·결제가 목표라면 1과 2는 미뤄 두고 **네트워크의 [계층 모델](/wiki/cs/network-layers)부터** 3 → 4 → 5를 화살표 순서대로 읽어요. 앞 문서가 뒤 문서의 바탕이라, 5로 바로 가면 4의 인증과 인가, 쿠키와 세션, 웹 공격 이야기가 빠져서 막혀요. CIDR 주소 묶음과 해시에는 비트 이야기가 나오니 2진수와 2의 보수만은 먼저 훑어 두면 편해요. 결제 앞의 멱등성 문서는 [트랜잭션과 ACID](/wiki/data-db/transactions-acid)도 깔고 있어요.
 

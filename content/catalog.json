@@ -374,6 +374,15 @@
               ]
             },
             {
+              "slug": "caching",
+              "title": "캐싱",
+              "titleEn": "Caching",
+              "pages": [
+                "caching-where",
+                "cache-lifetime"
+              ]
+            },
+            {
               "slug": "server-patterns",
               "title": "서버 구조와 연결",
               "titleEn": "How Services Connect",
@@ -703,6 +712,14 @@
               "pages": [
                 "rights-offering",
                 "bonus-issue"
+              ]
+            },
+            {
+              "slug": "company-trust",
+              "title": "회사를 믿을 수 있을까",
+              "titleEn": "Can you trust the company?",
+              "pages": [
+                "embezzlement-breach-of-trust"
               ]
             },
             {
