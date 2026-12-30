@@ -1109,6 +1109,16 @@
               ]
             },
             {
+              "slug": "my-story",
+              "title": "학교, 병역, 직장 이야기",
+              "titleEn": "School, Service, and Work",
+              "pages": [
+                "school-years",
+                "military-service",
+                "joining-and-leaving"
+              ]
+            },
+            {
               "slug": "email",
               "title": "이메일 쓸 때",
               "titleEn": "Writing Emails",

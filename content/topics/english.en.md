@@ -14,10 +14,11 @@ Every page has the same parts. **Words and sounds** gives you the words you need
 6. **Eating and drinking**: [Ordering coffee](/wiki/english/coffee-order) → [Ordering at a restaurant](/wiki/english/ordering) → [Getting the server, then the check](/wiki/english/calling-the-server).
 7. **When you are sick**: [Describing symptoms](/wiki/english/describing-symptoms) → [At the doctor's and the pharmacy](/wiki/english/at-the-doctor).
 8. **Catching up and caring**: [Catching up](/wiki/english/catching-up) → [Small talk](/wiki/english/small-talk) → [Showing empathy](/wiki/english/showing-empathy) → [Cheering someone on](/wiki/english/encouraging) → [Thanks, sorry, excuse me](/wiki/english/thanks-and-sorry).
-9. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
-10. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
-11. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
-12. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
+9. **School, service, and work**: [Talking about college](/wiki/english/school-years) → [Explaining Korean military service](/wiki/english/military-service) → [Joining, changing, and leaving jobs](/wiki/english/joining-and-leaving). Start here if you need to introduce yourself.
+10. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
+11. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
+12. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
+13. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
 
 ## How to study
 
