@@ -19,7 +19,7 @@ flowchart LR
   branch["Branch<br/>from main"] --> change["Change<br/>+ test"] --> verify["npm run<br/>verify"] --> pr["Pull<br/>request"] --> review["Review<br/>and merge"]
 ```
 
-- `main` takes pull requests only. GitHub runs `verify` and the browser tests on each one, also from a fork.
+- `main` takes pull requests only. GitHub runs `verify` on each one, also from a fork, and the browser tests on each one that changes more than documents (`content/`, `docs/`, the `.md` files beside this one).
 - **Changed a screen?** Run `npm run test:e2e` as well.
 - **One pull request, one purpose.** Say what changes for the reader and how you checked it. Add before and after pictures for visual changes.
 - **Commit messages** say what is different now, in plain words: `Keep the outline open on tablets`.

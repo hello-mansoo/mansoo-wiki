@@ -19,7 +19,7 @@ npm run dev            # http://localhost:3000
 npm run content:build  # checks every page; lists all problems at once
 npm test               # content build and unit tests, a few seconds
 npm run verify         # what a deployment must pass, about a minute
-npm run test:e2e       # real browsers; run it when a screen changes. A pull request must pass both
+npm run test:e2e       # real browsers; run it when a screen changes. A pull request with code must pass both
 ```
 
 ## Rules that must hold
