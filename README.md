@@ -53,7 +53,7 @@ flowchart LR
 | **Mark "I get it"** | Leave a line each time; the page tells you if it changed since |
 | **Search** | Titles and full text, in both languages |
 | **Read your way** | Three fonts, two figure styles, text size, Korean or English |
-| **Take it with you** | Save topics for offline reading, or download any page as an A4 PDF |
+| **Take it with you** | Save everything, a topic or a single page for offline reading, or download any page as an A4 PDF |
 
 ## How it works
 

@@ -1,13 +1,20 @@
 // What a saved copy needs to catch up with the site. Pure: both sides are lists of content hashes.
 export type OfflineManifest = { topics: Record<string, { view: string; bytes: number; pages: Record<string, [hash: string, bytes: number]> }> };
-export type OfflineMeta = {
-  savedAt: string | null;
-  /** null = every topic; otherwise only these are kept. */
+/** What the reader keeps. A topic kept whole gets its new pages too. */
+export type OfflineChoice = {
+  /** Topics kept whole. null = every topic, also those the site gets later. */
   topics: string[] | null;
+  /** Pages that differ from their topic, by `topic/slug`: true = kept on its own, false = left out. */
+  except: Record<string, boolean>;
+};
+export type OfflineMeta = OfflineChoice & {
+  savedAt: string | null;
   auto: boolean;
   /** Hash of each saved topic view and page. */
   have: { topics: Record<string, string>; pages: Record<string, string> };
 };
+/** What a download or a removal is about: null = everything, `topic`, or one page as `topic/slug`. */
+export type OfflineScope = string | null;
 export type OfflinePlan = {
   newPages: number;
   changedPages: number;
@@ -15,43 +22,61 @@ export type OfflinePlan = {
   bytes: number;
   /** Topics with something to fetch, and the page slugs each needs. */
   fetch: Array<{ topic: string; pages: string[]; whole: boolean }>;
-  /** Saved topics and pages to drop: gone from the site, or in a topic no longer kept. */
+  /** Saved topics and pages to drop: gone from the site, or no longer kept. */
   dropTopics: string[];
   dropPages: string[];
 };
 
-export const EMPTY_META: OfflineMeta = { savedAt: null, topics: null, auto: true, have: { topics: {}, pages: {} } };
+export const EVERYTHING: OfflineChoice = { topics: null, except: {} };
+export const EMPTY_META: OfflineMeta = { ...EVERYTHING, savedAt: null, auto: true, have: { topics: {}, pages: {} } };
 
-export function offlinePlan(manifest: OfflineManifest, meta: OfflineMeta): OfflinePlan {
+const topicOf = (id: string) => id.split('/')[0];
+const covers = (scope: OfflineScope, id: string) => scope === null || scope === id || scope === topicOf(id);
+export const isKept = (choice: OfflineChoice, id: string) => choice.except[id] ?? (!choice.topics || choice.topics.includes(topicOf(id)));
+
+/**
+ * The choice after the reader keeps or removes something. `site` lists the page ids of every topic.
+ * A topic with all its pages counts as kept whole and one with none as not kept, however the reader got there.
+ */
+export function chooseOffline(meta: OfflineMeta, site: Record<string, string[]>, scope: OfflineScope, keep: boolean): OfflineChoice {
+  // "Everything" is where a reader starts. The first single page they ask for means that page and no more.
+  const before: OfflineChoice = keep && !Object.keys(meta.have.pages).length ? { topics: [], except: {} } : meta;
+  const topics: string[] = [];
+  const except: Record<string, boolean> = {};
+  for (const [topic, ids] of Object.entries(site)) {
+    const kept = new Set(ids.filter((id) => (covers(scope, id) ? keep : isKept(before, id))));
+    const whole = kept.size === ids.length || (kept.size > 0 && (!before.topics || before.topics.includes(topic)));
+    if (whole) topics.push(topic);
+    for (const id of ids) if (kept.has(id) !== whole) except[id] = !whole;
+  }
+  return { topics: topics.length === Object.keys(site).length ? null : topics, except };
+}
+
+export function offlinePlan(manifest: OfflineManifest, meta: OfflineMeta, scope: OfflineScope = null): OfflinePlan {
   const plan: OfflinePlan = { newPages: 0, changedPages: 0, removedPages: 0, bytes: 0, fetch: [], dropTopics: [], dropPages: [] };
-  const wanted = new Set<string>();
+  const keptTopics = new Set<string>();
   for (const [topic, entry] of Object.entries(manifest.topics)) {
-    if (meta.topics && !meta.topics.includes(topic)) continue;
-    const pages: string[] = [];
-    let bytes = 0;
-    for (const [slug, [hash, size]] of Object.entries(entry.pages)) {
-      const id = `${topic}/${slug}`;
-      wanted.add(id);
-      const have = meta.have.pages[id];
-      if (have === hash) continue;
-      if (have) plan.changedPages += 1;
-      else plan.newPages += 1;
-      pages.push(slug);
-      bytes += size;
-    }
-    if (!pages.length && meta.have.topics[topic] === entry.view) continue;
+    const kept = Object.keys(entry.pages).filter((slug) => isKept(meta, `${topic}/${slug}`));
+    if (kept.length) keptTopics.add(topic);
+    const mine = kept.filter((slug) => covers(scope, `${topic}/${slug}`));
+    const pages = mine.filter((slug) => meta.have.pages[`${topic}/${slug}`] !== entry.pages[slug][0]);
+    if (!mine.length || (!pages.length && meta.have.topics[topic] === entry.view)) continue;
+    const changed = pages.filter((slug) => meta.have.pages[`${topic}/${slug}`]).length;
+    plan.changedPages += changed;
+    plan.newPages += pages.length - changed;
     // One request for the whole topic when most of it is needed; page by page for a few changes.
     const whole = pages.length > 12 && pages.length > Object.keys(entry.pages).length / 2;
-    plan.bytes += whole ? entry.bytes : bytes;
+    plan.bytes += whole ? entry.bytes : pages.reduce((sum, slug) => sum + entry.pages[slug][1], 0);
     plan.fetch.push({ topic, pages, whole });
   }
-  for (const id of Object.keys(meta.have.pages))
-    if (!wanted.has(id)) {
-      plan.dropPages.push(id);
-      const [topic, slug] = id.split('/');
-      if (!manifest.topics[topic]?.pages[slug]) plan.removedPages += 1;
-    }
-  for (const topic of Object.keys(meta.have.topics)) if (!manifest.topics[topic] || (meta.topics && !meta.topics.includes(topic))) plan.dropTopics.push(topic);
+  for (const id of Object.keys(meta.have.pages).filter((id) => covers(scope, id))) {
+    const [topic, slug] = id.split('/');
+    const onSite = manifest.topics[topic]?.pages[slug];
+    if (onSite && isKept(meta, id)) continue;
+    plan.dropPages.push(id);
+    if (!onSite) plan.removedPages += 1;
+  }
+  if (scope === null) plan.dropTopics = Object.keys(meta.have.topics).filter((topic) => !keptTopics.has(topic));
   return plan;
 }
 

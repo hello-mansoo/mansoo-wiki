@@ -475,11 +475,14 @@ test.describe('without a network', () => {
     await page.getByRole('button', { name: /설정/ }).click();
     await page.locator('[role=dialog]').getByText(/오프라인/).first().click();
     const panel = page.locator('.wiki-offline');
-    await expect(panel.locator('.wiki-offline__new')).toBeVisible();
-    // Keep one topic only
-    for (const box of await panel.locator('.wiki-offline__topics input').all()) if (!(await box.locator('xpath=..').innerText()).includes('환율')) await box.uncheck();
-    await panel.locator('.wiki-offline__new .primary').click();
-    await expect(panel.locator('.wiki-offline__ok')).toBeVisible();
+    await expect(panel.getByText('아직 받아 둔 문서가 없어요')).toBeVisible();
+    // One topic, and one page of another
+    await panel.getByRole('button', { name: '환율 받기', exact: true }).click();
+    await expect(panel.getByRole('button', { name: '환율 받기', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await panel.getByRole('button', { name: /^알고리즘 \d/ }).click();
+    await panel.getByRole('button', { name: '깊이 우선 탐색 받기', exact: true }).click();
+    await expect(panel.getByRole('button', { name: '깊이 우선 탐색 지우기', exact: true })).toBeVisible();
+    await expect(panel.getByText('받아 둔 문서는 최신이에요')).toBeVisible();
 
     await context.setOffline(true);
     await page.goto('/fx');
@@ -493,6 +496,8 @@ test.describe('without a network', () => {
     await words.press('Enter');
     await expect(page.locator('.wiki-main .wiki-summary')).toHaveText('“환율”');
     await expect(page.locator('.wiki-main .wiki-results a').first()).toBeVisible();
+    await page.goto('/algorithms/dfs');
+    await expect(page.getByRole('heading', { level: 1, name: '깊이 우선 탐색' })).toBeVisible();
     await page.goto('/algorithms/bfs');
     await expect(page.locator('.wiki-missing')).toBeVisible();
     await context.setOffline(false);

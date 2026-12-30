@@ -155,7 +155,7 @@ export const bfs: GraphAlgorithm = {
 | | `mansoo-wiki.recent` | The last eight pages |
 | Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing of ours that a page request carries; statistics scripts may add their own |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
-| IndexedDB | `mansoo-wiki` | Topics saved for offline reading |
+| IndexedDB | `mansoo-wiki` | Pages saved for offline reading, and which ones the reader keeps |
 | Cache Storage | `shell-…`, `files-v2` | The offline screen and the files it needs |
 
 - All keys are declared in `src/lib/storageKeys.ts`. Readers already have data under them, so **renaming a key or changing its shape loses someone's notes** unless the parser still reads the old form.
@@ -167,13 +167,15 @@ export const bfs: GraphAlgorithm = {
 
 ```mermaid
 flowchart LR
-  pick["Reader picks topics"] --> compare["Compare manifest.json<br/>with the saved copy"]
+  pick["Reader keeps everything,<br/>a topic or a page"] --> compare["Compare manifest.json<br/>with the saved copy"]
   compare --> fetch["Download only<br/>what changed"]
   fetch --> idb[("IndexedDB")]
   open["Page opened<br/>without a network"] --> sw["Service worker<br/>answers with /offline"]
   sw --> idb
   idb --> show["The same article view"]
 ```
+
+What a reader keeps is a list of topics plus the pages that differ from their topic (`OfflineChoice` in `model/offlinePlan.ts`). A topic kept as a whole gets its new pages with the next update; a page removed from it stays away until the reader asks for it again. `offlinePlan` turns that choice and the manifest into what to fetch and what to drop, for the whole copy or for one topic or page.
 
 ## Privacy and security
 

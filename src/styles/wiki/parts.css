@@ -656,18 +656,18 @@ button.wiki-icon-link:disabled {
   cursor: not-allowed;
 }
 
-.wiki-pdf__spin {
-  animation: wiki-pdf-spin 0.9s linear infinite;
+.wiki-spin {
+  animation: wiki-spin 0.9s linear infinite;
 }
 
-@keyframes wiki-pdf-spin {
+@keyframes wiki-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wiki-pdf__spin {
+  .wiki-spin {
     animation: none;
   }
 }
