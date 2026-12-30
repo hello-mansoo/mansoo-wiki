@@ -9,7 +9,7 @@
   "links": [
     {"to":"cs/network-layers","kind":"builds_on","reason":"계층 모델에서 IP 주소는 인터넷 계층이 컴퓨터를 고르는 번호이고, 포트는 전송 계층이 프로그램을 고르는 번호예요. 두 번호가 어느 층 헤더에 적히는지 알면 IP 주소와 포트가 하는 일이 또렷해져요."},
     {"to":"cs/binary-twos-complement","kind":"builds_on","reason":"IP 주소와 CIDR 접두사는 32칸짜리 2진수의 앞 몇 칸을 보는 일이에요. 2진수 자릿값을 알고 오면 /24 같은 CIDR 표기와 넷마스크가 바로 읽혀요."},
-    {"to":"cs/security-group-ip","kind":"then","reason":"보안 그룹 규칙은 '이 CIDR 블록에서 이 포트로 오는 연결만 허용'처럼 적어요. IP 주소·포트·CIDR를 알고 나면 보안 그룹 규칙이 무엇을 열고 닫는지, IP가 바뀌면 왜 막히는지 읽혀요."},
+    {"to":"infra/security-group-ip","kind":"then","reason":"보안 그룹 규칙은 '이 CIDR 블록에서 이 포트로 오는 연결만 허용'처럼 적어요. IP 주소·포트·CIDR를 알고 나면 보안 그룹 규칙이 무엇을 열고 닫는지, IP가 바뀌면 왜 막히는지 읽혀요."},
     {"to":"cs/tcp-handshake","kind":"then","reason":"TCP 연결은 양 끝의 소켓 주소(IP 주소와 포트의 짝) 두 개로 구별돼요. 소켓 주소를 먼저 알면 TCP 3-way handshake가 누구와 누구 사이의 약속인지 보여요."},
     {"to":"cs/dns","kind":"related","reason":"DNS는 도메인 이름을 IP 주소로 바꿔 주고, 그 질문은 잘 알려진 53번 포트로 보내요. IP 주소와 포트를 알면 DNS 조회 메시지가 어디로 가는지 따라갈 수 있어요."}
   ],

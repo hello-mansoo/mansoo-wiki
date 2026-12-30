@@ -72,6 +72,15 @@ test('home shows the cover and every topic, and a topic opens a page @phone @saf
   await noSideScroll(page);
 });
 
+test('a page that moved to another topic opens at its new address and keeps the mark', async ({ page }) => {
+  const [from, to] = Object.entries(JSON.parse(readFileSync('content/moved.json', 'utf8')) as Record<string, string>)[0];
+  await page.goto('/');
+  await page.evaluate((id) => localStorage.setItem('mansoo-wiki.journal', JSON.stringify({ pages: { [id]: { marks: [{ id: '1', at: '2026-12-25T00:00:00.000Z', hash: '', comment: '' }], note: null } } })), from);
+  await page.goto(`/${from}`);
+  await expect(page).toHaveURL(`/${to}`);
+  await expect(page.locator('.wiki-bar__read')).toHaveClass(/has/);
+});
+
 test('"이해했어요", its comment and the note stay in this browser only @phone @safari', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (r) => r.method() !== 'GET' && sent.push(r.url()));
@@ -475,11 +484,14 @@ test.describe('without a network', () => {
     await page.getByRole('button', { name: /설정/ }).click();
     await page.locator('[role=dialog]').getByText(/오프라인/).first().click();
     const panel = page.locator('.wiki-offline');
-    await expect(panel.locator('.wiki-offline__new')).toBeVisible();
-    // Keep one topic only
-    for (const box of await panel.locator('.wiki-offline__topics input').all()) if (!(await box.locator('xpath=..').innerText()).includes('환율')) await box.uncheck();
-    await panel.locator('.wiki-offline__new .primary').click();
-    await expect(panel.locator('.wiki-offline__ok')).toBeVisible();
+    await expect(panel.getByText('아직 받아 둔 문서가 없어요')).toBeVisible();
+    // One topic, and one page of another
+    await panel.getByRole('button', { name: '환율 받기', exact: true }).click();
+    await expect(panel.getByRole('button', { name: '환율 받기', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await panel.getByRole('button', { name: /^알고리즘 \d/ }).click();
+    await panel.getByRole('button', { name: '깊이 우선 탐색 받기', exact: true }).click();
+    await expect(panel.getByRole('button', { name: '깊이 우선 탐색 지우기', exact: true })).toBeVisible();
+    await expect(panel.getByText('받아 둔 문서는 최신이에요')).toBeVisible();
 
     await context.setOffline(true);
     await page.goto('/fx');
@@ -493,6 +505,8 @@ test.describe('without a network', () => {
     await words.press('Enter');
     await expect(page.locator('.wiki-main .wiki-summary')).toHaveText('“환율”');
     await expect(page.locator('.wiki-main .wiki-results a').first()).toBeVisible();
+    await page.goto('/algorithms/dfs');
+    await expect(page.getByRole('heading', { level: 1, name: '깊이 우선 탐색' })).toBeVisible();
     await page.goto('/algorithms/bfs');
     await expect(page.locator('.wiki-missing')).toBeVisible();
     await context.setOffline(false);

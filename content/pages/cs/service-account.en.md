@@ -245,7 +245,7 @@ From the first way to the third, fewer long-lived secrets exist. In the first th
 - **Rotation without an overlap.** The 02:10 line in the output above. Google Cloud advises against using expiring keys as the way to rotate, because they cause outages when not replaced in time.
 - **Clocks disagree.** RFC 7519 §4.1.4 allows (MAY) a small leeway in the expiry check, usually no more than a few minutes. With a 5-minute lifetime, a server clock that is minutes off rejects a healthy token.
 - **A person uses the service account.** NHI10 in the OWASP list. Google Cloud points out that when a key is used there is no reliable way to tell who used it.
-- **A key that left its platform.** In Google Cloud's words, a service account key can be used in any environment. Once copied to a laptop it is outside the platform's protection. Address-based [security groups](/wiki/cs/security-group-ip) are a different layer of defence, so use both.
+- **A key that left its platform.** In Google Cloud's words, a service account key can be used in any environment. Once copied to a laptop it is outside the platform's protection. Address-based [security groups](/wiki/infra/security-group-ip) are a different layer of defence, so use both.
 
 ### What the official documents recommend
 

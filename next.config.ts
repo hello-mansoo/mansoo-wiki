@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { LANG_COOKIE } from './src/lib/storageKeys';
 import { ONE_FORM } from './scripts/reserved.mjs';
+import moved from './src/generated/moved.json';
 
 const dev = process.env.NODE_ENV === 'development';
 const csp = [
@@ -66,6 +67,7 @@ const config: NextConfig = {
     { source: '/en/:path*', destination: '/:path*', permanent: true },
     { source: '/wiki', destination: '/', permanent: true },
     { source: '/wiki/:path*', destination: '/:path*', permanent: true },
+    ...Object.entries(moved).map(([from, to]) => ({ source: `/${from}`, destination: `/${to}`, permanent: true })),
   ],
 };
 export default config;

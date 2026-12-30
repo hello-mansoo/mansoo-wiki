@@ -40,6 +40,13 @@ for (const dir of readdirSync(path.join(content, 'pages')))
   for (const file of readdirSync(path.join(content, 'pages', dir)))
     if (!known.has(`${dir}/${file.replace(/(\.en)?\.md$/, '')}`)) problems.push(`pages/${dir}/${file}: catalog.json에 없는 문서예요`);
 
+/** Pages that changed their address, old → new. Readers keep old links and marks, so a line here stays for good. */
+const moved = has('moved.json') ? JSON.parse(read('moved.json')) : {};
+for (const [from, to] of Object.entries(moved)) {
+  if (known.has(from)) problems.push(`moved.json: ${from}에는 아직 문서가 있어요`);
+  if (!known.has(to)) problems.push(`moved.json: 옮긴 곳 ${to}에 문서가 없어요`);
+}
+
 /** Links in a body go to this site's addresses, and only to pages that exist. Any other link is a full https address. */
 function siteLinks(file, body) {
   const prose = body.replace(/^(`{3,}|~{3,})[\s\S]*?^\1\s*$/gm, '').replace(/`[^`\n]*`/g, '');
@@ -184,6 +191,7 @@ for (const [name, text] of out) {
 const generated = path.join(root, 'src/generated');
 mkdirSync(generated, { recursive: true });
 writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));
+writeFileSync(path.join(generated, 'moved.json'), JSON.stringify(moved));
 writeFileSync(path.join(generated, 'search.json'), JSON.stringify(list.map((p) => searchDoc(JSON.parse(out.get(`pages/${p.id}.json`))))));
 
 // A reading font loads only when picked, from this site: the stylesheet and the small files it names.

@@ -34,7 +34,7 @@ export function WikiPdfButton({ id, title, lang, figure }: { id: string; title: 
   return (
     <>
       <button type="button" className="wiki-icon-link wiki-pdf" aria-label={label} title={label} aria-busy={making || undefined} disabled={offline || making} onClick={make}>
-        {making ? <LoaderCircle size={18} aria-hidden="true" className="wiki-pdf__spin" /> : <FileDown size={18} aria-hidden="true" />}
+        {making ? <LoaderCircle size={18} aria-hidden="true" className="wiki-spin" /> : <FileDown size={18} aria-hidden="true" />}
       </button>
       {failed ? (
         <span className="wiki-pdf__error" role="alert">

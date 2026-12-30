@@ -59,7 +59,7 @@ Output
 ## Where it breaks
 
 - **Subnets that are private in name only.** A name is just a note. If the route table has a line to the internet gateway, the subnet is public.
-- **A road and a door are two things.** The route table may open the way while a [security group](/wiki/cs/security-group-ip) still shuts the door. When something can't connect, check both.
+- **A road and a door are two things.** The route table may open the way while a [security group](/wiki/infra/security-group-ip) still shuts the door. When something can't connect, check both.
 - **Leave room in the range.** AWS keeps five addresses in every subnet for itself. A `/24` has 256 addresses, of which you can use 251.
 - **Don't overlap with other networks.** If the office network is also `10.0.0.0/16`, then once you join the two, nobody can tell which side an address belongs to.
 - **A NAT gateway costs money for every hour it is on and for the data that passes.** If nothing inside needs to go out, you don't need one.

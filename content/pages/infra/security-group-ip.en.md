@@ -19,7 +19,7 @@ This page uses AWS as the example. Google Cloud has VPC firewall rules and Azure
 - **Public IP address**: an address reachable from anywhere on the internet.
 - **Private IP address**: an address used only inside one network. The three ranges set aside by RFC 1918 (10.0.0.0–10.255.255.255, 172.16.0.0–172.31.255.255, 192.168.0.0–192.168.255.255) are the usual ones. A laptop behind a home router and the first address an AWS server gets are both private.
 - **CIDR notation (Classless Inter-Domain Routing)**: a way to write an address range as "addresses whose first so-many bits are the same". `203.0.113.7/32` means all 32 bits match, so just that one address. `0.0.0.0/0` means every IPv4 address. The IP addresses, ports and CIDR page covers it in depth.
-- **Virtual Private Cloud (VPC) and subnet**: a VPC is your own private network inside AWS; a subnet is an address block carved out of it. A subnet with a direct way out to the internet (a route to an internet gateway) is called public; one without is called private.
+- **Virtual Private Cloud (VPC) and subnet**: a VPC is your own network inside the cloud, and a subnet is one part of it. A subnet with a direct route to an internet gateway is public; one without is private. [VPCs and subnets](/wiki/infra/vpc-subnet) shows how the parts are made.
 - **Security group**: in AWS, a virtual firewall that decides what traffic may reach and leave resources such as servers (EC2 instances). Each rule names a protocol, a port range, and a source (inbound rules) or destination (outbound rules).
 - **Inbound rule and outbound rule**: rules for traffic coming in and going out.
 - **Stateful**: remembering allowed connections, so their replies pass no matter what the rules for the other direction say.

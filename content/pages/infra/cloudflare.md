@@ -10,7 +10,7 @@
     {"to":"cs/cache-cdn","kind":"builds_on","reason":"손님 가까운 곳에서 파일 사본을 주는 일이 CDN이에요. 언제 사본을 쓰고 언제 원본에 묻는지는 HTTP 캐시 규칙을 그대로 따라요."},
     {"to":"cs/https-tls","kind":"related","reason":"프록시를 켜면 암호화 구간이 둘로 나뉘어요. 손님과 Cloudflare 사이, Cloudflare와 원본 사이에 인증서가 각각 필요해요."},
     {"to":"cs/gateway-proxy-bff-sdk","kind":"related","reason":"Cloudflare의 프록시는 서버 앞에 서서 요청을 대신 받는 리버스 프록시의 대표적인 예예요."},
-    {"to":"cs/security-group-ip","kind":"applies","reason":"원본의 방화벽에서 Cloudflare의 주소만 들여야 공격자가 프록시를 건너뛰고 서버로 바로 오는 길이 막혀요."}
+    {"to":"infra/security-group-ip","kind":"applies","reason":"원본의 방화벽에서 Cloudflare의 주소만 들여야 공격자가 프록시를 건너뛰고 서버로 바로 오는 길이 막혀요."}
   ],
   "sources": [
     {"title":"How Cloudflare works","url":"https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/","publisher":"Cloudflare","kind":"official","accessed":"2026-12-31"},
