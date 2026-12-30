@@ -51,6 +51,21 @@ please를 넣었으니 공손한 것 같죠? 그런데 이 문장의 뼈대는 *
 
 부탁이 커질수록 말이 길어졌어요. 상대가 써야 할 시간과 수고만큼 **거절하기 편한 자리**를 더 만들어 주는 거예요. 마지막 두 칸도 보세요. 거절도, 거절을 받는 말도 짧고 따뜻하면 돼요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **favor** 부탁, 호의 | **페**이버 [ˈfeɪvər] | Could you do me a favor? (부탁 하나 해도 돼요?) |
+| **borrow** 빌리다 | **바**로우 [ˈbɑˌroʊ] | Can I borrow a pen? (펜 좀 빌려도 돼요?) |
+| **wondering** 혹시 해서 | **원**더링 [ˈwʌndərɪŋ] | I was wondering if you're free. (혹시 시간 되나 해서요.) |
+| **possible** 가능한 | **파**서블 [ˈpɑsəbəl] | Would that be possible? (그게 될까요?) |
+| **bother** 귀찮게 하다 | **바**더 [ˈbɑðər] | Sorry to bother you. (귀찮게 해서 미안해요.) |
+| **afraid** 안타깝지만 | 어프**레**이드 [əˈfreɪd] | I'm afraid I can't. (안타깝지만 안 돼요.) |
+| **could you** …해 주시겠어요 | **쿠**쥬 | Could you hold this for me? (이것 좀 들어 주실래요?) |
+| **not at all** 전혀요 | 나래**럴** | "Do you mind?" "Not at all." ("괜찮아요?" "그럼요.") |
+
 ## 골라 쓰는 표현
 
 ### 부탁할 때
@@ -66,6 +81,19 @@ please를 넣었으니 공손한 것 같죠? 그런데 이 문장의 뼈대는 *
 | 창문 좀 열어 주시겠어요? | Would you mind opening the window? | mind 뒤는 open이 아니라 opening이에요 |
 | 부탁 하나 해도 될까요? | Could you do me a favor? | 본론 앞에 놓아요. 영국에서는 favour라고 써요 |
 | 금요일 근무를 바꿔 주실 수 있을까 해서요 | I was wondering if you could swap shifts with me on Friday. | 큰 부탁이나 조심스러운 부탁에 써요 |
+
+### 더 부드럽게 하고 싶을 때
+
+| 상황 | 이렇게 말해요 | 무엇이 부드럽게 해요? |
+|---|---|---|
+| 바쁜 사람에게 말을 걸 때 | Sorry to bother you, but could you help me with this? | 방해하는 걸 안다고 먼저 말해요 |
+| 거절해도 된다고 알릴 때 | Could you cover for me on Friday? No worries if not! | 빠져나갈 문을 열어 둬요 |
+| 급하지 않을 때 | Whenever you have a minute, could you check this? | 때를 상대가 골라요 |
+| 되는지부터 물을 때 | Would it be possible to move the meeting? | 사람이 아니라 가능한지를 물어요 |
+| 메일로 정중하게 | I'd really appreciate it if you could reply by Thursday. | 고마움을 미리 말해요 |
+| 이웃에게 조용히 해 달라고 | Would you mind keeping it down a little? | a little이 세기를 낮춰요 |
+| 하지 말아 달라고 할 때 | I'd rather you didn't, if that's okay. | *Don't*보다 훨씬 부드러워요 |
+| 손이 필요할 때 | Could you give me a hand? | '도와줘요'를 가볍게 말해요 |
 
 ### 대답할 때
 
@@ -93,6 +121,12 @@ please를 넣었으니 공손한 것 같죠? 그런데 이 문장의 뼈대는 *
 > **Alex**: Have you asked Sam? I think Sam's free that day.
 >
 > **Minseo**: Good idea. I'll ask now.
+
+## 네이티브 팁
+
+- **부탁 뒤에 빠져나갈 문을 열어 둬요.** "No worries if not!" 한마디면 상대가 편하게 거절할 수 있고, 그래서 오히려 잘 들어줘요.
+- **부탁 전에 시간을 먼저 물어요.** "Do you have a second?" 상대가 멈춘 다음에 용건을 꺼내요.
+- **"Can you …?"도 충분히 공손해요.** 가까운 사이에서 늘 "Could you possibly …?"라고 하면 오히려 멀게 느껴져요.
 
 ## 이럴 땐 조심해요
 

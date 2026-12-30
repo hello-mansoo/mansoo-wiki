@@ -30,6 +30,21 @@ Seojin, a made-up person, has found a taxi outside the airport. They have a suit
 
 Each line made the driver or the car do something. Most requests used one frame, **Could you …?**, and only the verb changed: *open*, *take*, *drop off*.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **driver** (기사) | **DRY**-ver [ˈdraɪvər] | The driver is here. |
+| **address** (주소) | uh-**DRES** [əˈdrɛs] | Here's the address. |
+| **receipt** (영수증) | ri-**SEET** [rɪˈsit] | Can I get a receipt? |
+| **airport** (공항) | **AIR**-port [ˈɛrˌpɔrt] | To the airport, please. |
+| **luggage** (짐) | **LUHG**-uhj [ˈlʌɡədʒ] | I have two pieces of luggage. |
+| **fare** (요금) | **FAIR** [fɛr] | How much is the fare? |
+| **pull over** (차를 세우다) | puul-**OH**-ver | Could you pull over here? |
+| **drop me off** (내려 주다) | drahp-mee-**AWF** | Drop me off at the corner. |
+
 ## Lines to choose from
 
 The first line in each row is the safest one anywhere.
@@ -80,6 +95,12 @@ Finding a car you called with an app sounds like this.
 > **Driver**: Seojin?
 >
 > **Seojin**: That's me. Thanks for coming around.
+
+## How people really do it
+
+- **They greet and check the name as they get in.** "Hi! For Seojin?" If the driver says the name first, answer "Yep, that's me".
+- **You do not have to talk.** Say hello and look out of the window. If your phone rings: "Sorry, I need to take this call."
+- **On getting out, "Have a good one!" is the most common.** It fits the day and the night.
 
 ## Where it breaks
 

@@ -136,6 +136,21 @@ Jimin의 말: 하나만 더 받을게요, 짧게 부탁드려요. → 시간이 
 
 Stick around는 '가지 말고 조금 더 있어요'라는 편한 말이에요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **audience** 객석 | **어**디언스 [ˈɑdiəns] | A question from the audience? (객석에서 질문 있으세요?) |
+| **elaborate** 자세히 말하다 | 일**래**버레이트 [ɪˈlæbəˌreɪt] | Could you elaborate on that? (더 자세히 말해 주실래요?) |
+| **interrupt** 말을 끊다 | 인터**럽**트 [ˌɪntəˈrʌpt] | Sorry to interrupt. (말씀 끊어서 미안해요.) |
+| **summary** 요약 | **서**머리 [ˈsʌməri] | Here's a quick summary. (짧게 요약할게요.) |
+| **perspective** 관점 | 퍼스**펙**티브 [pərˈspɛktɪv] | We need another perspective. (다른 관점이 필요해요.) |
+| **final** 마지막의 | **파**이널 [ˈfaɪnəl] | One final question. (마지막 질문이에요.) |
+| **out of time** 시간이 다 된 | **아**우러브**타**임 | We're out of time. (시간이 다 됐어요.) |
+| **go ahead** 말씀하세요 | 고어**헤**드 | Go ahead, please. (말씀하세요.) |
+
 ## 골라 쓰는 표현
 
 ### 파고들기와 이어 주기
@@ -191,6 +206,12 @@ Stick around는 '가지 말고 조금 더 있어요'라는 편한 말이에요.
 3. 끊는 말은 세 조각이에요. **이름 → 받아 주기 → 넘기기**예요. "Leo, / I want to come back to that database, / and Hana, what do you think?" 가운데 조각이 있으면 '당신 말은 중요해요'가 전해져요.
 4. 질문을 되풀이하는 데는 몇 초면 돼요. 그 몇 초에 뒷줄과 온라인이 질문을 듣고, 나는 맞게 들었는지 확인하고, 연사는 답을 고를 틈을 얻어요.
 5. 마지막은 순서가 정해 줘요. 객석에 먼저 감사하고 연사의 이름으로 끝내면, 그 이름에 박수가 붙고 행사가 닫혀요.
+
+## 네이티브 팁
+
+- **끊을 때는 몸도 함께 써요.** 몸을 조금 앞으로 내밀고 숨을 들이쉬면 연사가 먼저 알아차려요. 그때 "That's a great place to pause"라고 해요.
+- **받아 적은 연사의 말을 그대로 돌려줘요.** "You said 'boring is good'. Tell us more." 내가 지은 요약보다 연사의 낱말이 힘이 세요.
+- **객석 질문은 한 번 되풀이해요.** "The question was about cost." 뒷자리와 녹화 영상을 보는 사람까지 듣게 돼요.
 
 ## 이럴 땐 조심해요
 

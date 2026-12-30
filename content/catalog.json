@@ -1024,40 +1024,113 @@
                 "one-line-many-ways",
                 "asking-questions",
                 "making-requests",
-                "buying-time"
+                "buying-time",
+                "said-all-the-time"
+              ]
+            },
+            {
+              "slug": "sounds-and-small-words",
+              "title": "소리와 작은 말",
+              "titleEn": "Sounds and Small Words",
+              "pages": [
+                "sound-and-stress",
+                "at-on-in-place",
+                "at-on-in-time",
+                "by-until-for-since",
+                "about-and-regarding"
+              ]
+            },
+            {
+              "slug": "numbers-and-names",
+              "title": "숫자와 물건 이름",
+              "titleEn": "Numbers and Names",
+              "pages": [
+                "telling-time",
+                "numbers-and-versions",
+                "units",
+                "everyday-things"
               ]
             },
             {
               "slug": "getting-around",
-              "title": "밖에서 움직일 때",
+              "title": "대중교통과 길",
               "titleEn": "Getting Around",
               "pages": [
                 "on-my-way",
                 "bus-and-subway",
                 "train-announcements",
-                "taxi"
+                "taxi",
+                "giving-directions",
+                "gas-station"
+              ]
+            },
+            {
+              "slug": "food-and-drink",
+              "title": "먹고 마실 때",
+              "titleEn": "Eating and Drinking",
+              "pages": [
+                "coffee-order",
+                "ordering",
+                "calling-the-server"
+              ]
+            },
+            {
+              "slug": "health",
+              "title": "몸이 아플 때",
+              "titleEn": "When You Are Sick",
+              "pages": [
+                "describing-symptoms",
+                "at-the-doctor"
               ]
             },
             {
               "slug": "with-people",
-              "title": "사람들과 이야기할 때",
-              "titleEn": "Talking with People",
+              "title": "안부와 공감",
+              "titleEn": "Catching Up and Caring",
               "pages": [
+                "catching-up",
                 "small-talk",
                 "showing-empathy",
-                "ordering",
-                "thanks-and-sorry",
-                "said-all-the-time"
+                "encouraging",
+                "thanks-and-sorry"
+              ]
+            },
+            {
+              "slug": "email",
+              "title": "이메일 쓸 때",
+              "titleEn": "Writing Emails",
+              "pages": [
+                "writing-emails",
+                "email-phrases"
+              ]
+            },
+            {
+              "slug": "presenting",
+              "title": "발표하고 설명할 때",
+              "titleEn": "Presenting and Explaining",
+              "pages": [
+                "presenting",
+                "explaining-tech"
               ]
             },
             {
               "slug": "running-the-room",
-              "title": "사람들 앞에서 말할 때",
-              "titleEn": "In Front of a Room",
+              "title": "회의와 토론",
+              "titleEn": "Meetings and Discussions",
               "pages": [
+                "meetings",
+                "disagreeing-kindly",
                 "moderating-opening",
-                "moderating-discussion",
-                "meetings"
+                "moderating-discussion"
+              ]
+            },
+            {
+              "slug": "news-and-drama",
+              "title": "뉴스와 드라마",
+              "titleEn": "News and Drama",
+              "pages": [
+                "news-english",
+                "drama-english"
               ]
             }
           ]

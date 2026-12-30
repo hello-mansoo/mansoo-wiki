@@ -30,6 +30,21 @@ Haram, a made-up person, is new in town. They take a bus and then switch to the 
 
 Almost every line to a stranger began with **Excuse me**. First you get their attention, then you ask.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **platform** (승강장) | **PLAT**-form [ˈplætˌfɔrm] | Which platform is it? |
+| **direction** (방향) | duh-**REK**-shuhn [dəˈrɛkʃən] | Is this the right direction? |
+| **express** (급행) | ik-**SPRES** [ɪkˈsprɛs] | Take the express. |
+| **local** (완행) | **LOH**-kuhl [ˈloʊkəl] | The local stops here. |
+| **bound** (…행인) | **BOWND** [baʊnd] | This train is bound for Incheon. |
+| **transfer** (환승하다) | **TRANS**-fer [ˈtrænsfər] | Transfer to Line 2 here. |
+| **this is my stop** (저 내려요) | this-iz-**MY**-stahp | Excuse me, this is my stop. |
+| **how many more stops** (몇 정거장 더) | how-men-ee-mor-**STAHPS** | How many more stops is it? |
+
 ## Lines to choose from
 
 The first line in each row is the safest one anywhere.
@@ -43,6 +58,18 @@ The first line in each row is the safest one anywhere.
 | You need the other side (반대쪽에서 타세요) | It's the other side. / You're going the wrong way. | An answer you may hear. Nobody is telling you off |
 | Where do I switch lines? (어디서 갈아타요?) | Where do I transfer to Line 2? / Where do I change for Line 2? | The first is more American, the second more British |
 | Do I use my card again? (내릴 때도 카드 찍어요?) | Do I need to tap out? | Getting on is *tap in*. Signs in London say *touch in* and *touch out* |
+
+### Where it is headed
+
+| You want to say | Say this | How it feels |
+|---|---|---|
+| Is it going there? (왕십리행이에요?) | Is this the train to Wangsimni? | For the Korean ending (행), *to* is all you need |
+| On the speaker (왕십리행 열차입니다) | This train is bound for Wangsimni. | The voice of announcements and signs. Also written *Wangsimni-bound* |
+| All the way? (왕십리까지 가요?) | Does it go all the way to Wangsimni? | When some trains stop short |
+| In that direction (강남 방면) | toward Gangnam / in the Gangnam direction | Not the last stop, but that way |
+| To the north (북쪽으로 가는 열차) | a northbound train | The other way is *southbound*. In New York, *uptown* and *downtown* |
+| Fast or slow? (급행, 완행) | Is this the express or the local? | The *local* stops everywhere |
+| The last one (막차) | When's the last train? | The other end of the day is *the first train* |
 
 ### On board
 
@@ -83,6 +110,12 @@ A real ride sounds like this.
 > **Nina**: Okay, this is us.
 
 **This is us** means "this is where we get off". On your own you can say "This is me". Both are for people you are with. To strangers, "This is my stop" is easier to catch.
+
+## How people really do it
+
+- **In conversation it is "the train to …".** *Bound for* belongs to announcements and signs. To a friend you say, "Take the train to Wangsimni."
+- **They call lines by their color.** "Take the green line." It works in any city where the lines have colors, as in Seoul.
+- **If you are in the way, step aside with a quick "Sorry!"** Near the door, get off for a moment and back on. The movement matters more than the words.
 
 ## Where it breaks
 

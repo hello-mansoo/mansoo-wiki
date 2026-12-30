@@ -53,6 +53,21 @@
 
 처음 세 마디를 견줘 보세요. "다시 말해 주세요"에서 "마지막 부분이요"로, 다시 "15예요, 50이에요?"로 **묻는 범위가 점점 좁아져요**. 좁게 물을수록 상대가 다시 할 말도 짧아져요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **repeat** 다시 말하다 | 리**핏** [rɪˈpit] | Could you repeat that? (다시 말해 주실래요?) |
+| **catch** 알아듣다 | **캐**치 [kætʃ] | I didn't catch your name. (이름을 못 들었어요.) |
+| **exactly** 정확히 | 이그**잭**틀리 [ɪɡˈzæktli] | What exactly do you mean? (정확히 무슨 뜻이에요?) |
+| **moment** 잠깐 | **모**먼트 [ˈmoʊmənt] | Give me a moment. (잠깐만요.) |
+| **slowly** 천천히 | **슬**로울리 [ˈsloʊli] | Could you speak more slowly? (더 천천히 말해 주실래요?) |
+| **actually** 사실은 | **액**추얼리 [ˈækˌtʃuəli] | Actually, let me check. (사실, 확인해 볼게요.) |
+| **let me see** 어디 보자 | **레**미**시** | Let me see. Maybe Thursday? (어디 보자, 목요일쯤?) |
+| **hang on** 잠깐만 | **행**안 | Hang on, I'll look it up. (잠깐만, 찾아볼게.) |
+
 ## 골라 쓰는 표현
 
 ### 다시 듣고 싶을 때
@@ -99,6 +114,12 @@
 > **Taylor**: Perfect, thanks.
 
 fifteen과 fifty는 힘을 주는 자리가 달라요. fif**TEEN**은 뒤에, **FIF**ty는 앞에 힘이 들어가요. 그런데 fifteen people처럼 뒤에 말이 붙으면 힘이 앞으로 옮겨 오기도 해서, 원어민끼리도 "One five?"라고 확인해요.
+
+## 네이티브 팁
+
+- **소리를 내며 생각해요.** "Hmm, let me see …" 조용히 있으면 못 들은 줄 알아요. 소리가 나면 기다려 줘요.
+- **질문을 천천히 되풀이해요.** "What do I like about it …" 답을 찾는 시간이 벌리고, 제대로 들었는지도 확인돼요.
+- **"Good question"은 시간을 버는 말이기도 해요.** 칭찬이면서 3초를 줘요. 매번 쓰면 티가 나니 한 번만 해요.
 
 ## 이럴 땐 조심해요
 

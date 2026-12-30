@@ -111,6 +111,21 @@ On stage: repeat each question slowly, to the whole room, before you give it to 
 
 On stage: slow down for the three names, and be the first to clap. *Stick around* is a casual "don't leave just yet".
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **audience** (객석) | **AH**-dee-uhns [ˈɑdiəns] | A question from the audience? |
+| **elaborate** (자세히 말하다) | i-**LAB**-uh-rayt [ɪˈlæbəˌreɪt] | Could you elaborate on that? |
+| **interrupt** (말을 끊다) | in-tuh-**RUHPT** [ˌɪntəˈrʌpt] | Sorry to interrupt. |
+| **summary** (요약) | **SUHM**-uh-ree [ˈsʌməri] | Here's a quick summary. |
+| **perspective** (관점) | per-**SPEK**-tiv [pərˈspɛktɪv] | We need another perspective. |
+| **final** (마지막의) | **FY**-nuhl [ˈfaɪnəl] | One final question. |
+| **out of time** (시간이 다 된) | **OW**-duv-**TYM** | We're out of time. |
+| **go ahead** (말씀하세요) | goh-uh-**HED** | Go ahead, please. |
+
 ## Lines to choose from
 
 ### Digging and linking
@@ -166,6 +181,12 @@ Why start with the **name** when you cut in? Even someone deep in a story hears 
 3. A good interruption has three pieces: **name → pick up → pass on**. "Leo, / I want to come back to that database, / and Hana, what do you think?" The middle piece tells Leo that the point mattered.
 4. Repeating a question takes a few seconds. In that time the back row and the people online hear it, you check that you heard it right, and the speaker gets to choose an answer.
 5. The ending is a matter of order. Thank the audience first and finish on the speakers' names, and the applause lands on the names and closes the evening.
+
+## How people really do it
+
+- **They interrupt with the body, too.** Lean forward a little and breathe in, and the speaker notices. Then say, "That's a great place to pause."
+- **They hand back the speaker's own words.** "You said 'boring is good'. Tell us more." The speaker's words are stronger than any summary of yours.
+- **They repeat a question from the audience.** "The question was about cost." Now the back row and the recording have it as well.
 
 ## Where it breaks
 

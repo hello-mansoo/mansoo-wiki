@@ -50,6 +50,21 @@
 
 회의실에서 하나는 사과를 **한 번만** 하고 바로 "Thanks for waiting"으로 넘어갔어요. *Sorry, sorry, sorry*라고 하면 듣는 사람도 "It's okay"를 세 번 해야 하거든요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **appreciate** 고맙게 여기다 | 어프**리**시에이트 [əˈpriʃiˌeɪt] | I appreciate your help. (도와줘서 고마워요.) |
+| **apologize** 사과하다 | 어**팔**러자이즈 [əˈpɑləˌdʒaɪz] | I apologize for the delay. (늦어서 사과드려요.) |
+| **sorry** 미안한 | **사**리 [ˈsɑri] | Sorry I'm late. (늦어서 미안해요.) |
+| **mistake** 실수 | 미스**테**이크 [mɪˈsteɪk] | It was my mistake. (제 실수였어요.) |
+| **grateful** 고마워하는 | 그**레**이트플 [ˈɡreɪtfəl] | I'm grateful for this chance. (이 기회가 고마워요.) |
+| **welcome** 천만에요 (you're와) | **웰**컴 [ˈwɛlkəm] | You're welcome! (천만에요!) |
+| **thanks for having me** 불러 줘서 고마워요 | 쌩스포**해**빙미 | Thanks for having me tonight. (오늘 불러 줘서 고마워요.) |
+| **my bad** 내 실수야 | 마이**배**드 | Oops, my bad. (앗, 내 실수.) |
+
 ## 골라 쓰는 표현
 
 ### 실례할 때 (먼저)
@@ -98,6 +113,12 @@
 > **Leo**: Of course. Sorry about that.
 >
 > **Hana**: No worries.
+
+## 네이티브 팁
+
+- **Thanks 뒤에 까닭을 붙여요.** "Thanks for waiting", "Thanks for the ride." 한마디 차이로 훨씬 진심으로 들려요.
+- **미안할 일이 아니면 Thank you로 바꿔 봐요.** 조금 기다리게 했을 때 "Sorry"보다 "Thanks for waiting"이 서로 편해요.
+- **"Sorry"는 사과가 아닐 때도 많아요.** 길을 지날 때도, 못 들었을 때도, 안타까울 때도 써요. 앞뒤를 보고 고르면 돼요.
 
 ## 이럴 땐 조심해요
 

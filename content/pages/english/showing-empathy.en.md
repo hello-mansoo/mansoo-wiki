@@ -46,6 +46,21 @@ We follow the middle row. Chris and Mina are made up.
 
 Look at the order. Mina never says "You should…". **See it → name the feeling → open the door → listen → and only then offer help.**
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **empathy** (공감) | **EM**-puh-thee [ˈɛmpəθi] | Empathy takes practice. |
+| **frustrating** (답답한) | **FRUHS**-tray-ding [ˈfrʌˌstreɪtɪŋ] | That's so frustrating. |
+| **rough** (힘든) | **RUHF** [rʌf] | You've had a rough week. |
+| **awful** (끔찍한) | **AH**-fuhl [ˈɑfəl] | That sounds awful. |
+| **advice** (조언) | ad-**VYS** [ædˈvaɪs] | Do you want some advice? |
+| **listen** (듣다) | **LIS**-uhn [ˈlɪsən] | I'm here to listen. |
+| **I'm so sorry** (정말 안타까워요) | ym-**SOH**-sor-ee | I'm so sorry to hear that. |
+| **that makes sense** (그럴 만해요) | that-mayks-**SENS** | You're upset. That makes sense. |
+
 ## Lines to choose from
 
 The first one in each row is the easiest to use.
@@ -122,6 +137,12 @@ If Chris had got the job, it would go like this.
 2. *Cheer up* is built like an order. It is meant kindly, but to someone who has only just told you, it can sound like "stop being sad". It pushes a little harder than the Korean phrase it seems to match (힘내요).
 3. ***Must*** guesses; it does not declare. "You are sad" decides the feeling for the other person. "That must be hard" stays one step back.
 4. Advice is useful only once they have finished. Ireland's health service (HSE) gives the same guidance for talking with someone who is struggling: hold back advice and your own stories, and listen first.
+
+## How people really do it
+
+- **They answer with sounds.** "Oh no.", "Ugh.", "Aw." These come before any sentence, and they say "I'm listening".
+- **They ask again a few days later.** "How are you holding up?" It is often remembered longer than what was said on the first day.
+- **If they have no words, they say so.** "I don't know what to say, but I'm here." It beats a sentence that was made up.
 
 ## Where it breaks
 

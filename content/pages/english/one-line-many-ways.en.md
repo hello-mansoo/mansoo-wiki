@@ -46,6 +46,21 @@ The last column never changes. To choose a line, ask three things. **Who am I ta
 
 In Korean, all six lines could be the same word. In English, no two are alike. In the last two scenes even the question was the same: "It's pretty good!" says Haneul likes it, while "It's fine." says only that there is nothing to complain about.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **context** (맥락) | **KAHN**-tekst [ˈkɑntɛkst] | It depends on the context. |
+| **literally** (말 그대로) | **LID**-uh-ruh-lee [ˈlɪtərəli] | It literally means "take care." |
+| **situation** (상황) | si-choo-**AY**-shuhn [ˌsɪtʃuˈeɪʃən] | It's an awkward situation. |
+| **awkward** (어색한) | **AH**-kwerd [ˈɑkwərd] | That was a bit awkward. |
+| **burden** (부담) | **BER**-duhn [ˈbɝdən] | I don't want to be a burden. |
+| **appreciate** (고맙게 여기다) | uh-**PREE**-shee-ayt [əˈpriʃiˌeɪt] | I really appreciate it. |
+| **no worries** (괜찮아요) | noh-**WUR**-eez | No worries, take your time. |
+| **that's a shame** (아쉽네요) | that-suh-**SHAYM** | You can't come? That's a shame. |
+
 ## Lines to choose from
 
 The first line in each row is the one that fits most places.
@@ -140,6 +155,12 @@ Here is a lunch. Put Haneul's lines into Korean and most of them become the same
 2. An English sentence usually opens with its subject, so you have to decide **what** is okay before you start.
 3. If it is you, say **I'm** good or I'm okay. If it is a plan or something that just happened, say **That** works or **It's** okay. If it is food or a thing, say **It's** pretty good. This is a memory trick for finding your first word, not a grammar rule.
 4. Korean has a set greeting for people who have just finished working (수고하셨습니다). English has no fixed line in that spot, so you choose one: thanks, praise or goodbye.
+
+## How people really do it
+
+- **They add a few words to a short answer.** "Nice." alone is dry. "Nice, that looks great!" says what is good, and the feeling comes across.
+- **At the end of the day, people look ahead.** Where Korean praises the work that was done (수고하셨습니다), English says "Have a good night!" or "See you tomorrow!"
+- **When in doubt, they hand the words back.** To "Have a good one!" the answer is "You too!" Those two words fit almost any farewell.
 
 ## Where it breaks
 

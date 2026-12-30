@@ -73,6 +73,21 @@ Sam의 말까지 넣으면 이래요.
 >
 > **Yuna**: Anyway, I should get going. See you Thursday!
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **whatever** 뭐든지 | 워**레**버 [ˌwʌˈtɛvər] | Whatever you like is fine. (뭐든 좋아요.) |
+| **either** 둘 중 아무거나 | **이**더 [ˈiðər] | Either is fine with me. (저는 다 좋아요.) |
+| **probably** 아마 | **프라**버블리 [ˈprɑbəˌbli] | I'll probably be late. (아마 늦을 거예요.) |
+| **anyway** 아무튼 | **에**니웨이 [ˈɛniˌweɪ] | Anyway, I should go. (아무튼, 가 봐야겠어요.) |
+| **honestly** 솔직히 | **아**니스틀리 [ˈɑnəstli] | Honestly, I forgot. (솔직히, 깜빡했어요.) |
+| **sounds good** 좋아요 | 사운즈**굿** | Seven? Sounds good. (7시요? 좋아요.) |
+| **got it** 알겠어요 | **가**릿 | Got it, thanks! (알겠어요, 고마워요!) |
+| **never mind** 신경 쓰지 마 | 네버**마**인드 | Never mind, I found it. (됐어요, 찾았어요.) |
+
 ## 골라 쓰는 표현
 
 ### 받아 줄 때, 넘길 때
@@ -104,6 +119,12 @@ Sam의 말까지 넣으면 이래요.
 | 잘됐네요, 잘했어요 | Good for you! | 상대가 해낸 일을 반겨요. 밝은 목소리로 해요 |
 | 아무튼 | Anyway, … | 하던 이야기로 돌아가거나 끝내요 |
 | 이제 가 볼게요 | I should get going. | Anyway 바로 뒤에 자주 와요 |
+
+## 네이티브 팁
+
+- **세 마디면 대부분의 대화가 이어져요.** "Sounds good.", "Got it.", "No worries." 여기에 "Really?"를 더하면 듣는 역할은 거의 다 돼요.
+- **같은 말을 두 번 겹치기도 해요.** "Okay, okay.", "Yeah, yeah, no problem." 빠르게 겹치면 '알겠어요, 걱정 마요'예요. 느리고 낮으면 귀찮다는 뜻이 돼요.
+- **마무리 신호는 "Anyway, …"예요.** 이 말이 나오면 이야기가 끝나 간다는 뜻이니 인사할 준비를 해요.
 
 ## 이럴 땐 조심해요
 

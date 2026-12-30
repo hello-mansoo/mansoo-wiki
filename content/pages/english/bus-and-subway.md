@@ -49,6 +49,21 @@
 
 말을 거는 순간은 거의 **Excuse me**로 시작했어요. 모르는 사람의 눈길을 먼저 얻고, 그다음에 묻는 거예요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **platform** 승강장 | **플랫**폼 [ˈplætˌfɔrm] | Which platform is it? (몇 번 승강장이에요?) |
+| **direction** 방향 | 디**렉**션 [dəˈrɛkʃən] | Is this the right direction? (이 방향 맞아요?) |
+| **express** 급행 | 익스프**레**스 [ɪkˈsprɛs] | Take the express. (급행을 타요.) |
+| **local** 완행 | **로**컬 [ˈloʊkəl] | The local stops here. (완행은 여기 서요.) |
+| **bound** …행인 | **바**운드 [baʊnd] | This train is bound for Incheon. (인천행 열차입니다.) |
+| **transfer** 환승하다 | 트**랜**스퍼 [ˈtrænsfər] | Transfer to Line 2 here. (여기서 2호선으로 갈아타요.) |
+| **this is my stop** 저 내려요 | 디시즈**마**이스탑 | Excuse me, this is my stop. (실례해요, 저 내려요.) |
+| **how many more stops** 몇 정거장 더 | 하우메니모어스**탑**스 | How many more stops is it? (몇 정거장 더 가요?) |
+
 ## 골라 쓰는 표현
 
 앞에 있는 것이 가장 두루 쓰는 말이에요.
@@ -62,6 +77,18 @@
 | 반대쪽에서 타세요 | It's the other side. / You're going the wrong way. | 내가 듣게 될 대답이에요. 나무라는 말이 아니에요 |
 | 2호선은 어디서 갈아타요? | Where do I transfer to Line 2? / Where do I change for Line 2? | 앞은 미국, 뒤는 영국에서 더 자주 들려요 |
 | 내릴 때도 카드 찍어요? | Do I need to tap out? | 탈 때는 tap in이에요. 런던 안내문에는 touch in, touch out이라고 적혀 있어요 |
+
+### 왕십리행, 급행, 막차
+
+| 하고 싶은 말 | 이렇게 말해요 | 이런 느낌이에요 |
+|---|---|---|
+| 이거 왕십리행이에요? | Is this the train to Wangsimni? | '…행'은 to 하나면 돼요 |
+| 왕십리행 열차입니다 (방송) | This train is bound for Wangsimni. | 방송과 안내판의 말이에요. Wangsimni-bound라고도 적어요 |
+| 왕십리까지 가요? | Does it go all the way to Wangsimni? | 중간에서 끝나는 열차가 있을 때 물어요 |
+| 강남 방면이요 | toward Gangnam / in the Gangnam direction | 종점이 아니라 그쪽으로 간다는 말이에요 |
+| 북쪽으로 가는 열차 | a northbound train | 남쪽은 southbound예요. 뉴욕에서는 uptown, downtown이라고 해요 |
+| 급행이에요, 완행이에요? | Is this the express or the local? | local은 모든 역에 서요 |
+| 막차가 몇 시예요? | When's the last train? | 첫차는 the first train이에요 |
 
 ### 안에서
 
@@ -102,6 +129,12 @@
 > **Nina**: Okay, this is us.
 
 마지막 **this is us**는 "우리 여기서 내려요"예요. 혼자 내릴 때는 "This is me"라고도 해요. 일행에게 편하게 하는 말이고, 모르는 사람에게는 "This is my stop"이 알아듣기 쉬워요.
+
+## 네이티브 팁
+
+- **대화에서는 "the train to …"예요.** bound for는 방송과 안내판의 말이에요. 친구에게는 "Take the train to Wangsimni"라고 해요.
+- **노선은 색으로도 불러요.** "Take the green line." 서울 2호선처럼 색이 있는 노선이면 어디서나 통해요.
+- **길을 막고 있을 때는 "Sorry!" 한마디와 함께 비켜요.** 문 앞에 섰다면 잠깐 내렸다가 다시 타요. 말보다 몸짓이 먼저예요.
 
 ## 이럴 땐 조심해요
 

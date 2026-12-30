@@ -33,6 +33,21 @@ Jisoo, a made-up person, is taking a room booking over the phone. At first Jisoo
 
 Compare the first three lines. They go from "say that again" to "the last part" to "fifteen or fifty?" **The question gets narrower each time.** The narrower you ask, the less the other person has to repeat.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **repeat** (다시 말하다) | ri-**PEET** [rɪˈpit] | Could you repeat that? |
+| **catch** (알아듣다) | **KACH** [kætʃ] | I didn't catch your name. |
+| **exactly** (정확히) | ig-**ZAKT**-lee [ɪɡˈzæktli] | What exactly do you mean? |
+| **moment** (잠깐) | **MOH**-muhnt [ˈmoʊmənt] | Give me a moment. |
+| **slowly** (천천히) | **SLOH**-lee [ˈsloʊli] | Could you speak more slowly? |
+| **actually** (사실은) | **AK**-choo-uh-lee [ˈækˌtʃuəli] | Actually, let me check. |
+| **let me see** (어디 보자) | **LEM**-ee-**SEE** | Let me see. Maybe Thursday? |
+| **hang on** (잠깐만) | **HANG**-**AHN** | Hang on, I'll look it up. |
+
 ## Lines to choose from
 
 ### To hear it again
@@ -79,6 +94,12 @@ In this call, only the number and the end got lost. Try reading Jisoo's lines ou
 > **Taylor**: Perfect, thanks.
 
 *Fifteen* and *fifty* put their weight in different places: fif**TEEN** at the end, **FIF**ty at the front. But when another word follows, as in *fifteen people*, the weight can move forward. That is why native speakers, too, check with "One five?"
+
+## How people really do it
+
+- **They think aloud.** "Hmm, let me see …" If you are silent, people suppose that you did not hear. A sound makes them wait.
+- **They repeat the question slowly.** "What do I like about it …" It buys time, and shows that you heard it right.
+- **"Good question" buys time as well.** It is praise, and it gives you three seconds. Once is enough, since people notice.
 
 ## Where it breaks
 
