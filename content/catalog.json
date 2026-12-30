@@ -1029,6 +1029,19 @@
               ]
             },
             {
+              "slug": "tenses",
+              "title": "했어요, 하고 있어요, 할 거예요(시제)",
+              "titleEn": "Past, Now, and Ahead (Tenses)",
+              "pages": [
+                "tense-map",
+                "did-or-have-done",
+                "have-been",
+                "was-doing-used-to",
+                "will-or-going-to",
+                "supposed-to"
+              ]
+            },
+            {
               "slug": "sounds-and-small-words",
               "title": "소리와 작은 말",
               "titleEn": "Sounds and Small Words",
