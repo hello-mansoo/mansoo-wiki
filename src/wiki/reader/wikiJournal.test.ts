@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('@/generated/moved.json', () => ({ default: { 'old/page': 'new/page' } }));
+
 const memory = new Map<string, string>();
 beforeEach(() => {
   memory.clear();
@@ -34,6 +36,15 @@ describe('journal', () => {
     const at = '2026-12-24T00:00:00.000Z';
     const v1 = { pages: { 'a/b': { marks: [{ id: '1', at, hash: 'h', comment: 'c' }], note: { body: 'n', updatedAt: at } } } };
     expect(parseJournal(structuredClone(v1))).toEqual(v1);
+  });
+  it('a page that moved keeps its marks and note, and the next one goes to the new address', async () => {
+    const { addMark, parseJournal } = await import('./wikiJournal');
+    const entry = { marks: [{ id: '1', at: '2026-12-24T00:00:00.000Z', hash: 'h', comment: 'c' }], note: { body: 'n', updatedAt: '2026-12-24T00:00:00.000Z' } };
+    expect(parseJournal({ pages: { 'old/page': entry } })).toEqual({ pages: { 'new/page': entry } });
+    memory.set('mansoo-wiki.journal', JSON.stringify({ pages: { 'old/page': entry } }));
+    addMark('new/page', 'h2', '');
+    expect(Object.keys(saved())).toEqual(['new/page']);
+    expect(saved()['new/page'].marks).toHaveLength(2);
   });
   it('drops entries it cannot read and keeps the rest', async () => {
     const { parseJournal } = await import('./wikiJournal');

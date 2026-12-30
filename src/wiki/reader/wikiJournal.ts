@@ -1,6 +1,7 @@
 // A reader's own record: every "이해했어요" with the line left that day, one note a page, and the pages read last.
 // It lives in this browser's localStorage only. The key of a page is its address, `topic/slug`. src/lib/bootScript.ts reads
 // the same shape before the first paint, to know which shelves home will have.
+import moved from '@/generated/moved.json';
 import { createLocalStore } from '@/lib/localStore';
 import { KEYS } from '@/lib/storageKeys';
 
@@ -8,6 +9,9 @@ export type WikiMark = { id: string; at: string; hash: string; comment: string }
 export type WikiNote = { body: string; updatedAt: string };
 export type WikiEntry = { marks: WikiMark[]; note: WikiNote | null };
 export type WikiJournal = { pages: Record<string, WikiEntry> };
+
+/** A page that changed its address keeps the marks, the note and its place among the pages read last. */
+const addressNow = (id: string) => (moved as Record<string, string>)[id] ?? id;
 
 const EMPTY: WikiEntry = { marks: [], note: null };
 const isText = (v: unknown): v is string => typeof v === 'string';
@@ -24,7 +28,7 @@ function parseEntry(raw: unknown): WikiEntry {
 export function parseJournal(raw: unknown): WikiJournal {
   const pages = (raw as WikiJournal | undefined)?.pages;
   if (!pages || typeof pages !== 'object') return { pages: {} };
-  return { pages: Object.fromEntries(Object.entries(pages).map(([id, entry]) => [id, parseEntry(entry)])) };
+  return { pages: Object.fromEntries(Object.entries(pages).map(([id, entry]) => [addressNow(id), parseEntry(entry)])) };
 }
 
 const store = createLocalStore<WikiJournal>(KEYS.journal, parseJournal);
@@ -45,6 +49,6 @@ export const removeLastMark = (id: string) => change(id, (e) => ({ ...e, marks: 
 export const saveNote = (id: string, body: string) =>
   change(id, (e) => ({ ...e, note: body.trim() ? { body: body.trimEnd(), updatedAt: new Date().toISOString() } : null }));
 
-const recent = createLocalStore<string[]>(KEYS.recent, (raw) => (Array.isArray(raw) ? raw.filter(isText).slice(0, 8) : []));
+const recent = createLocalStore<string[]>(KEYS.recent, (raw) => (Array.isArray(raw) ? raw.filter(isText).map(addressNow).slice(0, 8) : []));
 export const useRecent = recent.use;
 export const rememberRecent = (id: string) => recent.update((list) => [id, ...list.filter((x) => x !== id)].slice(0, 8));
