@@ -409,6 +409,63 @@
           ]
         },
         {
+          "slug": "infra",
+          "title": "인프라·클라우드",
+          "titleEn": "Infrastructure & Cloud",
+          "summary": "서버 한 대에서 시작해 AZ, 로드 밸런서, DNS, Cloudflare가 어떤 고장을 막으려고 하나씩 붙는지 봐요.",
+          "summaryEn": "Start with one server and see which failure each part is there to stop: zones, load balancers, DNS and Cloudflare.",
+          "sections": [
+            {
+              "slug": "big-picture",
+              "title": "큰 그림",
+              "titleEn": "The big picture",
+              "pages": [
+                "infra-map"
+              ]
+            },
+            {
+              "slug": "servers",
+              "title": "서버와 네트워크",
+              "titleEn": "Servers and networks",
+              "pages": [
+                "region-az",
+                "multi-az",
+                "vpc-subnet",
+                "load-balancer",
+                "scaling"
+              ]
+            },
+            {
+              "slug": "domains",
+              "title": "도메인과 DNS",
+              "titleEn": "Domains and DNS",
+              "pages": [
+                "domain-to-site",
+                "dns-records",
+                "dns-ttl"
+              ]
+            },
+            {
+              "slug": "edge",
+              "title": "사이트 앞단",
+              "titleEn": "In front of the site",
+              "pages": [
+                "cloudflare"
+              ]
+            },
+            {
+              "slug": "running",
+              "title": "실행과 배포",
+              "titleEn": "Running and releasing",
+              "pages": [
+                "vm-container-serverless",
+                "deploy-strategies",
+                "availability-nines"
+              ]
+            }
+          ]
+        },
+        {
           "slug": "ai-llm",
           "title": "AI·LLM",
           "titleEn": "AI & Large Language Models",
