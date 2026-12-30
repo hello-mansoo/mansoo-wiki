@@ -93,7 +93,7 @@ The name goes in as "length + letters" instead of dots. The bytes `03 77 77 77` 
 
 ## Where it breaks
 
-- **A changed address doesn't show up at once**: even after the owner changes the address, a resolver that cached it keeps the old answer until the TTL runs out. A short TTL spreads changes faster but means more questions.
+- **A changed address doesn't show up at once**: even after the owner changes the address, a resolver that cached it keeps the old answer until the TTL runs out. The [TTL page](/wiki/infra/dns-ttl) follows when everyone has switched, and what to do first to move a server without a gap.
 - **Names that don't exist**: response code (RCODE) 3 means "no such name (Name Error)" (RFC 1035 §4.1.1).
 - **UDP 512 bytes**: a UDP message without extensions is at most 512 bytes. A longer answer sets the TC (truncated) flag (§4.2.1), and the asker asks again over TCP. Today's resolvers say in their question that they can take bigger UDP answers, using the EDNS(0) extension (RFC 6891 §4.3, §6.2.3).
 - **Forgery**: plain DNS answers carry no signature, so you can be handed a fake IP. Over HTTPS, the fake server can't present a certificate for the domain, so it gets caught at TLS.
@@ -113,9 +113,9 @@ The `www.example.com.` answer expired after its 300-second TTL, but the `example
 :::
 
 ::: check
-In your own words, why lower an A record's TTL a day before moving a server?
+After answering at 0 s, the example server stops. What happens if you ask for the same name at 100 s and at 400 s?
 
-Resolvers cache the old address for as long as the TTL they received. Lowering the TTL in advance shortens how long the old address lingers in caches after the move.
+At 100 s you get an answer: the 300-second TTL hasn't run out, so the cache replies. At 400 s the cached answer has expired and the example server must be asked, but it doesn't reply, so by the basic rules the lookup fails.
 :::
 
 ::: check

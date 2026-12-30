@@ -72,6 +72,15 @@ test('home shows the cover and every topic, and a topic opens a page @phone @saf
   await noSideScroll(page);
 });
 
+test('a page that moved to another topic opens at its new address and keeps the mark', async ({ page }) => {
+  const [from, to] = Object.entries(JSON.parse(readFileSync('content/moved.json', 'utf8')) as Record<string, string>)[0];
+  await page.goto('/');
+  await page.evaluate((id) => localStorage.setItem('mansoo-wiki.journal', JSON.stringify({ pages: { [id]: { marks: [{ id: '1', at: '2026-12-25T00:00:00.000Z', hash: '', comment: '' }], note: null } } })), from);
+  await page.goto(`/${from}`);
+  await expect(page).toHaveURL(`/${to}`);
+  await expect(page.locator('.wiki-bar__read')).toHaveClass(/has/);
+});
+
 test('"이해했어요", its comment and the note stay in this browser only @phone @safari', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (r) => r.method() !== 'GET' && sent.push(r.url()));

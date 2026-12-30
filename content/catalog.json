@@ -343,8 +343,7 @@
                 "http",
                 "https-tls",
                 "dns",
-                "url-to-page",
-                "security-group-ip"
+                "url-to-page"
               ]
             },
             {
@@ -356,8 +355,7 @@
                 "public-key-signature",
                 "authn-authz",
                 "cookie-session-storage",
-                "web-attacks-xss-csrf",
-                "cache-cdn"
+                "web-attacks-xss-csrf"
               ]
             },
             {
@@ -378,6 +376,7 @@
               "title": "캐싱",
               "titleEn": "Caching",
               "pages": [
+                "cache-cdn",
                 "caching-where",
                 "cache-lifetime"
               ]
@@ -431,6 +430,7 @@
                 "region-az",
                 "multi-az",
                 "vpc-subnet",
+                "security-group-ip",
                 "load-balancer",
                 "scaling"
               ]

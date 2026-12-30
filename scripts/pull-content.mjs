@@ -60,7 +60,8 @@ const target = path.join(root, 'content');
 const here = new Map();
 if (existsSync(target))
   for (const entry of readdirSync(target, { recursive: true, withFileTypes: true }))
-    if (entry.isFile() && !entry.name.startsWith('.')) {
+    // moved.json is this site's own: the source knows only where a page is now
+    if (entry.isFile() && !entry.name.startsWith('.') && entry.name !== 'moved.json') {
       const file = path.join(entry.parentPath, entry.name);
       here.set(path.relative(target, file).split(path.sep).join('/'), readFileSync(file, 'utf8'));
     }

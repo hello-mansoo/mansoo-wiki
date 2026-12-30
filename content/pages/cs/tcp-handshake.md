@@ -12,7 +12,7 @@
     {"to":"cs/network-layers","kind":"builds_on","reason":"계층 모델에서 TCP는 IP 위에 앉아 있고, IP는 조각을 잃거나 늦게 배달해도 알려 주지 않아요. 그래서 TCP 3단계 악수가 늦게 도착한 옛 연결 요청까지 대비해야 해요."},
     {"to":"cs/https-tls","kind":"then","reason":"HTTPS는 TCP 3단계 악수로 연결을 먼저 맺은 뒤 그 위에서 TLS 악수를 시작해요. 그래서 첫 요청을 보내기 전에 두 악수의 왕복 시간이 모두 들어요."},
     {"to":"cs/url-to-page","kind":"applies","reason":"주소창에 URL을 치면 DNS로 서버 주소를 찾은 다음 브라우저가 그 서버와 TCP 3단계 악수를 해요. URL이 페이지가 되기까지의 순서 속에서 이 악수가 어디에 끼는지 볼 수 있어요."},
-    {"to":"cs/security-group-ip","kind":"related","reason":"보안 그룹이 허용하지 않은 SYN을 조용히 버리면, 클라이언트는 TCP 재전송 규칙대로 SYN을 다시 보내다가 '시간 초과'를 내요. 보안 그룹 때문에 접속이 안 될 때 보이는 오류가 TCP 3단계 악수에서 시작돼요."}
+    {"to":"infra/security-group-ip","kind":"related","reason":"보안 그룹이 허용하지 않은 SYN을 조용히 버리면, 클라이언트는 TCP 재전송 규칙대로 SYN을 다시 보내다가 '시간 초과'를 내요. 보안 그룹 때문에 접속이 안 될 때 보이는 오류가 TCP 3단계 악수에서 시작돼요."}
   ],
   "sources": [
     {"title":"RFC 9293 Transmission Control Protocol (TCP), §3.3.2 State Machine Overview, §3.4 Sequence Numbers, §3.4.1 Initial Sequence Number Selection, §3.5 Establishing a Connection (Figures 6, 8), §3.6 Closing a Connection (Figure 12), §3.6.1, §3.8.1, §3.8.3, §4 Glossary","url":"https://www.rfc-editor.org/rfc/rfc9293","publisher":"IETF","kind":"official","accessed":"2026-12-22"},

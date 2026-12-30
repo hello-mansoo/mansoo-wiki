@@ -10,6 +10,7 @@ content/
   topics/<topic>.md      <topic>.en.md  The introduction of a topic
   pages/<topic>/<page>.md               The page in Korean, with all its details
   pages/<topic>/<page>.en.md            The same page in English
+  moved.json                            Pages that changed their address, old to new
 ```
 
 1. Write the two page files. File and folder names are lowercase words joined by `-`. They become the address: `/<topic>/<page>`.
@@ -61,6 +62,10 @@ content/
 **The English file** needs only `title` and `summary` at the top, then the whole text. Its figures are translated too.
 
 Link to other pages as `[text](/wiki/<topic>/<page>)`.
+
+**Which topic?** Look for the term first (`grep -rl "<term>" content/pages`). If a page explains it already, improve that page or link to it. `cs` is about how things work (IP, DNS lookups, TLS, HTTP caching). `infra` is about running them (where servers go, who gets in, DNS records, releases).
+
+**Moving a page** to another topic or renaming it changes its address. Add a line `"<old topic>/<old page>": "<new topic>/<new page>"` to `content/moved.json` and leave it there. The old address then leads to the new one, and readers keep their marks and notes.
 
 ## 2. Follow the page order
 

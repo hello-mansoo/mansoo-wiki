@@ -11,7 +11,7 @@
     {"to":"philosophy/problem-of-induction","kind":"then","reason":"데카르트가 지금 눈앞의 세계를 의심했다면, 흄은 내일도 오늘과 같으리라는 믿음에 까닭이 있는지 물어요. 의심이 향하는 곳이 달라져요."},
     {"to":"philosophy/falsifiability","kind":"contrasts","reason":"방법적 회의는 절대 흔들리지 않는 출발점을 찾고, 반증 가능성은 흔들릴 수 있음을 인정한 채 시험을 견디는지만 봐요."},
     {"to":"philosophy/chinese-room","kind":"related","reason":"데카르트에게 남은 것은 '생각하는 나'예요. 생각한다는 것이 무엇인지, 밖에서 보고 알 수 있는지를 중국어 방이 이어서 물어요."},
-    {"to":"cs/security-group-ip","kind":"applies","reason":"보안 그룹은 처음에 아무도 들이지 않고, 규칙으로 확인된 연결만 통과시켜요. 모두 내려놓고 확인된 것만 다시 담는 순서가 같아요."}
+    {"to":"infra/security-group-ip","kind":"applies","reason":"보안 그룹은 처음에 아무도 들이지 않고, 규칙으로 확인된 연결만 통과시켜요. 모두 내려놓고 확인된 것만 다시 담는 순서가 같아요."}
   ],
   "sources": [
     {"title":"Descartes, Meditations on First Philosophy, Meditation I","url":"https://en.wikisource.org/wiki/Meditations_on_First_Philosophy/Meditation_I","publisher":"Wikisource","kind":"book","accessed":"2026-12-27"},

@@ -14,7 +14,7 @@
     {"to":"cs/sse-websocket","kind":"builds_on","reason":"웹소켓은 서버와 브라우저가 서로 먼저 말할 수 있는 길이에요. WebRTC의 제안·응답과 주소 후보는 흔히 이 길로 상대에게 전해져요."},
     {"to":"cs/https-tls","kind":"builds_on","reason":"TLS의 키 합의와 인증서 확인을 알면, 같은 일을 UDP 위에서 하는 DTLS가 WebRTC 미디어의 암호 키를 만드는 과정이 읽혀요."},
     {"to":"cs/public-key-signature","kind":"builds_on","reason":"인증서와 해시를 알면, WebRTC가 인증서의 지문을 시그널링으로 미리 보내 두고 DTLS 악수 때 대조하는 이유가 보여요."},
-    {"to":"cs/security-group-ip","kind":"related","reason":"보안 그룹은 나간 연결을 기억해 두고 돌아오는 답만 들여보내요. 집 공유기도 같은 식이라, WebRTC는 양쪽이 먼저 밖으로 보내서 들어올 길을 열어요."}
+    {"to":"infra/security-group-ip","kind":"related","reason":"보안 그룹은 나간 연결을 기억해 두고 돌아오는 답만 들여보내요. 집 공유기도 같은 식이라, WebRTC는 양쪽이 먼저 밖으로 보내서 들어올 길을 열어요."}
   ],
   "sources": [
     {"title":"WebRTC: Real-Time Communication in Browsers (W3C Recommendation, 13 March 2025) — §4.1 Introduction, §10.1 Simple Peer-to-peer Example","url":"https://www.w3.org/TR/webrtc/","publisher":"W3C","kind":"official","accessed":"2026-12-23"},
