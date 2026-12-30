@@ -44,6 +44,21 @@ With each line, the colleague knows a little more. There is one test for choosin
 
 The words changed each time Jimin moved. The first two look alike but are not. *About to leave* means still at home. *On my way* means already on the road.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **traffic** (교통량) | **TRAF**-ik [ˈtræfɪk] | I'm stuck in traffic. |
+| **commute** (통근하다) | kuh-**MYOOT** [kəˈmjut] | My commute is an hour. |
+| **arrive** (도착하다) | uh-**RYV** [əˈraɪv] | We just arrived. |
+| **transfer** (갈아타다) | **TRANS**-fer [ˈtrænsfər] | I transfer at City Hall. |
+| **subway** (지하철) | **SUHB**-way [ˈsʌbˌweɪ] | The subway is faster. |
+| **on my way** (가는 중) | ahn-my-**WAY** | I'm on my way home. |
+| **get off** (내리다) | ged-**AWF** | Get off at the next stop. |
+| **running late** (늦고 있는) | **RUN**-ing-**LAYT** | I'm running late, sorry! |
+
 ## Lines to choose from
 
 The first one in each row is the one you will hear most. The others mean nearly the same.
@@ -83,6 +98,12 @@ In messages, *I'm* is often dropped: "On my way!", "Running late", "Just got off
 2. *I'm going to work* can mean "right now, on the road" or "that is my plan". It is understood, but it leaves the place blurry.
 3. *On my way* makes it clear that you have left, so the other person can work out when you arrive.
 4. Getting out follows place, too. You stood **on** the floor of a bus, so you come **off** it. You were **in** a taxi, so you get **out**.
+
+## How people really do it
+
+- **"Almost there!" may still mean a while.** If you want to be exact, give a number: "Five minutes away."
+- **In texts, the subject disappears.** "On my way", "Running late", "Just got here." Some write *omw*.
+- **When you arrive, you may hear "You made it!"** It means "great that you are here", and it is kind even to someone who is late.
 
 ## Where it breaks
 

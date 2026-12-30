@@ -1,18 +1,17 @@
 ---
 {
-  "title": "카페와 식당에서 주문하기",
-  "titleEn": "Ordering at a Café or Restaurant",
-  "summary": "주문하고, 재료를 확인하고, 잘못 나온 음식을 바꾸고, 계산하는 영어예요",
+  "title": "식당에서 주문하기",
+  "titleEn": "Ordering at a Restaurant",
+  "summary": "자리에 앉아 메뉴를 고르고, 재료를 확인하고, 잘못 나온 음식을 바꾸는 영어예요",
   "kind": "concept",
   "difficulty": 1,
-  "tags": ["cafe","restaurant","ordering","paying"],
+  "tags": ["restaurant","ordering","allergy","menu"],
   "links": [
     {"to":"english/making-requests","kind":"applies","reason":"주문도 작은 부탁이에요. Can I와 Could I 가운데 무엇을 고를지는 부탁이 클수록 말을 더 부드럽게 한다는 같은 기준으로 정해요."},
     {"to":"english/one-line-many-ways","kind":"related","reason":"직원이 더 드릴지 물을 때의 '괜찮아요'가 그 문서의 첫 장면이에요. 거절인데도 I'm good, thanks처럼 good이 들어가는 까닭을 볼 수 있어요."},
     {"to":"english/thanks-and-sorry","kind":"related","reason":"직원을 부를 때는 Excuse me, 음식이 잘못 나왔을 때는 Sorry로 말을 열어요. 두 말이 언제 갈리는지를 그 문서가 나눠 줘요."}
   ],
   "sources": [
-    {"title":"to go: Is that for here or to go?","url":"https://dictionary.cambridge.org/dictionary/english/to-go","publisher":"Cambridge Dictionary","kind":"official","accessed":"2026-12-27"},
     {"title":"get: Can I get a Coke?","url":"https://www.oxfordlearnersdictionaries.com/definition/english/get","publisher":"Oxford Learner's Dictionaries","kind":"official","accessed":"2026-12-27"},
     {"title":"bill (North American English usually check): Could we have the bill, please?","url":"https://www.oxfordlearnersdictionaries.com/definition/english/bill_1","publisher":"Oxford Learner's Dictionaries","kind":"official","accessed":"2026-12-27"},
     {"title":"Ordering in a café","url":"https://learnenglish.britishcouncil.org/free-resources/listening/a1/ordering-cafe","publisher":"British Council LearnEnglish","kind":"course","accessed":"2026-12-27"},
@@ -23,15 +22,15 @@
 ---
 ## 왜 필요해요?
 
-카페 계산대 앞이에요. "라테 한 잔 주세요"를 떠올리고 '주다'를 옮기면 *Please give me a latte*가 돼요. please까지 붙였는데도 조금 세게 들려요. give me는 상대에게 **하라고 시키는 말**이거든요.
+식당에 앉았어요. "파스타 주세요"를 떠올리고 '주다'를 옮기면 *Please give me the pasta*가 돼요. please까지 붙였는데도 조금 세게 들려요. give me는 상대에게 **하라고 시키는 말**이거든요.
 
-영어 주문은 주어가 달라요. '당신이 주세요'가 아니라 '**제가** 받을 수 있을까요?'예요. 그래서 **Can I get a latte?**라고 해요. 이 틀 하나면 물도, 포크도, 계산서도 같은 방법으로 부탁할 수 있어요.
+영어 주문은 주어가 달라요. '당신이 주세요'가 아니라 '**제가** 받을 수 있을까요?'예요. 그래서 **Can I get the pasta?**라고 해요. 이 틀 하나면 물도, 포크도, 계산서도 같은 방법으로 부탁할 수 있어요.
 
 ## 이름부터 알고 가요
 
 - **Can I get … / Could I have …**: 주문할 때 가장 많이 쓰는 틀이에요. 뒤에 원하는 것만 넣어요.
 - **I'll have …**: "저는 …로 할게요"예요. 메뉴를 보고 정한 순간에 써요.
-- **for here / to go**: 먹고 가기와 가져가기예요. 영국에서는 eat in / take away라고 해요.
+- **appetizer / entrée**: 전채와 주요리예요. 미국에서는 entrée가 주요리이고, 영국에서는 starter와 main이라고 해요.
 - **check / bill**: 식당 계산서예요. 미국은 check, 영국은 bill이에요.
 - **split**: 나누다예요. "split the bill"은 '나눠서 내다'예요.
 
@@ -47,6 +46,21 @@
 
 주문은 Can I, Could we, I'll처럼 **나와 우리**로 시작했어요. 음식이 잘못 나왔을 때도 "당신이 틀렸어요"가 아니라 "**제가** 시킨 건 파스타예요"라고 했고요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **menu** 메뉴 | **메**뉴 [ˈmɛnju] | Could we see the menu? (메뉴 좀 볼 수 있을까요?) |
+| **appetizer** 전채 | **애**퍼타이저 [ˈæpəˌtaɪzər] | Let's share an appetizer. (전채 하나 나눠 먹어요.) |
+| **recommend** 추천하다 | 레커**멘**드 [ˌrɛkəˈmɛnd] | What do you recommend? (뭘 추천하세요?) |
+| **allergic** 알레르기가 있는 | 얼**러**직 [əˈlɝdʒɪk] | I'm allergic to nuts. (견과류 알레르기가 있어요.) |
+| **vegetarian** 채식의 | 베지**테**리언 [ˌvɛdʒəˈtɛˌriən] | Is this vegetarian? (이거 채식이에요?) |
+| **dessert** 디저트 | 디**저**트 [dɪˈzɝt] | No room for dessert. (디저트 들어갈 자리가 없어요.) |
+| **I'll have the** …로 할게요 | **아**일**해**브더 | I'll have the salmon. (연어로 할게요.) |
+| **medium rare** 미디엄 레어 | 미디엄**레**어 | Medium rare, please. (미디엄 레어로요.) |
+
 ## 골라 쓰는 표현
 
 앞에 있는 것이 가장 두루 쓰는 말이에요.
@@ -55,10 +69,11 @@
 
 | 하고 싶은 말 | 이렇게 말해요 | 이런 느낌이에요 |
 |---|---|---|
-| 라테 한 잔 주세요 | Can I get a latte, please? / Could I have a latte, please? | 앞은 편하고 미국에서 흔해요. 뒤는 어디서나 공손해요 |
+| 두 명이요 | Hi, a table for two, please. | 들어가자마자 해요. 예약했다면 "I have a reservation under Yuna."예요 |
+| 파스타 주세요 | Can I get the pasta, please? / Could I have the pasta, please? | 앞은 편하고 미국에서 흔해요. 뒤는 어디서나 공손해요 |
 | 파스타로 할게요 | I'll have the pasta, please. | 고른 다음에 써요. 직원이 "What can I get you?" 하면 이걸로 답해요 |
-| 드시고 가세요, 가져가세요? | For here or to go? / Eat in or take away? | 내가 듣는 말이에요. 앞은 미국, 뒤는 영국이에요 |
-| 가져갈게요 | To go, please. / Take away, please. | 들은 말을 그대로 돌려주면 돼요 |
+| 뭐가 제일 잘 나가요? | What's popular here? / What would you recommend? | 직원이 아주 반기는 질문이에요 |
+| 나눠 먹을 거예요 | We're going to share these. | 앞접시를 가져다줘요 |
 | 이게 다예요 | That's it, thanks. | "Anything else?"에 대한 대답이에요 |
 | 저도 같은 걸로요 | Same for me, please. | 앞사람이 막 주문했을 때 써요 |
 
@@ -80,36 +95,35 @@
 | 나눠서 낼게요 | Can we split it, please? | 똑같이 나눌 때 좋아요. 각자 먹은 만큼은 "Can we pay separately?"예요 |
 | 남은 것 싸 주세요 | Could I get a box for this, please? | 음식을 가리키며 말해요. 미국 식당에서 흔한 부탁이에요 |
 
-카페에서는 이렇게 오가요.
+식당에서는 이렇게 오가요.
 
-> **Barista**: Hi, what can I get you?
+> **Server**: Hi, are you ready to order?
 >
-> **Yuna**: Hi, can I get an iced latte, please?
+> **Yuna**: Almost. What's popular here?
 >
-> **Barista**: Sure. For here or to go?
+> **Server**: The mushroom pasta is really good.
 >
-> **Yuna**: To go, please. And are there any nuts in the brownie?
+> **Yuna**: Are there any nuts in it? I'm allergic.
 >
-> **Barista**: Yeah, there are walnuts in it.
+> **Server**: Let me check with the kitchen. ... No nuts, you're fine.
 >
-> **Yuna**: Ah, I'm allergic. Just the latte, then.
+> **Yuna**: Great, I'll have that, please.
 >
-> **Barista**: No problem. Anything else?
+> **Server**: Anything to drink?
 >
-> **Yuna**: That's it, thanks.
->
-> **Barista**: Can I get a name for the order?
->
-> **Yuna**: It's Yuna. Y, U, N, A.
+> **Yuna**: Just water is fine, thanks.
 
-이름을 묻는 건 음료가 나왔을 때 부르려고 하는 거예요. 한 글자씩 불러 주면 편해요.
+## 네이티브 팁
+
+- **메뉴를 못 골랐으면 직원에게 물어요.** "What's good here?" 가장 잘 나가는 음식을 알려 줘요.
+- **메뉴판을 손으로 짚어도 돼요.** "Can I get this one?" 이름을 읽기 어려울 때 모두가 이렇게 해요.
+- **남은 음식은 싸 달라고 해요.** "Can I get a box for this?" 미국에서는 흔한 일이라 눈치 볼 필요가 없어요.
 
 ## 이럴 땐 조심해요
 
-- ***Give me a latte*는 시키는 말로 들려요.** 친한 친구끼리라면 몰라도 가게에서는 "Can I get"이 안전해요. *I want a latte*도 뜻은 통하지만 조금 투박해서, "I'd like a latte, please"가 더 부드러워요.
+- ***Give me the pasta*는 시키는 말로 들려요.** 친한 친구끼리라면 몰라도 식당에서는 "Can I get"이 안전해요. *I want the pasta*도 뜻은 통하지만 조금 투박해서, "I'd like the pasta, please"가 더 부드러워요.
 - **서비스로 주는 음식은 *service*가 아니에요.** 가게가 공짜로 내는 건 "It's **on the house**"라고 해요. service는 직원이 해 주는 응대예요.
 - ***Dutch pay* 대신 split을 써요.** "Let's split it"이면 충분해요. go Dutch라는 말도 있지만 계산대에서 직원에게는 split이 바로 통해요.
-- **eat in에는 다른 뜻도 있어요.** 카페에서는 '먹고 가기'지만, 친구가 "Let's eat in tonight"라고 하면 '나가지 말고 집에서 먹자'예요.
 - ***Hey!* 하고 크게 부르지 않아요.** 눈을 맞추고 손을 살짝 들거나, 가까이 왔을 때 "Excuse me"라고 해요.
 
 ::: edge
@@ -121,9 +135,9 @@
 영어를 가리고, 상황만 보고 소리 내어 말해 보세요.
 
 ::: check
-"아이스 아메리카노 한 잔 주세요. 가져갈게요."
+메뉴를 다 골랐어요. 버섯 파스타로 할래요.
 
-Can I get an iced americano to go, please? *ice americano*가 아니라 끝에 d가 붙은 iced예요. to go는 문장 끝에 바로 붙여도 돼요.
+I'll have the mushroom pasta, please. 고른 다음에는 I'll have예요. *I am mushroom pasta*라고 하면 내가 파스타가 돼요.
 :::
 
 ::: check
@@ -145,7 +159,7 @@ Could we get the check, please? 계산서가 오면 Can we split it, please? 런
 :::
 
 ::: check
-안 보고 해 보기: 내가 늘 마시는 음료를 영어로 주문해 보세요. 음료와 크기, 바꾸고 싶은 것 하나, 먹고 갈지 가져갈지, 마지막 한마디예요.
+안 보고 해 보기: 자리에 앉아서 주문을 마칠 때까지 네 마디를 이어 보세요. 인기 메뉴 묻기, 고르기, 빼고 싶은 재료, 이게 다예요.
 
-Can I get a large iced latte, please? → With oat milk, please. → For here. → That's it, thanks. 이 네 마디가 입에 붙으면 어느 카페에서든 쓸 수 있어요.
+What's popular here? → I'll have the pasta, please. → No onions, please. → That's it, thanks. 이 네 마디면 어느 식당에서든 주문을 끝낼 수 있어요.
 :::

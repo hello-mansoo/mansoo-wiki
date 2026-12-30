@@ -69,6 +69,21 @@
 
 한국어 줄은 여섯 번 모두 '괜찮아요'인데 영어는 여섯 번 다 달라요. 마지막 두 칸은 질문까지 똑같았어요. "It's pretty good!"은 마음에 든다는 말이고, "It's fine."은 불만은 없다는 정도예요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **context** 맥락 | **칸**텍스트 [ˈkɑntɛkst] | It depends on the context. (맥락에 따라 달라요.) |
+| **literally** 말 그대로 | **리**터럴리 [ˈlɪtərəli] | It literally means "take care." (말 그대로는 '돌봐 줘'예요.) |
+| **situation** 상황 | 시추**에**이션 [ˌsɪtʃuˈeɪʃən] | It's an awkward situation. (어색한 상황이에요.) |
+| **awkward** 어색한 | **아**쿼드 [ˈɑkwərd] | That was a bit awkward. (좀 어색했어요.) |
+| **burden** 부담 | **버**든 [ˈbɝdən] | I don't want to be a burden. (부담을 주고 싶지 않아요.) |
+| **appreciate** 고맙게 여기다 | 어프**리**시에이트 [əˈpriʃiˌeɪt] | I really appreciate it. (정말 고마워요.) |
+| **no worries** 괜찮아요 | 노**워**리즈 | No worries, take your time. (괜찮아요, 천천히 해요.) |
+| **that's a shame** 아쉽네요 | 댓처**셰**임 | You can't come? That's a shame. (못 와요? 아쉽네요.) |
+
 ## 골라 쓰는 표현
 
 앞에 있는 것이 가장 두루 쓰기 좋은 말이에요.
@@ -163,6 +178,12 @@
 2. 영어 문장은 보통 맨 앞에 주어가 와요. 그래서 말을 꺼내는 순간 **무엇이** 괜찮은지를 정해야 해요.
 3. 내가 괜찮으면 **I'm** good, I'm okay. 방금 일어난 일이나 제안이 괜찮으면 **That** works, **It's** okay. 음식이나 물건이 괜찮으면 **It's** pretty good이에요. 문법책의 규칙은 아니고, 첫마디를 고를 때 쓰는 기억법이에요.
 4. 한국어에는 일을 마친 사람에게 하는 정해진 인사(수고하셨습니다)가 있어요. 영어에는 그 자리에 정해진 말이 없어서, 고마움이나 칭찬이나 작별 인사 가운데 하나를 골라요.
+
+## 네이티브 팁
+
+- **짧은 말에 한마디를 얹어요.** "Nice."만 하면 건조해요. "Nice, that looks great!"처럼 무엇이 좋은지 붙이면 마음이 전해져요.
+- **"수고하셨습니다" 자리에는 내일이 와요.** 퇴근길 인사는 "Have a good night!"이나 "See you tomorrow!"예요. 지난 일을 치하하기보다 다음을 말해요.
+- **모르겠으면 상대의 말을 그대로 돌려줘요.** "Have a good one!"을 들으면 "You too!"예요. 두 단어로 거의 모든 인사에 답할 수 있어요.
 
 ## 이럴 땐 조심해요
 

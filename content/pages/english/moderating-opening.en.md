@@ -119,6 +119,21 @@ On stage: look at Siobhan while you ask, then turn to the audience. Siobhan will
 
 That is 224 words. At an easy 120 words a minute it takes a little under two minutes. The opening still gets five, because sitting down, raising hands and clapping take time.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **moderator** (진행자) | **MAH**-duh-ray-der [ˈmɑdəˌreɪtər] | I'm your moderator tonight. |
+| **panelist** (토론자) | **PAN**-uh-luhst [ˈpænələst] | Let's meet our panelists. |
+| **introduce** (소개하다) | in-truh-**DOOS** [ˌɪntrəˈdus] | Let me introduce our speaker. |
+| **applause** (박수) | uh-**PLAWZ** [əˈplɔz] | Thank you for the applause. |
+| **microphone** (마이크) | **MY**-kruh-fohn [ˈmaɪkrəˌfoʊn] | Is the microphone on? |
+| **volunteer** (자원봉사자) | vah-luhn-**TEER** [ˌvɑlənˈtɪr] | Thanks to our volunteers. |
+| **a round of applause** (큰 박수) | uh-**ROWN**-duh-vuh-**PLAWZ** | A round of applause, please! |
+| **let's get started** (시작할게요) | lets-get-**STAR**-did | Okay, let's get started. |
+
 ## Lines to choose from
 
 Use these to fit the script to your own event. The first line in each row is the easier one to use anywhere.
@@ -173,6 +188,12 @@ Why do the names come last in "Please join me in welcoming"? People clap **the m
 3. An introduction answers one question: "Why should I listen to this person?" The first fact is the answer ("runs the payments team"). The second ties the name to the face ("nine years").
 4. The full bio is already on the event page. At one minute each, three of them take three minutes, which is one question less in the discussion.
 5. The first question is a warm-up for the speaker. Ask about **something that happened** and the answer is ready, and the audience can picture it. Definitions and predictions are harder, so they come later.
+
+## How people really do it
+
+- **They do not read a script but keep words on a card.** Names, numbers, the order. The sentences may differ every time.
+- **The host claps first.** Raise your hands and start, and the audience follows. That is quicker than asking.
+- **They ask how to say the names beforehand.** "How do you say your name?" It prevents a mistake on stage, and the speaker feels respected.
 
 ## Where it breaks
 

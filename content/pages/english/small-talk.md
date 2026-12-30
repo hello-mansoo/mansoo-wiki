@@ -78,6 +78,21 @@ Dana의 말까지 넣으면 이런 대화예요. 두 사람 몫을 다 소리 �
 >
 > **Soyeon**: Let's keep in touch. Are you on LinkedIn?
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **weather** 날씨 | **웨**더 [ˈwɛðər] | Nice weather, isn't it? (날씨 좋죠?) |
+| **weekend** 주말 | **위**켄드 [ˈwiˌkɛnd] | How was your weekend? (주말 어땠어요?) |
+| **neighbor** 이웃 | **네**이버 [ˈneɪbər] | She's my neighbor. (제 이웃이에요.) |
+| **interesting** 흥미로운 | **인**트러스팅 [ˈɪntrəstɪŋ] | Oh, that's interesting! (오, 재미있네요!) |
+| **definitely** 당연히 | **데**프너틀리 [ˈdɛfənətli] | I'll definitely try it. (꼭 해 볼게요.) |
+| **colleague** 동료 | **칼**리그 [ˈkɑliɡ] | This is my colleague Sam. (제 동료 샘이에요.) |
+| **how's it going** 잘 지내요? | 하우짓**고**잉 | Hey, how's it going? (안녕, 잘 지내?) |
+| **nice talking to you** 얘기 즐거웠어요 | 나이스**터**킹터유 | It was nice talking to you. (얘기 즐거웠어요.) |
+
 ## 골라 쓰는 표현
 
 맨 앞에 있는 것이 가장 쓰기 쉬운 말이에요.
@@ -109,6 +124,12 @@ Dana의 말까지 넣으면 이런 대화예요. 두 사람 몫을 다 소리 �
 | 바쁘실 텐데 이만 놓아드릴게요 | I'll let you go. / I'll let you get back to it. | 앞은 전화를 끊을 때 자주 써요. 면접관처럼 어려운 상대에게는 쓰지 않아요 |
 | 얘기 즐거웠어요 | It was great talking to you. / Nice meeting you! | 뒤는 오늘 처음 만난 사람에게 써요 |
 | 연락하고 지내요 | Let's keep in touch. | "Are you on LinkedIn?"을 붙이면 빈말이 되지 않아요 |
+
+## 네이티브 팁
+
+- **날씨는 뻔해도 잘 통해요.** "Can you believe this weather?"는 정보가 아니라 '말 걸어도 돼요?'라는 신호예요.
+- **대답 끝에 갈고리를 하나 남겨요.** "Good, I just got back from Busan." 상대가 물어볼 거리가 생겨요.
+- **이름을 잊었으면 솔직하게 물어요.** "I'm so sorry, what was your name again?" 다들 그래서 아무도 기분 나빠하지 않아요.
 
 ## 이럴 땐 조심해요
 

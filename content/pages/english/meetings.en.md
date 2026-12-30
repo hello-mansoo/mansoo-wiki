@@ -27,6 +27,21 @@ On a video call, Alex says, "I think we should ship on Friday." You are worried 
 
 In six lines, what everyone knows went from "Friday?" to "Monday at ten, notes by Thursday". That is how opinions become a decision.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **agenda** (회의 안건) | uh-**JEN**-duh [əˈdʒɛndə] | What's on the agenda? |
+| **agree** (동의하다) | uh-**GREE** [əˈɡri] | I agree with you. |
+| **schedule** (일정) | **SKEJ**-uul [ˈskɛdʒʊl] | We're behind schedule. |
+| **minutes** (회의록) | **MIN**-uhts [ˈmɪnəts] | Who's taking minutes? |
+| **priority** (우선순위) | pry-**AW**-ruh-dee [praɪˈɔrəti] | What's our top priority? |
+| **decision** (결정) | di-**SIZH**-uhn [dɪˈsɪʒən] | Let's make a decision. |
+| **you're on mute** (음소거 상태예요) | yer-ahn-**MYOOT** | Sam, you're on mute. |
+| **can everyone hear me** (다들 들리세요?) | kun-ev-ree-wun-**HEER**-mee | Hi, can everyone hear me? |
+
 ## Lines to choose from
 
 ### Starting, and on a video call
@@ -82,6 +97,12 @@ A real meeting goes like this.
 > **Jimin**: So just to confirm, we're shipping on Monday at ten? Great. I'll write the release notes by Thursday.
 
 "Monday it is" settles the matter: Monday, then. It is a handy line for closing a discussion.
+
+## How people really do it
+
+- **The greeting comes before the business.** In the first minute people talk about the weekend. Do not wait in silence. Add a line of your own.
+- **They put a small cushion before an opinion.** "I might be wrong, but …" or "Just a thought." Thrown lightly, it is caught lightly.
+- **They say their task aloud before leaving.** "So I'll send the draft by Thursday, right?" The promise is firm before any notes are written.
 
 ## Where it breaks
 

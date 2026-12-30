@@ -53,6 +53,21 @@ With Sam's side added, it goes like this.
 >
 > **Yuna**: Anyway, I should get going. See you Thursday!
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **whatever** (뭐든지) | wuh-**TEV**-er [ˌwʌˈtɛvər] | Whatever you like is fine. |
+| **either** (둘 중 아무거나) | **EE**-ther [ˈiðər] | Either is fine with me. |
+| **probably** (아마) | **PRAH**-buh-blee [ˈprɑbəˌbli] | I'll probably be late. |
+| **anyway** (아무튼) | **EN**-ee-way [ˈɛniˌweɪ] | Anyway, I should go. |
+| **honestly** (솔직히) | **AH**-nuhst-lee [ˈɑnəstli] | Honestly, I forgot. |
+| **sounds good** (좋아요) | sowndz-**GUUD** | Seven? Sounds good. |
+| **got it** (알겠어요) | **GAH**-dit | Got it, thanks! |
+| **never mind** (신경 쓰지 마) | nev-er-**MYND** | Never mind, I found it. |
+
 ## Lines to choose from
 
 ### Accepting and letting go
@@ -84,6 +99,12 @@ With Sam's side added, it goes like this.
 | Well done (잘됐네요, 잘했어요) | Good for you! | Cheers for what someone did. Use a bright voice |
 | So, as I was saying (아무튼) | Anyway, … | Goes back to the point, or ends the talk |
 | I have to leave (이제 가 볼게요) | I should get going. | Often comes right after *anyway* |
+
+## How people really do it
+
+- **Three lines carry most conversations.** "Sounds good.", "Got it.", "No worries." Add "Really?", and you can play the listener nearly anywhere.
+- **They double a word.** "Okay, okay.", "Yeah, yeah, no problem." Quick, it means "sure, don't worry". Slow and low, it means "stop bothering me".
+- **"Anyway, …" is the sign for the end.** When you hear it, get ready to say goodbye.
 
 ## Where it breaks
 

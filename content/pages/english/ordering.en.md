@@ -1,20 +1,20 @@
 ---
 {
-  "title": "Ordering at a café or restaurant",
-  "summary": "Placing an order, asking what is in it, fixing a mix-up kindly, and paying"
+  "title": "Ordering at a restaurant",
+  "summary": "Choosing from the menu, asking what is in a dish, and fixing a mix-up kindly"
 }
 ---
 ## Why bother?
 
-You are at the counter, thinking (라테 한 잔 주세요). The Korean verb means "give", so the word-for-word line is *Please give me a latte*. Even with *please* it comes out a little hard, because *give me* **tells the other person what to do**.
+You are at the table, thinking (파스타 주세요). The Korean verb means "give", so the word-for-word line is *Please give me the pasta*. Even with *please* it comes out a little hard, because *give me* **tells the other person what to do**.
 
-English turns the sentence around. It is not "you give" but "can **I** have". So you say **Can I get a latte?** With that one frame you can ask for water, a fork or the check in the same way.
+English turns the sentence around. It is not "you give" but "can **I** have". So you say **Can I get the pasta?** With that one frame you can ask for water, a fork or the check in the same way.
 
 ## Names first
 
 - **Can I get … / Could I have …**: the frames you will use most. Put what you want after them.
 - **I'll have …**: "this is my choice" (저는 …로 할게요). For the moment you have made up your mind.
-- **for here / to go**: eating there or taking it with you. In Britain, *eat in* and *take away*.
+- **appetizer / entrée**: the small dish first, then the main one. In the US an *entrée* is the main dish. In Britain, *starter* and *main*.
 - **check / bill**: the piece of paper that says what you owe. *Check* in the US, *bill* in Britain.
 - **split**: divide. To *split the bill* is to share the cost.
 
@@ -30,6 +30,21 @@ Yuna, a made-up person, is having lunch with a friend. We follow only what they 
 
 The orders began with **I or we**: *Can we*, *Could we*, *I'll*. Even when the wrong plate came, it was not "you made a mistake" but "**I** ordered the pasta".
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **menu** (메뉴) | **MEN**-yoo [ˈmɛnju] | Could we see the menu? |
+| **appetizer** (전채) | **AP**-uh-ty-zer [ˈæpəˌtaɪzər] | Let's share an appetizer. |
+| **recommend** (추천하다) | reh-kuh-**MEND** [ˌrɛkəˈmɛnd] | What do you recommend? |
+| **allergic** (알레르기가 있는) | uh-**LER**-jik [əˈlɝdʒɪk] | I'm allergic to nuts. |
+| **vegetarian** (채식의) | veh-juh-**TAIR**-ee-uhn [ˌvɛdʒəˈtɛˌriən] | Is this vegetarian? |
+| **dessert** (디저트) | di-**ZERT** [dɪˈzɝt] | No room for dessert. |
+| **I'll have the** (…로 할게요) | yl-**HAV**-thuh | I'll have the salmon. |
+| **medium rare** (미디엄 레어) | mee-dee-um-**RAIR** | Medium rare, please. |
+
 ## Lines to choose from
 
 The first line in each row is the safest one anywhere.
@@ -38,10 +53,11 @@ The first line in each row is the safest one anywhere.
 
 | You want to say | Say this | How it feels |
 |---|---|---|
-| A latte (라테 한 잔 주세요) | Can I get a latte, please? / Could I have a latte, please? | The first is relaxed and common in the US. The second is polite everywhere |
+| Two of us (두 명이요) | Hi, a table for two, please. | As you walk in. With a booking: "I have a reservation under Yuna." |
+| The pasta (파스타 주세요) | Can I get the pasta, please? / Could I have the pasta, please? | The first is relaxed and common in the US. The second is polite everywhere |
 | My choice (파스타로 할게요) | I'll have the pasta, please. | After you decide. A good answer to "What can I get you?" |
-| Staying or leaving? (드시고 가세요, 가져가세요?) | For here or to go? / Eat in or take away? | You will hear this. American first, British second |
-| I'm taking it with me (가져갈게요) | To go, please. / Take away, please. | Just hand back the words you heard |
+| What do people like? (뭐가 제일 잘 나가요?) | What's popular here? / What would you recommend? | Servers enjoy this question |
+| Sharing (나눠 먹을 거예요) | We're going to share these. | They will bring extra plates |
 | Nothing more (이게 다예요) | That's it, thanks. | The answer to "Anything else?" |
 | The same (저도 같은 걸로요) | Same for me, please. | Right after someone else has ordered |
 
@@ -63,36 +79,35 @@ The first line in each row is the safest one anywhere.
 | Sharing the cost (나눠서 낼게요) | Can we split it, please? | Good for equal shares. To pay for your own food: "Can we pay separately?" |
 | Taking leftovers (남은 것 싸 주세요) | Could I get a box for this, please? | Point at the food. A common request in the US |
 
-At a café counter it goes like this.
+At the table it goes like this.
 
-> **Barista**: Hi, what can I get you?
+> **Server**: Hi, are you ready to order?
 >
-> **Yuna**: Hi, can I get an iced latte, please?
+> **Yuna**: Almost. What's popular here?
 >
-> **Barista**: Sure. For here or to go?
+> **Server**: The mushroom pasta is really good.
 >
-> **Yuna**: To go, please. And are there any nuts in the brownie?
+> **Yuna**: Are there any nuts in it? I'm allergic.
 >
-> **Barista**: Yeah, there are walnuts in it.
+> **Server**: Let me check with the kitchen. ... No nuts, you're fine.
 >
-> **Yuna**: Ah, I'm allergic. Just the latte, then.
+> **Yuna**: Great, I'll have that, please.
 >
-> **Barista**: No problem. Anything else?
+> **Server**: Anything to drink?
 >
-> **Yuna**: That's it, thanks.
->
-> **Barista**: Can I get a name for the order?
->
-> **Yuna**: It's Yuna. Y, U, N, A.
+> **Yuna**: Just water is fine, thanks.
 
-They ask for a name so that they can call you when the drink is ready. Spelling it out helps.
+## How people really do it
+
+- **If they cannot decide, they ask.** "What's good here?" The server will name what sells best.
+- **Pointing at the menu is fine.** "Can I get this one?" Everybody does it when a name is hard to read.
+- **They take the rest home.** "Can I get a box for this?" In the US that is quite normal, and nobody will look at you.
 
 ## Where it breaks
 
-- ***Give me a latte* sounds like an order to a person.** Between close friends it may pass, but in a shop "Can I get" is safe. *I want a latte* is understood but blunt, and "I'd like a latte, please" is softer.
+- ***Give me the pasta* sounds like an order to a person.** Between close friends it may pass, but in a restaurant "Can I get" is safe. *I want the pasta* is understood but blunt, and "I'd like the pasta, please" is softer.
 - **Free food from the restaurant is not *service*,** as it is in Korean (서비스). In English, "It's **on the house**." *Service* is how the staff look after you.
 - **Say *split*, not *Dutch pay*.** "Let's split it" is enough. *Go Dutch* exists, but with a server *split* works at once.
-- ***Eat in* has a second meaning.** In a café it is "for here". When a friend says "Let's eat in tonight", they mean at home.
 - **Do not call out *Hey!*** Catch the server's eye, raise a hand a little, or say "Excuse me" when they are near.
 
 ::: edge
@@ -104,13 +119,13 @@ With allergies, **being clear** comes before being polite. Do not stop at asking
 Cover the English, look only at the situation, and say your line out loud.
 
 ::: check
-You want an iced americano to take with you (아이스 아메리카노 한 잔 주세요, 가져갈게요).
+You have chosen the mushroom pasta (버섯 파스타로 할게요).
 
-Can I get an iced americano to go, please? It is *iced*, with a *d*. *To go* can sit right at the end.
+I'll have the mushroom pasta, please. Once you have decided, it is *I'll have*. *I am mushroom pasta* turns you into the dish.
 :::
 
 ::: check
-The barista asks, "Anything else?" You are done.
+The server asks, "Anything else?" You are done.
 
 That's it, thanks. A bare "No" sounds clipped, so the *thanks* helps.
 :::
@@ -128,7 +143,7 @@ Could we get the check, please? When it comes: Can we split it, please? In Londo
 :::
 
 ::: check
-Without looking: order your usual drink. The drink and its size, one change, for here or to go, and the last line.
+Without looking: four lines from sitting down to the end of the order. What is popular, your choice, something to leave out, and that's all.
 
-Can I get a large iced latte, please? → With oat milk, please. → For here. → That's it, thanks. Once these four come easily, they work in any café.
+What's popular here? → I'll have the pasta, please. → No onions, please. → That's it, thanks. These four finish an order anywhere.
 :::

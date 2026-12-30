@@ -47,6 +47,21 @@
 
 여섯 마디가 지나는 동안 모두가 아는 것이 '금요일?'에서 '월요일 열 시, 노트는 목요일까지'로 또렷해졌어요. 의견은 이렇게 결정이 돼요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **agenda** 회의 안건 | 어**젠**더 [əˈdʒɛndə] | What's on the agenda? (안건이 뭐예요?) |
+| **agree** 동의하다 | 어그**리** [əˈɡri] | I agree with you. (동의해요.) |
+| **schedule** 일정 | 스**케**줄 [ˈskɛdʒʊl] | We're behind schedule. (일정보다 늦었어요.) |
+| **minutes** 회의록 (분과 같은 낱말) | **미**니츠 [ˈmɪnəts] | Who's taking minutes? (회의록은 누가 써요?) |
+| **priority** 우선순위 | 프라이**오**러리 [praɪˈɔrəti] | What's our top priority? (가장 먼저 할 일이 뭐예요?) |
+| **decision** 결정 | 디**시**전 [dɪˈsɪʒən] | Let's make a decision. (결정합시다.) |
+| **you're on mute** 음소거 상태예요 | 유어언**뮤**트 | Sam, you're on mute. (샘, 소리가 꺼져 있어요.) |
+| **can everyone hear me** 다들 들리세요? | 캔에브리원**히**어미 | Hi, can everyone hear me? (안녕하세요, 다들 들리세요?) |
+
 ## 골라 쓰는 표현
 
 ### 시작할 때와 화상 회의에서
@@ -102,6 +117,12 @@
 > **Jimin**: So just to confirm, we're shipping on Monday at ten? Great. I'll write the release notes by Thursday.
 
 "Monday it is"는 '그럼 월요일로 해요' 하고 정하는 말이에요. 이야기를 마무리할 때 잘 써요.
+
+## 네이티브 팁
+
+- **들어오면 용건보다 인사가 먼저예요.** 첫 1분은 "How was your weekend?" 같은 말이 오가요. 조용히 기다리지 않고 한마디 거들어요.
+- **의견 앞에 작은 완충재를 놓아요.** "I might be wrong, but …"이나 "Just a thought." 가볍게 던지면 받는 쪽도 가볍게 받아요.
+- **끝나기 전에 할 일을 소리 내어 확인해요.** "So I'll send the draft by Thursday, right?" 회의록보다 먼저 약속이 굳어요.
 
 ## 이럴 땐 조심해요
 

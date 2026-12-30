@@ -54,6 +54,21 @@
 
 이 대본은 2013년 것이에요. 노선이 새로 생기면 갈아타는 노선 이름은 달라질 수 있지만, 틀은 그대로 들으면 돼요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **announcement** 안내방송 | 어**나**운스먼트 [əˈnaʊnsmənt] | Did you hear the announcement? (방송 들었어요?) |
+| **terminate** 종점이다 | **터**머네이트 [ˈtɝməˌneɪt] | This train terminates here. (이 열차는 여기가 종점이에요.) |
+| **delay** 지연(시키다) | 딜**레**이 [dɪˈleɪ] | There's a ten-minute delay. (10분 늦어지고 있어요.) |
+| **cancel** 취소하다 | **캔**설 [ˈkænsəl] | They canceled the train. (열차가 취소됐어요.) |
+| **doors** 문 | **도**어즈 [dɔrz] | The doors are closing. (문이 닫힙니다.) |
+| **approach** 다가오다 | 어프**로**치 [əˈproʊtʃ] | The train is approaching. (열차가 들어옵니다.) |
+| **mind the gap** 틈을 조심하세요 | 마인더**갭** | Please mind the gap. (틈을 조심하세요.) |
+| **stand clear of** …에서 물러서다 | 스탠드**클**리어러브 | Stand clear of the doors. (문에서 물러서 주세요.) |
+
 ## 골라 쓰는 표현
 
 여기서는 말할 문장이 아니라 **들릴 문장**을 골랐어요. 괄호 안은 그 방송을 쓴 도시나 회사예요.
@@ -97,6 +112,12 @@
 > **Doyun**: Great, thank you. I only heard "sorry".
 
 **Did you catch that?**은 "방금 들으셨어요?"예요. 여기서 catch는 말을 '알아듣다'예요.
+
+## 네이티브 팁
+
+- **못 들었으면 옆 사람에게 물어요.** "Did you catch that?" 원어민도 방송을 자주 놓쳐서, 같이 웃으며 알려 줘요.
+- **방송보다 전광판과 앱을 먼저 봐요.** "It says ten minutes on the app." 화면에 적힌 내용은 It says로 전해요.
+- **지연 소식은 한마디로 옮겨요.** 방송은 길어도 문자에는 "Train's delayed. 15 min late."이면 돼요.
 
 ## 이럴 땐 조심해요
 

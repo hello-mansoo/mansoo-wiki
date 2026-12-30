@@ -60,6 +60,21 @@ With Dana's side added, the talk goes like this. Read both parts aloud.
 >
 > **Soyeon**: Let's keep in touch. Are you on LinkedIn?
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **weather** (날씨) | **WETH**-er [ˈwɛðər] | Nice weather, isn't it? |
+| **weekend** (주말) | **WEE**-kend [ˈwiˌkɛnd] | How was your weekend? |
+| **neighbor** (이웃) | **NAY**-ber [ˈneɪbər] | She's my neighbor. |
+| **interesting** (흥미로운) | **IN**-truh-sting [ˈɪntrəstɪŋ] | Oh, that's interesting! |
+| **definitely** (당연히) | **DEF**-uh-nuht-lee [ˈdɛfənətli] | I'll definitely try it. |
+| **colleague** (동료) | **KAH**-leeg [ˈkɑliɡ] | This is my colleague Sam. |
+| **how's it going** (잘 지내요?) | how-zit-**GOH**-ing | Hey, how's it going? |
+| **nice talking to you** (얘기 즐거웠어요) | nys-**TAW**-king-tuh-yuh | It was nice talking to you. |
+
 ## Lines to choose from
 
 The first one in each row is the easiest to use.
@@ -91,6 +106,12 @@ The first one in each row is the easiest to use.
 | You must be busy (이만 놓아드릴게요) | I'll let you go. / I'll let you get back to it. | The first is common on the phone. Not for an interviewer or someone far above you |
 | I enjoyed this (얘기 즐거웠어요) | It was great talking to you. / Nice meeting you! | The second is for someone you met today |
 | Stay in contact (연락하고 지내요) | Let's keep in touch. | Add "Are you on LinkedIn?" and it becomes a real plan |
+
+## How people really do it
+
+- **The weather is dull, and it works.** "Can you believe this weather?" is not information. It asks, "May I talk to you?"
+- **They leave a hook at the end.** "Good, I just got back from Busan." Now the other person has something to ask about.
+- **If a name is gone, they simply ask.** "I'm so sorry, what was your name again?" It happens to everybody, and nobody minds.
 
 ## Where it breaks
 

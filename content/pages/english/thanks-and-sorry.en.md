@@ -32,6 +32,21 @@ This is a day with Hana, a made-up person. The listener changes from place to pl
 
 In the meeting, Hana apologizes **once** and moves straight on to "Thanks for waiting". After *Sorry, sorry, sorry*, everyone else has to say "It's okay" three times.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **appreciate** (고맙게 여기다) | uh-**PREE**-shee-ayt [əˈpriʃiˌeɪt] | I appreciate your help. |
+| **apologize** (사과하다) | uh-**PAH**-luh-jyz [əˈpɑləˌdʒaɪz] | I apologize for the delay. |
+| **sorry** (미안한) | **SAH**-ree [ˈsɑri] | Sorry I'm late. |
+| **mistake** (실수) | mi-**STAYK** [mɪˈsteɪk] | It was my mistake. |
+| **grateful** (고마워하는) | **GRAYT**-fuhl [ˈɡreɪtfəl] | I'm grateful for this chance. |
+| **welcome** (천만에요 you're와) | **WEL**-kuhm [ˈwɛlkəm] | You're welcome! |
+| **thanks for having me** (불러 줘서 고마워요) | thanks-fer-**HAV**-ing-mee | Thanks for having me tonight. |
+| **my bad** (내 실수야) | my-**BAD** | Oops, my bad. |
+
 ## Lines to choose from
 
 ### Before you disturb someone
@@ -80,6 +95,12 @@ Here is how it sounds between two people at neighbouring desks.
 > **Leo**: Of course. Sorry about that.
 >
 > **Hana**: No worries.
+
+## How people really do it
+
+- **They say what the thanks are for.** "Thanks for waiting", "Thanks for the ride." With those few words it sounds far more sincere.
+- **Where no apology is needed, try *thank you*.** If someone waited a little, "Thanks for waiting" is easier on both sides than "Sorry".
+- **Often *sorry* is no apology.** People say it when they pass, when they did not hear, and when they feel for you. The situation tells you which.
 
 ## Where it breaks
 

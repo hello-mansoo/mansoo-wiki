@@ -46,6 +46,21 @@ Two things to think about before you ask: **how long an answer do I want? And is
 
 Did you notice how the listener's job changes? Some questions need only a yes. Others ask for a person's own story. Neither kind is better. To check a line, ask a short one. To get to know someone, ask an open one.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **question** (질문) | **KWES**-chuhn [ˈkwɛstʃən] | Can I ask you a question? |
+| **curious** (궁금한) | **KYOOR**-ee-uhs [ˈkjʊriəs] | I'm just curious. |
+| **wonder** (궁금해하다) | **WUHN**-der [ˈwʌndər] | I wonder why it's closed. |
+| **specific** (구체적인) | spuh-**SIF**-ik [spəˈsɪfɪk] | Could you be more specific? |
+| **opinion** (의견) | uh-**PIN**-yuhn [əˈpɪnjən] | What's your opinion? |
+| **clarify** (분명히 하다) | **KLAIR**-uh-fy [ˈklɛrəˌfaɪ] | Could you clarify that? |
+| **do you know if** (…인지 아세요?) | doo-yuh-**NOH**-if | Do you know if it's open? |
+| **what do you do** (무슨 일 하세요?) | wuh-duh-yuh-**DOO** | So, what do you do? |
+
 ## Lines to choose from
 
 ### Asking for information
@@ -113,6 +128,12 @@ Yujin gave a name, a thank-you and one question. In front of a room, that is all
 3. One signal is enough, so the rest returns to its plain order: "where the station **is**".
 4. This is also why it sounds softer. On the surface you are asking only "do you know?", so "Sorry, I don't" is an easy answer.
 5. An open question does not decide where the answer ends. The other person can pick the part they want to tell.
+
+## How people really do it
+
+- **They open with "So" or "Quick question".** It takes away the suddenness. "Quick question: when's the deadline?"
+- **They put a guess into the question.** "Is it the printer again?" is easier to answer than "What's wrong?" If it is right, you are done. If not, the other person corrects you.
+- **A statement that goes up at the end is a question, too.** "You're coming?" Common among friends. In meetings and emails it is "Are you coming?"
 
 ## Where it breaks
 

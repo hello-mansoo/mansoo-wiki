@@ -68,6 +68,21 @@
 
 뒤로 갈수록 상대가 할 일이 어떻게 달라지는지 보셨나요? 네, 아니요만 해도 되는 질문이 있고, 자기 이야기를 꺼내야 하는 질문이 있어요. 어느 쪽이 더 좋은 질문인 건 아니에요. 줄을 확인할 때는 짧은 질문이, 사람을 알아 갈 때는 열린 질문이 맞아요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **question** 질문 | **퀘**스천 [ˈkwɛstʃən] | Can I ask you a question? (질문 하나 해도 돼요?) |
+| **curious** 궁금한 | **큐**리어스 [ˈkjʊriəs] | I'm just curious. (그냥 궁금해서요.) |
+| **wonder** 궁금해하다 | **원**더 [ˈwʌndər] | I wonder why it's closed. (왜 닫았는지 궁금하네요.) |
+| **specific** 구체적인 | 스퍼**시**픽 [spəˈsɪfɪk] | Could you be more specific? (더 구체적으로 말해 줄래요?) |
+| **opinion** 의견 | 어**피**니언 [əˈpɪnjən] | What's your opinion? (의견이 어때요?) |
+| **clarify** 분명히 하다 | **클레**러파이 [ˈklɛrəˌfaɪ] | Could you clarify that? (그 점을 분명히 해 주실래요?) |
+| **do you know if** …인지 아세요? | 두유**노**이프 | Do you know if it's open? (열었는지 아세요?) |
+| **what do you do** 무슨 일 하세요? | 워루유**두** | So, what do you do? (그런데 무슨 일 하세요?) |
+
 ## 골라 쓰는 표현
 
 ### 정보를 물을 때
@@ -135,6 +150,12 @@
 3. 신호는 한 번이면 돼요. 그래서 뒷부분은 평범한 순서로 돌아가 "where the station **is**"가 돼요.
 4. 더 부드럽게 들리는 이유도 여기 있어요. 겉으로 묻는 건 '아세요?'라서, 상대는 "Sorry, I don't"라고 편하게 답할 수 있어요.
 5. 열린 질문은 답의 끝을 정해 두지 않아요. 그래서 상대가 하고 싶은 이야기를 골라 꺼낼 수 있어요.
+
+## 네이티브 팁
+
+- **질문 앞에 "So"나 "Quick question"을 놓아요.** 갑자기 묻는 느낌이 사라져요. "Quick question: when's the deadline?"
+- **짐작을 넣어 물으면 답이 빨라요.** "What's wrong?"보다 "Is it the printer again?"이 쉬워요. 맞으면 끝이고, 틀리면 상대가 고쳐 줘요.
+- **평서문 끝을 올려도 질문이에요.** "You're coming?" 편한 사이에서 아주 흔해요. 회의나 메일에서는 "Are you coming?"으로 써요.
 
 ## 이럴 땐 조심해요
 

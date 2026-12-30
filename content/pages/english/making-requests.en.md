@@ -34,6 +34,21 @@ Minseo, a made-up person, asks for four things in one day. They start with a pen
 
 The bigger the favor, the longer the line. The more time and trouble it costs the other person, the **easier you make it to say no**. Look at the last two steps as well: a refusal, and the answer to it, can both be short and warm.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **favor** (부탁, 호의) | **FAY**-ver [ˈfeɪvər] | Could you do me a favor? |
+| **borrow** (빌리다) | **BAH**-roh [ˈbɑˌroʊ] | Can I borrow a pen? |
+| **wondering** (혹시 해서) | **WUHN**-duh-ring [ˈwʌndərɪŋ] | I was wondering if you're free. |
+| **possible** (가능한) | **PAH**-suh-buhl [ˈpɑsəbəl] | Would that be possible? |
+| **bother** (귀찮게 하다) | **BAH**-ther [ˈbɑðər] | Sorry to bother you. |
+| **afraid** (안타깝지만) | uh-**FRAYD** [əˈfreɪd] | I'm afraid I can't. |
+| **could you** (…해 주시겠어요) | **KUU**-joo | Could you hold this for me? |
+| **not at all** (전혀요) | nah-duh-**DAWL** | "Do you mind?" "Not at all." |
+
 ## Lines to choose from
 
 ### Asking
@@ -49,6 +64,19 @@ Broadly, the lines get more careful as you go down.
 | Open the window (창문 좀 열어 주시겠어요?) | Would you mind opening the window? | After *mind* it is *opening*, not *open* |
 | I need a favor (부탁 하나 해도 될까요?) | Could you do me a favor? | Goes before the request itself. Spelled *favour* in Britain |
 | Trade days with me (근무를 바꿔 주실 수 있을까 해서요) | I was wondering if you could swap shifts with me on Friday. | For a big or delicate request |
+
+### Making it softer still
+
+| Situation | Say this | What makes it soft? |
+|---|---|---|
+| Someone is busy | Sorry to bother you, but could you help me with this? | You show that you know you are interrupting |
+| They may refuse | Could you cover for me on Friday? No worries if not! | The door stays open |
+| No hurry | Whenever you have a minute, could you check this? | They choose the time |
+| Asking if it can be done | Would it be possible to move the meeting? | It is about the possibility, not the person |
+| Politely, by email | I'd really appreciate it if you could reply by Thursday. | The thanks come early |
+| A noisy neighbor | Would you mind keeping it down a little? | *A little* turns the force down |
+| Asking someone not to | I'd rather you didn't, if that's okay. | Much softer than *Don't* |
+| You need hands | Could you give me a hand? | A light way to ask for help |
 
 ### Answering
 
@@ -76,6 +104,12 @@ A big request goes like this.
 > **Alex**: Have you asked Sam? I think Sam's free that day.
 >
 > **Minseo**: Good idea. I'll ask now.
+
+## How people really do it
+
+- **They leave a door open.** "No worries if not!" makes it easy to refuse, and so people are happier to help.
+- **They ask for the time first.** "Do you have a second?" The request comes once the other person has stopped.
+- **"Can you …?" is polite enough.** Between people who are close, always saying "Could you possibly …?" creates a distance.
 
 ## Where it breaks
 

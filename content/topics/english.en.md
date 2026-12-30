@@ -1,17 +1,27 @@
 ## What you will learn
 
-You want to say that you are on your way to work, and you stop at *going to work*. The words are not the problem. People have a line of their own for that moment, and it is a different one. This topic follows one scene at a time from beginning to end and looks at which line fits as things change: leaving home, getting on and off the bus, meeting people and responding to their news, and finally standing on stage to run an event.
+You want to say that you are on your way to work, and you stop at *going to work*. The words are not the problem. People have a line of their own for that moment, and it is a different one. This topic follows one scene at a time from beginning to end and looks at which line fits, depending on **who you talk to, where you are, and what you want to get done**.
+
+Every page has the same parts. **Words and sounds** gives you the words you need and how to say them, **Lines to choose from** has sentences for each situation, and **How people really do it** shows what happens in real life.
 
 ## Suggested order
 
-1. **Choosing your words**: [One Korean line, many English ones](/wiki/english/one-line-many-ways) → [Asking questions](/wiki/english/asking-questions) → [Asking for things and saying no](/wiki/english/making-requests) → [When you didn't catch it or need a second](/wiki/english/buying-time). These carry every other scene.
-2. **Getting around**: [On my way, just got off](/wiki/english/on-my-way) → [Taking the bus and the subway](/wiki/english/bus-and-subway) → [Understanding train announcements](/wiki/english/train-announcements) → [Taking a taxi](/wiki/english/taxi). The easiest part, and a good place to begin.
-3. **Talking with people**: [Small talk](/wiki/english/small-talk) → [Showing empathy](/wiki/english/showing-empathy) → [Ordering](/wiki/english/ordering) → [Thanks, sorry, excuse me](/wiki/english/thanks-and-sorry) → [Things people say all the time](/wiki/english/said-all-the-time).
-4. **In front of a room**: [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion) → [Speaking up in meetings](/wiki/english/meetings).
+1. **Choosing your words**: [One Korean line, many English ones](/wiki/english/one-line-many-ways) → [Asking questions](/wiki/english/asking-questions) → [Asking for things and saying no](/wiki/english/making-requests) → [When you didn't catch it or need a second](/wiki/english/buying-time) → [Things people say all the time](/wiki/english/said-all-the-time). These carry every other scene.
+2. **Sounds and small words**: [Sound and stress](/wiki/english/sound-and-stress) → [At, on, in: place](/wiki/english/at-on-in-place) → [At, on, in: time](/wiki/english/at-on-in-time) → [By, until, for, since](/wiki/english/by-until-for-since) → [About, regarding, in terms of](/wiki/english/about-and-regarding).
+3. **Numbers and names**: [Telling the time](/wiki/english/telling-time) → [Numbers, versions, symbols](/wiki/english/numbers-and-versions) → [Units](/wiki/english/units) → [Everyday things and their real names](/wiki/english/everyday-things).
+4. **Getting around**: [On my way, just got off](/wiki/english/on-my-way) → [The bus and the subway](/wiki/english/bus-and-subway) → [Train announcements](/wiki/english/train-announcements) → [Taking a taxi](/wiki/english/taxi) → [Giving directions](/wiki/english/giving-directions) → [The gas station and the car wash](/wiki/english/gas-station). The easiest part, and a good place to begin.
+5. **Eating and drinking**: [Ordering coffee](/wiki/english/coffee-order) → [Ordering at a restaurant](/wiki/english/ordering) → [Getting the server, then the check](/wiki/english/calling-the-server).
+6. **When you are sick**: [Describing symptoms](/wiki/english/describing-symptoms) → [At the doctor's and the pharmacy](/wiki/english/at-the-doctor).
+7. **Catching up and caring**: [Catching up](/wiki/english/catching-up) → [Small talk](/wiki/english/small-talk) → [Showing empathy](/wiki/english/showing-empathy) → [Cheering someone on](/wiki/english/encouraging) → [Thanks, sorry, excuse me](/wiki/english/thanks-and-sorry).
+8. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
+9. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
+10. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
+11. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
 
 ## How to study
 
 - Step through the figure once. Turn on "Guess before each step" and think of the next line first.
+- Say each word aloud, with **the part in capitals louder**. Then read the sentence beside it in one go.
 - In a table, pick **only the first line** of a row and say it aloud three times. For the others it is enough to know them when you hear them.
 - At the bottom, look at the situation, say your line, and only then open the answer. Note down the ones that stopped you and try them again tomorrow.
 

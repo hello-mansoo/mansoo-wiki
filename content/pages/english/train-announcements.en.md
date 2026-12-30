@@ -35,6 +35,21 @@ Did you see the order? **What is coming → where → what you do.** The first p
 
 This script is from 2013. When a new line opens, the list of lines to change to may grow, but the frame is the same.
 
+## Words and sounds
+
+Read the part in **CAPITALS** louder and longer. This is American English, and the signs are explained in [Sound and stress](/wiki/english/sound-and-stress).
+
+| Word | Sounds like | In a sentence |
+|---|---|---|
+| **announcement** (안내방송) | uh-**NOWNS**-muhnt [əˈnaʊnsmənt] | Did you hear the announcement? |
+| **terminate** (종점이다) | **TER**-muh-nayt [ˈtɝməˌneɪt] | This train terminates here. |
+| **delay** (지연시키다) | di-**LAY** [dɪˈleɪ] | There's a ten-minute delay. |
+| **cancel** (취소하다) | **KAN**-suhl [ˈkænsəl] | They canceled the train. |
+| **doors** (문) | **DORZ** [dɔrz] | The doors are closing. |
+| **approach** (다가오다) | uh-**PROHCH** [əˈproʊtʃ] | The train is approaching. |
+| **mind the gap** (틈을 조심하세요) | mynd-thuh-**GAP** | Please mind the gap. |
+| **stand clear of** (…에서 물러서다) | stand-**KLEER**-uv | Stand clear of the doors. |
+
 ## Lines to choose from
 
 These are lines to **hear**, not to say. The brackets show which city or company uses them.
@@ -78,6 +93,12 @@ If you missed it, ask the person next to you. It may go like this.
 > **Doyun**: Great, thank you. I only heard "sorry".
 
 **Did you catch that?** means "Did you hear and understand it?" (방금 들으셨어요?).
+
+## How people really do it
+
+- **If they miss it, they ask the person beside them.** "Did you catch that?" Native speakers miss announcements, too, and are glad to share.
+- **They look at the board or the app first.** "It says ten minutes on the app." What stands on a screen is passed on with *it says*.
+- **They pass on a delay in a few words.** However long the announcement was, a text says "Train's delayed. 15 min late."
 
 ## Where it breaks
 

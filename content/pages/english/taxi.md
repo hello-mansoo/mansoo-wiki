@@ -47,6 +47,21 @@
 
 서진이 말할 때마다 차나 기사님이 움직였어요. 부탁은 거의 **Could you …?** 한 틀이고, 뒤의 동사만 바뀌었어요. open, take, drop off예요.
 
+## 낱말과 소리
+
+**굵은 글자**를 세고 길게 읽어요. 한글은 미국 발음에 가장 가까운 소리예요. 읽는 법은 [소리와 강세](/wiki/english/sound-and-stress)에 있어요.
+
+| 낱말 | 이렇게 들려요 | 문장에서는 |
+|---|---|---|
+| **driver** 기사 | **드라**이버 [ˈdraɪvər] | The driver is here. (기사님이 왔어요.) |
+| **address** 주소 | 어드**레**스 [əˈdrɛs] | Here's the address. (여기 주소예요.) |
+| **receipt** 영수증 (p는 소리 없어요) | 리**싯** [rɪˈsit] | Can I get a receipt? (영수증 주실래요?) |
+| **airport** 공항 | **에**어포트 [ˈɛrˌpɔrt] | To the airport, please. (공항으로 가 주세요.) |
+| **luggage** 짐 | **러**기지 [ˈlʌɡədʒ] | I have two pieces of luggage. (짐이 두 개예요.) |
+| **fare** 요금 | **페**어 [fɛr] | How much is the fare? (요금이 얼마예요?) |
+| **pull over** 차를 세우다 | 풀**오**버 | Could you pull over here? (여기 세워 주실래요?) |
+| **drop me off** 내려 주다 | 드랍미**어**프 | Drop me off at the corner. (모퉁이에 내려 주세요.) |
+
 ## 골라 쓰는 표현
 
 앞에 있는 것이 가장 두루 쓰는 말이에요.
@@ -97,6 +112,12 @@
 > **Driver**: Seojin?
 >
 > **Seojin**: That's me. Thanks for coming around.
+
+## 네이티브 팁
+
+- **타면서 인사하고 이름을 확인해요.** "Hi! For Seojin?" 기사님이 먼저 이름을 말하면 "Yep, that's me"예요.
+- **말하고 싶지 않아도 괜찮아요.** 인사 뒤에 창밖을 보면 돼요. 통화해야 하면 "Sorry, I need to take this call"이라고 해요.
+- **내릴 때는 "Have a good one!"이 가장 흔해요.** 낮에도 밤에도 맞는 인사예요.
 
 ## 이럴 땐 조심해요
 
