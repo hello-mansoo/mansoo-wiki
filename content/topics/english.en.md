@@ -7,16 +7,17 @@ Every page has the same parts. **Words and sounds** gives you the words you need
 ## Suggested order
 
 1. **Choosing your words**: [One Korean line, many English ones](/wiki/english/one-line-many-ways) → [Asking questions](/wiki/english/asking-questions) → [Asking for things and saying no](/wiki/english/making-requests) → [When you didn't catch it or need a second](/wiki/english/buying-time) → [Things people say all the time](/wiki/english/said-all-the-time). These carry every other scene.
-2. **Sounds and small words**: [Sound and stress](/wiki/english/sound-and-stress) → [At, on, in: place](/wiki/english/at-on-in-place) → [At, on, in: time](/wiki/english/at-on-in-time) → [By, until, for, since](/wiki/english/by-until-for-since) → [About, regarding, in terms of](/wiki/english/about-and-regarding).
-3. **Numbers and names**: [Telling the time](/wiki/english/telling-time) → [Numbers, versions, symbols](/wiki/english/numbers-and-versions) → [Units](/wiki/english/units) → [Everyday things and their real names](/wiki/english/everyday-things).
-4. **Getting around**: [On my way, just got off](/wiki/english/on-my-way) → [The bus and the subway](/wiki/english/bus-and-subway) → [Train announcements](/wiki/english/train-announcements) → [Taking a taxi](/wiki/english/taxi) → [Giving directions](/wiki/english/giving-directions) → [The gas station and the car wash](/wiki/english/gas-station). The easiest part, and a good place to begin.
-5. **Eating and drinking**: [Ordering coffee](/wiki/english/coffee-order) → [Ordering at a restaurant](/wiki/english/ordering) → [Getting the server, then the check](/wiki/english/calling-the-server).
-6. **When you are sick**: [Describing symptoms](/wiki/english/describing-symptoms) → [At the doctor's and the pharmacy](/wiki/english/at-the-doctor).
-7. **Catching up and caring**: [Catching up](/wiki/english/catching-up) → [Small talk](/wiki/english/small-talk) → [Showing empathy](/wiki/english/showing-empathy) → [Cheering someone on](/wiki/english/encouraging) → [Thanks, sorry, excuse me](/wiki/english/thanks-and-sorry).
-8. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
-9. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
-10. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
-11. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
+2. **Past, now, and ahead (tenses)**: [Tenses at a glance](/wiki/english/tense-map) → [Did or have done?](/wiki/english/did-or-have-done) → [Have been, has been, had been](/wiki/english/have-been) → [Was doing, used to, had done](/wiki/english/was-doing-used-to) → [Will, going to, and will be](/wiki/english/will-or-going-to) → [Supposed to, should, have to](/wiki/english/supposed-to). Start here if verb forms are what stops you.
+3. **Sounds and small words**: [Sound and stress](/wiki/english/sound-and-stress) → [At, on, in: place](/wiki/english/at-on-in-place) → [At, on, in: time](/wiki/english/at-on-in-time) → [By, until, for, since](/wiki/english/by-until-for-since) → [About, regarding, in terms of](/wiki/english/about-and-regarding).
+4. **Numbers and names**: [Telling the time](/wiki/english/telling-time) → [Numbers, versions, symbols](/wiki/english/numbers-and-versions) → [Units](/wiki/english/units) → [Everyday things and their real names](/wiki/english/everyday-things).
+5. **Getting around**: [On my way, just got off](/wiki/english/on-my-way) → [The bus and the subway](/wiki/english/bus-and-subway) → [Train announcements](/wiki/english/train-announcements) → [Taking a taxi](/wiki/english/taxi) → [Giving directions](/wiki/english/giving-directions) → [The gas station and the car wash](/wiki/english/gas-station). The easiest part, and a good place to begin.
+6. **Eating and drinking**: [Ordering coffee](/wiki/english/coffee-order) → [Ordering at a restaurant](/wiki/english/ordering) → [Getting the server, then the check](/wiki/english/calling-the-server).
+7. **When you are sick**: [Describing symptoms](/wiki/english/describing-symptoms) → [At the doctor's and the pharmacy](/wiki/english/at-the-doctor).
+8. **Catching up and caring**: [Catching up](/wiki/english/catching-up) → [Small talk](/wiki/english/small-talk) → [Showing empathy](/wiki/english/showing-empathy) → [Cheering someone on](/wiki/english/encouraging) → [Thanks, sorry, excuse me](/wiki/english/thanks-and-sorry).
+9. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
+10. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
+11. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
+12. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
 
 ## How to study
 
