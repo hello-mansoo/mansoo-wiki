@@ -186,7 +186,7 @@ flowchart LR
 
 ## Settings and deployment
 
-The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch of this repository gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of a deployment. GitHub runs them, and `verify`, on every pull request (`.github/workflows/verify.yml`), also one from a fork, which gets no preview until a maintainer allows it. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
+The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch of this repository gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of a deployment. GitHub runs `verify` on every pull request and the browser tests on every one that changes more than documents (`.github/workflows/verify.yml`), also one from a fork, which gets no preview until a maintainer allows it. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
 
 | Variable | Meaning |
 |---|---|

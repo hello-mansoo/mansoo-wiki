@@ -21,8 +21,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+  # Documents cannot change how the site behaves, and a free Mac for `browsers` can be a long wait.
+  # GitHub counts a skipped job as passed, so whenever this is not sure, `browsers` runs.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      documents_only: ${{ steps.files.outputs.documents_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: files
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: |
+          files=$(git diff --name-only --no-renames "$BASE" HEAD)
+          echo "$files"
+          if [ -n "$files" ] && ! grep -qvE '^(content/|docs/|[^/]+\.md$)' <<< "$files"; then echo "documents_only=true" >> "$GITHUB_OUTPUT"; fi
   # On a Mac, because figures are measured with the fonts readers have and Linux comes without Korean ones.
   browsers:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.documents_only != 'true' }}
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
