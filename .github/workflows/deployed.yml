@@ -45,5 +45,5 @@ jobs:
           사이트는 이전 버전 그대로예요.
           $LOG"
           fi
-          # The answer may repeat the address, and with it the token
-          curl -sS -o /dev/null -m 15 --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text" -d disable_web_page_preview=true "https://api.telegram.org/bot$TOKEN/sendMessage" 2> /dev/null || { echo "Telegram did not take it"; exit 1; }
+          # Nothing curl says is shown: the address holds the token, and anyone can read the log of a public repository
+          curl -fsS -o /dev/null -m 15 --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text" -d disable_web_page_preview=true "https://api.telegram.org/bot$TOKEN/sendMessage" 2> /dev/null || { echo "Telegram did not take it"; exit 1; }
