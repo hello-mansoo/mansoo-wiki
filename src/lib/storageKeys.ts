@@ -4,6 +4,7 @@ export const KEYS = {
   scale: 'mansoo-wiki.scale',
   recent: 'mansoo-wiki.recent',
   journal: 'mansoo-wiki.journal',
+  look: 'mansoo-wiki.look',
   search: 'mansoo-wiki.search',
 } as const;
 

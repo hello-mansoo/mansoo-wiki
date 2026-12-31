@@ -9,6 +9,7 @@ it('keeps every name a reader has data under', () => {
     scale: 'mansoo-wiki.scale',
     recent: 'mansoo-wiki.recent',
     journal: 'mansoo-wiki.journal',
+    look: 'mansoo-wiki.look',
     search: 'mansoo-wiki.search',
     cookie: 'wiki-lang',
     database: 'mansoo-wiki',

@@ -109,6 +109,18 @@ Every figure can be stepped by hand, shows all its steps at once underneath, and
 - Cream wool, a brown outline, a blue scarf. The scarf is what makes it recognisable when it is small.
 - It appears where a reader arrives, waits or gets lost, and brings the news of a new version. It does not sit inside an explanation.
 
+## The installed app
+
+The icon, the name and the first picture are taken by the phone on the day the wiki is put on the home screen. No page can change them, and no button could. Everything else is new after a reload.
+
+| Put on | A new icon | What the wiki does |
+|---|---|---|
+| Android | The phone looks about once a day and changes it while charging on Wi-Fi | Says once that it will |
+| iPhone, iPad | Only when the app is removed and added again, which also deletes the reader's notes and downloads | Says so once, and that the old one works just as well |
+| A computer | The browser asks or changes it itself | Nothing |
+
+The app opens at `/?app=1`; the page keeps that number and takes it out of the address. When you change the icon, the name or the colour, raise `LOOK` in `src/lib/appLook.ts`: a test stops you if you forget. Apps with a smaller number are told in the place of the news of a new version (`src/wiki/reader/appLook.ts`).
+
 ## Before you finish a screen
 
 - [ ] Korean and English both fit, including the longest label

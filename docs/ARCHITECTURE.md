@@ -153,6 +153,7 @@ export const bfs: GraphAlgorithm = {
 | | `mansoo-wiki.view` | Language, reading font, figure style |
 | | `mansoo-wiki.scale` | Text size |
 | | `mansoo-wiki.recent` | The last eight pages |
+| | `mansoo-wiki.look` | The newest look of the installed app this reader has, or has been told of |
 | Cookie | `wiki-lang` | `ko` or `en`: the language this reader reads in, once the page knows it. The only thing of ours that a page request carries; statistics scripts may add their own |
 | `sessionStorage` | `mansoo-wiki.search.…` | The words of each search, until the tab closes |
 | IndexedDB | `mansoo-wiki` | Pages saved for offline reading, and which ones the reader keeps |

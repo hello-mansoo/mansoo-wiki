@@ -13,6 +13,9 @@ export const FONT_EVENT = 'wiki:font';
  * page was written in `served`; a reader of the other language is remembered in a cookie, so the next page comes right
  * from the server (next.config.ts), and this one waits, blank, for the moment it takes to change.
  *
+ * The installed wiki opens with the number of its look in the address (appLook.ts). That is kept, and taken out before anyone
+ * counts the address.
+ *
  * A page is shown once all of it is here. A browser paints what has come so far, and on a slow connection the article would
  * jump aside when the column beside it arrives.
  *
@@ -36,6 +39,7 @@ function show(late){if(mine!==turn)return;turn++;if(late)d.setAttribute('data-fo
 setTimeout(show,1500,true);
 Promise.all(all).then(function(){d.offsetHeight;return document.fonts.ready}).then(function(){show()})}
 addEventListener('${FONT_EVENT}',font);
+try{var app=/^\\?app=(\\d+)$/.exec(location.search);if(app){history.replaceState(null,'',location.pathname);if(+app[1]>(+localStorage.getItem('${KEYS.look}')||0))localStorage.setItem('${KEYS.look}',app[1])}}catch(e){}
 d.lang='${served}';
 wait('page',4000);parsed.then(function(){d.removeAttribute('data-wait-page')});
 try{
