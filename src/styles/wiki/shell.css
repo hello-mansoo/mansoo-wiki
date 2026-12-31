@@ -770,9 +770,13 @@
   font-size: var(--ui-font-caption);
 }
 
+.wiki-news__card--look p span {
+  text-wrap: pretty;
+}
+
 /* The title and two buttons are all a phone has room for */
 @media (max-width: 480px) {
-  .wiki-news__card p span {
+  .wiki-news__card:not(.wiki-news__card--look) p span {
     display: none;
   }
 }

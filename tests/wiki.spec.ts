@@ -283,6 +283,39 @@ test('a newer version is told to whoever comes back to a page, clear of the bar,
   await expect(page).toHaveURL(/\/algorithms\/bfs$/);
 });
 
+test('the installed wiki keeps the number of its look to itself, and an app with an old icon is told once @phone @safari', async ({ page, request }) => {
+  const safari = test.info().project.name === 'safari';
+  const { id, start_url } = await (await request.get('/manifest.webmanifest')).json();
+  expect([id, start_url]).toEqual(['/', expect.stringMatching(/^\/\?app=\d+$/)]);
+  // As if the wiki had been put on the home screen of this phone
+  await page.addInitScript((safari) => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) => (query === '(display-mode: standalone)' ? ({ matches: true } as MediaQueryList) : real(query));
+    if (safari) Object.defineProperty(navigator, 'standalone', { value: true });
+  }, safari);
+  const card = page.locator('.wiki-news__card');
+  await page.goto(start_url);
+  await openSearch(page);
+  await page.keyboard.press('Escape');
+  expect(new URL(page.url()).search).toBe('');
+  expect(`/?app=${await stored(page, 'look')}`).toBe(start_url);
+  await expect(card).toHaveCount(0);
+  if (test.info().project.name === 'desktop') return; // a computer tells its reader itself
+
+  await page.evaluate(() => localStorage.setItem('mansoo-wiki.look', '0'));
+  await page.goto('/algorithms/bfs');
+  await expect(card).toContainText(safari ? '메모와 내려받은 문서도 지워져요' : '저절로 바뀌어요');
+  await expect(card.locator('p span')).toBeVisible();
+  const [news, bar] = [(await card.boundingBox())!, (await page.locator('.wiki-bar').boundingBox())!];
+  expect(news.y + news.height).toBeLessThanOrEqual(bar.y);
+  await noSideScroll(page);
+  await card.getByRole('button', { name: '알겠어요' }).click();
+  await expect(card).toHaveCount(0);
+  await page.reload();
+  await openSearch(page);
+  await expect(card).toHaveCount(0);
+});
+
 test('the tools carry their names from a tablet on, clear of the path, and the download window is whole @safari', async ({ page }) => {
   await page.goto('/tax');
   const tools = page.locator('.wiki-fab'), path = page.locator('.wiki-crumbs > span').last();
