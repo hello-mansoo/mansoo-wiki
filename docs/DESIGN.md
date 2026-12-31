@@ -106,7 +106,7 @@ Every figure can be stepped by hand, shows all its steps at once underneath, and
 
 - Drawn once, in `src/alpaca/draw.ts`. The logo, cover, 404 page, favicon and share image all come from that file; run `npm run images` after changing it.
 - Cream wool, a brown outline, a blue scarf. The scarf is what makes it recognisable when it is small.
-- It appears where a reader arrives, waits or gets lost. It does not sit inside an explanation.
+- It appears where a reader arrives, waits or gets lost, and brings the news of a new version. It does not sit inside an explanation.
 
 ## Before you finish a screen
 

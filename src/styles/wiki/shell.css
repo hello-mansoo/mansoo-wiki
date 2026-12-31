@@ -656,3 +656,93 @@
   stroke-dasharray: 6 2 3 2;
   stroke-linecap: round;
 }
+
+/* A newer version is out. It stands above the bar of a page and what that bar says, and below every sheet. */
+.wiki-news {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 24;
+  width: min(430px, calc(100% - 24px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.wiki:has(.wiki-bar) ~ .wiki-news {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+}
+
+.wiki:has(.wiki-bar__status) ~ .wiki-news {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 134px);
+}
+
+.wiki-news__card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-section);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-popover-shadow);
+  color: var(--ui-text);
+  pointer-events: auto;
+  animation: ui-sheet-pop 180ms ease-out;
+}
+
+.wiki-news__card p {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+  margin: 0 0 0 4px;
+  line-height: 1.4;
+}
+
+.wiki-news__card strong {
+  font-size: var(--ui-font-lede);
+}
+
+.wiki-news__card p span {
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+}
+
+/* The title and two buttons are all a phone has room for */
+@media (max-width: 480px) {
+  .wiki-news__card p span {
+    display: none;
+  }
+}
+
+.wiki-news__card button {
+  min-height: var(--ui-touch-target);
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ui-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-body);
+  font-weight: 600;
+}
+
+.wiki-news__card button:hover {
+  background: var(--ui-surface-soft);
+}
+
+.wiki-news__card button.primary {
+  padding: 0 14px;
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.wiki-news__card button.primary:hover {
+  background: var(--ui-accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiki-news__card {
+    animation: none;
+  }
+}

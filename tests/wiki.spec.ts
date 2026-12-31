@@ -155,6 +155,61 @@ test('a mark made in one tab shows in another', async ({ context, page }) => {
   await expect(other.locator('.wiki-bar__read')).toHaveClass(/has/);
 });
 
+test('a newer version is told to whoever comes back to a page, clear of the bar, and waits for unsaved words @phone @safari', async ({ page }) => {
+  let version = JSON.parse(readFileSync('package.json', 'utf8')).version as string;
+  const live = await (await page.request.get('/api/version')).json();
+  expect(live).toEqual({ version });
+  let asked = 0;
+  await page.route('**/api/version', (route) => {
+    asked += 1;
+    return route.fulfill({ json: { version } });
+  });
+  await page.clock.install();
+  await page.goto('/algorithms/bfs');
+  const card = page.locator('.wiki-news__card');
+  const comeBack = async (after: string) => {
+    await page.clock.fastForward(after);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  };
+  // Opening the sheet proves that React has started, and what is typed there is not saved yet
+  await page.locator('.wiki-bar').getByRole('button', { name: '메모' }).click();
+  await page.locator('.wiki-sheet-form textarea').fill('큐는 먼저 온 순서');
+  await page.keyboard.press('Escape');
+  await comeBack('05:00');
+  expect(asked).toBe(0);
+  await comeBack('05:01');
+  await expect.poll(() => asked).toBe(1);
+  await expect(card).toHaveCount(0);
+
+  version = '99.0.0';
+  await comeBack('10:01');
+  await expect.poll(() => asked).toBe(2);
+  await expect(card).toHaveCount(0);
+  await page.locator('.wiki-bar').getByRole('button', { name: '메모' }).click();
+  await page.locator('.wiki-sheet-form .primary').click();
+  await expect(card).toContainText('새 버전이 나왔어요');
+
+  // Above the bar and above what the bar says, inside the screen
+  await page.locator('.wiki-bar__read').click();
+  await page.locator('.wiki-journey__compose .primary').click();
+  await expect(page.locator('.wiki-bar__status')).toBeVisible();
+  const [news, status] = [(await card.boundingBox())!, (await page.locator('.wiki-bar__status').boundingBox())!];
+  expect(news.y + news.height).toBeLessThanOrEqual(status.y);
+  await noSideScroll(page);
+
+  // Put off: quiet for this version, also on the next page. The version after it is told again
+  await card.getByRole('button', { name: '나중에' }).click();
+  await comeBack('10:01');
+  await expect.poll(() => asked).toBe(3);
+  await expect(card).toHaveCount(0);
+  version = '99.0.1';
+  await comeBack('10:01');
+  await expect(card).toBeVisible();
+  await Promise.all([page.waitForEvent('load'), card.getByRole('button', { name: '새로고침' }).click()]);
+  await expect(card).toHaveCount(0);
+  await expect(page).toHaveURL(/\/algorithms\/bfs$/);
+});
+
 test('language: the switch turns the whole wiki, and is remembered', async ({ page }) => {
   await page.goto('/algorithms/bfs');
   await page.locator('.wiki-fab__lang').click();

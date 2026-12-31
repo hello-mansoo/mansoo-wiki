@@ -79,6 +79,8 @@ The pull refuses to run without either file, and writes nothing if a private wor
 
 The site goes live with each merge; a release only marks a point worth naming.
 
+Readers who have a page open are told of a new version when they come back to it (`src/wiki/reader/newVersion.ts`). It goes by `version` in `package.json`, so raise it whenever readers should load the page again.
+
 **Documents never raise the version.** Adding or changing pages, figures in pages or whole topics goes live with its merge, and that is all: no version, no release. Only code has versions: *major*, readers' saved data or the way to write a page changes; *minor*, something new to use; *patch*, fixes.
 
 1. On a branch: `npm version <major|minor|patch> --no-git-tag-version`. Merge it.

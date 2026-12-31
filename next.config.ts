@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { LANG_COOKIE } from './src/lib/storageKeys';
 import { ONE_FORM } from './scripts/reserved.mjs';
+import { version } from './package.json';
 import moved from './src/generated/moved.json';
 
 const dev = process.env.NODE_ENV === 'development';
@@ -21,8 +22,8 @@ const csp = [
 const config: NextConfig = {
   // The browser tests keep their own build (playwright.config.ts)
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
-  // Names this build for the service worker (public/sw.js)
-  env: { NEXT_PUBLIC_BUILD: process.env.VERCEL_DEPLOYMENT_ID ?? String(Date.now()) },
+  // Names this build for the service worker (public/sw.js), and the version for readers who still have an older one open (src/wiki/reader/newVersion.ts)
+  env: { NEXT_PUBLIC_BUILD: process.env.VERCEL_DEPLOYMENT_ID ?? String(Date.now()), NEXT_PUBLIC_VERSION: version },
   poweredByHeader: false,
   // The PDF browser is a binary next to its package, so it stays outside the bundle
   serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],

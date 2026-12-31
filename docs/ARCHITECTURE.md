@@ -205,5 +205,6 @@ The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itsel
 | Domains | The PDF function opens the production domain. Deploy only after a new domain's DNS works, or PDFs fail |
 | Topic addresses | The names in `scripts/reserved.mjs` are taken by the site |
 | `src/lib/bootScript.ts` | It runs before the first paint. It is plain text to the compiler. `bootScript.test.ts` and the browser tests check it |
+| `/api/version` | Pages opened before a release ask it, also those of older versions. Keep the address and the `version` in its answer |
 | `public/sw.js` | It stays in visitors' browsers between visits. Test an update from the previous version, not only a first visit |
 | A file in `public/fonts/` | Browsers keep it for good. Change it, change its folder's name: `version` in `src/lib/readingFonts.ts` |
