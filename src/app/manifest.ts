@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     display: 'standalone',
     background_color: '#f6f8fb',
-    theme_color: '#ffffff',
+    // No `theme_color`: Chrome paints the bar at the foot of an installed app with it, one colour for light and dark phones. Without it that bar follows the phone
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
