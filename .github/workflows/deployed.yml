@@ -1,0 +1,49 @@
+# Tells the maintainer on Telegram that the site has changed, or that a deployment failed.
+# Vercel reports each one as a status of its commit. Without the two secrets nothing is sent, and nothing fails.
+name: Deployed
+on:
+  status:
+  # By hand: a message to try the way
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: read
+jobs:
+  tell:
+    # Only what `main` points at goes to the site. Skipped runs use no minutes
+    if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state != 'pending' && contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          NAME: 위키
+          SITE: https://wiki.teddy-kim.com
+          SHA: ${{ github.event.sha || github.sha }}
+          STATE: ${{ github.event.state || 'success' }}
+          LOG: ${{ github.event.target_url }}
+          MESSAGE: ${{ github.event.commit.commit.message || '시험으로 보낸 알림이에요.' }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then echo "no secrets, nothing sent"; exit 0; fi
+          # Another branch put on the same commit is built again, and is no news
+          told=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/statuses" --jq '[.[] | select(.context == "Vercel" and .state == env.STATE)] | length')
+          if [ "$GITHUB_EVENT_NAME" = status ] && [ "$told" -gt 1 ]; then echo "told before"; exit 0; fi
+          # A merge says what it brings in its third line
+          title=$(printf '%s\n' "$MESSAGE" | sed -n '1{/^Merge pull request/!{p;q;};};3p')
+          if [ "$STATE" = success ]; then
+            version=$(curl -fsS -m 10 "$SITE/api/version" | jq -r .version || true)
+            text="✅ $NAME 배포 완료
+          버전 v${version:-?} · 커밋 ${SHA:0:7}
+          $title
+          $SITE"
+          else
+            text="❌ $NAME 배포 실패
+          커밋 ${SHA:0:7}
+          $title
+          사이트는 이전 버전 그대로예요.
+          $LOG"
+          fi
+          # The answer may repeat the address, and with it the token
+          curl -sS -o /dev/null -m 15 --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text" -d disable_web_page_preview=true "https://api.telegram.org/bot$TOKEN/sendMessage" 2> /dev/null || { echo "Telegram did not take it"; exit 1; }
