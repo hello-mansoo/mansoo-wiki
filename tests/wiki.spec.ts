@@ -101,6 +101,29 @@ test('the way back leads to where the reader was, else to the list the page is i
   await expect(fresh).toHaveURL('/algorithms');
 });
 
+test('the bar of the installed app keeps its colour from page to page @phone @safari', async ({ page }) => {
+  await page.goto('/');
+  // Every colour a browser could find on the way, also for less than a frame
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    const look = () => {
+      const now = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content ?? 'none';
+      if (seen.at(-1) !== now) seen.push(now);
+    };
+    for (const name of ['appendChild', 'insertBefore', 'removeChild', 'replaceChild'] as const) {
+      const real = Node.prototype[name] as (...all: unknown[]) => unknown;
+      Object.assign(Node.prototype, { [name](this: Node, ...all: unknown[]) { const result = real.apply(this, all); look(); return result; } });
+    }
+    look();
+    Object.assign(window, { seen });
+  });
+  await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
+  await expect(page).toHaveURL('/algorithms');
+  await page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: '너비 우선 탐색' })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['#ffffff']);
+});
+
 test('the back gesture of Android closes the open sheet, not the page @phone', async ({ page }) => {
   // The browser asks whoever watches; here the test asks in its place
   await page.addInitScript(() => {

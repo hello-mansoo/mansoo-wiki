@@ -22,11 +22,15 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: SITE.name, statusBarStyle: 'default' },
   formatDetection: { telephone: false, date: false, address: false, email: false },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', themeColor: '#ffffff', colorScheme: 'light' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko" suppressHydrationWarning>
+      <head>
+        {/* Not in `viewport`: Next takes that out and puts it in again with every page, and for that moment the bar of the installed app has another colour */}
+        <meta name="theme-color" content="#ffffff" />
+      </head>
       <body>{children}</body>
     </html>
   );
