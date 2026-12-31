@@ -190,6 +190,8 @@ What a reader keeps is a list of topics plus the pages that differ from their to
 
 The site runs on Vercel, in Seoul (`icn1`). A merge to `main` goes live by itself; every other branch of this repository gets a private preview. Both run `npm run verify` first (`vercel.json`), so a broken page, a wrong import or a failing test stops the deployment and the site stays as it was. The browser tests are not part of a deployment. GitHub runs `verify` on every pull request and the browser tests on every one that changes more than documents (`.github/workflows/verify.yml`), also one from a fork, which gets no preview until a maintainer allows it. All variables are optional; a missing one only turns its feature off. A change takes effect with the next deployment.
 
+When a deployment of `main` ends or fails, `.github/workflows/deployed.yml` tells the maintainer on Telegram. It needs the repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`; a fork without them sends nothing. `gh workflow run deployed.yml` sends a trial.
+
 | Variable | Meaning |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | The address used in the sitemap and share links. Default: Vercel's production domain |
