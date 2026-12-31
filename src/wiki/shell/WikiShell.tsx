@@ -12,6 +12,7 @@ import { useModal } from '@/ui/useModal';
 import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
 import { WikiContents } from './WikiContents';
+import { WikiNewVersion } from './WikiNewVersion';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
 import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchDialog';
@@ -139,6 +140,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
           {children}
         </div>
       </main>
+      <WikiNewVersion />
       <WikiSettingsSheet
         view={view}
         open={settingsOpen}

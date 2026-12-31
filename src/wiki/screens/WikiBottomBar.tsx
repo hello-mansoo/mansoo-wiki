@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Lightbulb, ListTree, NotebookPen } from 'luc
 import { tell } from '@/lib/readerEvents';
 import { Drawer } from '@/ui/Drawer';
 import { daysBetween } from '../reader/dates';
+import { holdVersion } from '../reader/newVersion';
 import { addMark, entryOf, removeLastMark, saveNote, useWikiJournal, type WikiMark, type WikiNote } from '../reader/wikiJournal';
 import { useWikiNavigate } from '../parts/WikiLink';
 import { useShell } from '../shell/WikiShell';
@@ -25,6 +26,11 @@ export function WikiBottomBar({ page, previous, next, nameOf }: { page: WikiPage
   // Closing a sheet, also by accident, keeps what was typed in it for as long as this page is open.
   const [noteDraft, setNoteDraft] = useState<string | null>(null);
   const [comment, setComment] = useState('');
+  const unsaved = Boolean(comment) || (noteDraft !== null && noteDraft !== (note?.body ?? ''));
+  useEffect(() => {
+    holdVersion(unsaved);
+    return () => holdVersion(false);
+  }, [unsaved]);
   const timer = useRef<number>(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const say = (text: string) => {
