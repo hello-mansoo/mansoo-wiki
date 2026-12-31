@@ -202,6 +202,68 @@
   }
 }
 
+/* The download button's small window: rows with a name, how much of it is here, and a button. */
+@media (min-width: 768px) {
+  .wiki-downloads {
+    max-height: min(640px, var(--popover-max-height, 80dvh));
+  }
+}
+
+.wiki-downloads .ui-settings {
+  gap: 16px;
+  padding: 0 4px 4px;
+}
+
+/* As high as the button to remove a saved page, so nothing moves when it comes. */
+.wiki-downloads__row {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 8px 14px;
+}
+
+.wiki-downloads__row small {
+  overflow-wrap: anywhere;
+}
+
+.wiki-downloads__get {
+  position: relative;
+  display: inline-flex;
+  min-width: 64px;
+  min-height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-hover);
+  font: inherit;
+  font-size: var(--ui-font-body);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* A finger gets 44 pixels, the drawing stays small. */
+.wiki-downloads__get::after {
+  position: absolute;
+  inset: -4px 0;
+  content: '';
+}
+
+.wiki-downloads__get[aria-disabled='true'] {
+  cursor: default;
+}
+
+.wiki-downloads__get[data-done='true'] {
+  background: transparent;
+  color: var(--ui-success);
+}
+
 .wiki-offline {
   width: min(520px, calc(100vw - 24px));
   max-height: min(86dvh, 720px);

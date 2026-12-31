@@ -36,6 +36,13 @@ async function openSearch(page: Page) {
   }).toPass({ timeout: 10_000 });
   return words;
 }
+/** Presses the download tool and returns the small window it opens. */
+async function openDownloads(page: Page) {
+  await page.locator('.wiki-fab').getByRole('button', { name: '내려받기', exact: true }).click();
+  const downloads = page.locator('.wiki-downloads');
+  await expect(downloads).toBeVisible();
+  return downloads;
+}
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
 // A figure is laid out before anyone knows the reader's font, by the widest letters of them all (LETTERS in sketch/helpers.ts).
@@ -274,6 +281,36 @@ test('a newer version is told to whoever comes back to a page, clear of the bar,
   await Promise.all([page.waitForEvent('load'), card.getByRole('button', { name: '새로고침' }).click()]);
   await expect(card).toHaveCount(0);
   await expect(page).toHaveURL(/\/algorithms\/bfs$/);
+});
+
+test('the tools carry their names from a tablet on, clear of the path, and the download window is whole @safari', async ({ page }) => {
+  await page.goto('/tax');
+  const tools = page.locator('.wiki-fab'), path = page.locator('.wiki-crumbs > span').last();
+  const names = { ko: ['목차', '내려받기', '검색', '설정'], en: ['Contents', 'Download', 'Search', 'Settings'] };
+  for (const lang of ['ko', 'en'] as const) {
+    await page.evaluate((chosen) => localStorage.setItem('mansoo-wiki.view', JSON.stringify({ lang: chosen })), lang);
+    await page.reload();
+    for (const width of [320, 412, 600, 683, 744, 820, 1024, 1194]) {
+      await page.setViewportSize({ width, height: 700 });
+      const at = `${lang} ${width}`;
+      for (const name of names[lang]) {
+        const text = tools.getByText(name, { exact: true });
+        // From 1024 on the contents stand beside the page, without a tool.
+        if (width < 600 || (width >= 1024 && name === names[lang][0])) await expect(text, at).toBeHidden();
+        else await expect(text, at).toBeVisible();
+      }
+      await noSideScroll(page);
+      const bar = (await tools.getByRole('toolbar').boundingBox())!, last = (await path.boundingBox())!;
+      expect(bar.x, at).toBeGreaterThanOrEqual(last.x + last.width);
+      await tools.getByRole('button', { name: names[lang][1], exact: true }).click();
+      const box = (await page.locator('.wiki-downloads').boundingBox())!;
+      expect(box.x, at).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, at).toBeLessThanOrEqual(width);
+      expect(box.y, at).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, at).toBeLessThanOrEqual(700.5);
+      await page.keyboard.press('Escape');
+    }
+  }
 });
 
 test('language: the switch turns the whole wiki, and is remembered', async ({ page }) => {
@@ -563,8 +600,9 @@ test('reading to the end and finishing a figure count once for each page, and a 
 
 test('PDF downloads under the page title', async ({ page }) => {
   await page.goto('/algorithms/bfs');
+  const downloads = await openDownloads(page);
   const download = page.waitForEvent('download');
-  await page.locator('.wiki-pdf').click();
+  await downloads.getByRole('button', { name: 'PDF 받기', exact: true }).click();
   expect((await download).suggestedFilename()).toBe('너비 우선 탐색.pdf');
   expect(await counted(page)).toContainEqual(['pdf_downloaded']);
 });
@@ -602,8 +640,7 @@ test.describe('without a network', () => {
   test('saved topics open, unsaved ones say so', async ({ page, context }) => {
     await page.goto('/');
     await page.evaluate(() => navigator.serviceWorker.ready);
-    await page.getByRole('button', { name: /설정/ }).click();
-    await page.locator('[role=dialog]').getByText(/오프라인/).first().click();
+    await (await openDownloads(page)).getByRole('button', { name: /^골라 받기/ }).click();
     const panel = page.locator('.wiki-offline');
     await expect(panel.getByText('아직 받아 둔 문서가 없어요')).toBeVisible();
     // One topic, and one page of another
@@ -633,5 +670,48 @@ test.describe('without a network', () => {
     await context.setOffline(false);
     await page.goto('/algorithms/bfs');
     await expect(page.getByRole('heading', { level: 1, name: '너비 우선 탐색' })).toBeVisible();
+  });
+
+  test('a page and a topic saved from the download button open, and are told apart from the rest', async ({ page, context }) => {
+    await page.goto('/algorithms/bfs');
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    let downloads = await openDownloads(page);
+    const saved = (name: string) => downloads.getByRole('button', { name: `${name} 저장됨`, exact: true });
+    await downloads.getByRole('button', { name: '너비 우선 탐색 받기', exact: true }).click();
+    await expect(saved('너비 우선 탐색')).toBeVisible();
+    // One page of a topic is not the topic
+    await expect(downloads.getByText(/^알고리즘 · \d+개 중 1개 저장됨/)).toBeVisible();
+    await expect(downloads.getByRole('button', { name: '알고리즘 받기', exact: true })).toBeEnabled();
+    await page.keyboard.press('Escape');
+    await expect(downloads).toHaveCount(0);
+
+    await page.goto('/fx');
+    downloads = await openDownloads(page);
+    await expect(downloads.getByText('이 문서', { exact: true })).toHaveCount(0);
+    await downloads.getByRole('button', { name: '환율 받기', exact: true }).click();
+    await expect(saved('환율')).toBeVisible();
+
+    await context.setOffline(true);
+    await page.goto('/fx');
+    await expect(page.getByRole('heading', { level: 1, name: '환율' })).toBeVisible();
+    await page.locator('.wiki-main ol a, .wiki-main li a').first().click();
+    await expect(page).toHaveURL(/\/fx\/.+/);
+    await expect(page.locator('.wiki-hero h1')).toBeVisible();
+    await page.goto('/algorithms/bfs');
+    await expect(page.getByRole('heading', { level: 1, name: '너비 우선 탐색' })).toBeVisible();
+    await page.goto('/algorithms/dfs');
+    await expect(page.locator('.wiki-missing')).toBeVisible();
+
+    await context.setOffline(false);
+    await page.goto('/algorithms/bfs');
+    downloads = await openDownloads(page);
+    await expect(saved('너비 우선 탐색')).toBeVisible();
+    await downloads.getByRole('button', { name: '너비 우선 탐색 지우기', exact: true }).click();
+    await expect(downloads.getByRole('button', { name: '너비 우선 탐색 받기', exact: true })).toBeVisible();
+    // The settings lead to the same pages
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Wiki 설정', exact: true }).click();
+    await page.getByRole('button', { name: /^내려받은 문서/ }).click();
+    await expect(page.locator('.wiki-offline').getByRole('button', { name: '환율 지우기', exact: true })).toBeEnabled();
   });
 });

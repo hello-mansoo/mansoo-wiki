@@ -21,8 +21,8 @@ function FigureGlyph({ hand }: { hand: boolean }) {
   );
 }
 
-/** One place for how the whole wiki reads: language, text size, font, figures and the offline copy. */
-export function WikiSettingsSheet({ view, open, onClose, onOffline, offlineNews }: { view: WikiView; open: boolean; onClose: () => void; onOffline: () => void; offlineNews: boolean }) {
+/** One place for how the whole wiki reads: language, text size, font and figures, and what this device keeps. */
+export function WikiSettingsSheet({ view, open, onClose, onOffline }: { view: WikiView; open: boolean; onClose: () => void; onOffline: () => void }) {
   const S = useWikiWords().sheet;
   const { scale, steps } = useUiScale();
   const index = steps.indexOf(scale);
@@ -78,7 +78,7 @@ export function WikiSettingsSheet({ view, open, onClose, onOffline, offlineNews 
 
         <SettingsSection id="wiki-settings-device" title={S.device} caption={S.deviceOnly}>
           <SettingsGroup>
-            <SettingsLink icon={<CloudDownload size={18} />} label={S.offline} hint={offlineNews ? S.offlineNews : S.offlineHint} dot={offlineNews} dotLabel={S.newContent} onClick={onOffline} />
+            <SettingsLink icon={<CloudDownload size={18} />} label={S.offline} hint={S.offlineHint} onClick={onOffline} />
           </SettingsGroup>
         </SettingsSection>
       </div>

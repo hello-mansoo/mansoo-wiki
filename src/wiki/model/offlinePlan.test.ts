@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chooseOffline, EMPTY_META, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from './offlinePlan';
+import { chooseOffline, EMPTY_META, offlinePart, offlinePlan, planHasWork, type OfflineManifest, type OfflineMeta } from './offlinePlan';
 
 const manifest: OfflineManifest = {
   topics: {
@@ -71,4 +71,12 @@ describe('what the reader keeps', () => {
   it('all of it takes back what was left out', () => {
     expect(choice(after(saved, ['algo/bfs', false], ['econ', false], [null, true]))).toEqual({ topics: null, except: {} });
   });
+});
+
+it('a part of the copy counts its pages, those saved and those still due', () => {
+  const old = { ...saved, have: { ...saved.have, pages: { 'algo/bfs': 'h1', 'algo/dfs': 'old' } } };
+  expect(offlinePart(manifest, old, null)).toEqual({ pages: 3, have: 2, due: 2, bytes: 35 });
+  expect(offlinePart(manifest, old, 'algo')).toEqual({ pages: 2, have: 2, due: 1, bytes: 30 });
+  expect(offlinePart(manifest, old, 'algo/bfs')).toEqual({ pages: 1, have: 1, due: 0, bytes: 10 });
+  expect(offlinePart(manifest, old, 'econ/nope').pages).toBe(0);
 });

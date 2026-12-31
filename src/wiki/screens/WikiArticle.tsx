@@ -9,7 +9,6 @@ import { rememberRecent } from '../reader/wikiJournal';
 import { WikiLink } from '../parts/WikiLink';
 import { WikiLinkRow } from '../parts/WikiLinkRows';
 import { WikiMarkdown } from '../parts/WikiMarkdown';
-import { WikiPdfButton } from '../parts/WikiPdfButton';
 import { Column } from '../parts/Column';
 import { useTopicTitle, useWikiLabel } from '../reader/labels';
 import type { WikiPageStub, WikiPageView } from '../model/wikiTypes';
@@ -162,9 +161,6 @@ export function WikiArticle({ view }: { view: WikiPageView }) {
           {p.difficulty ? <span className="wiki-pill">{w.difficulty(p.difficulty)}</span> : null}
           {p.asOf ? <span className={`wiki-pill${stale ? ' wiki-pill--warn' : ''}`}>{stale ? w.stale(p.asOf) : w.asOf(p.asOf)}</span> : null}
           {p.sectionTitle ? <span className="wiki-muted">{L(p.sectionTitle, p.sectionTitleEn)}</span> : null}
-          <span className="wiki-meta__actions">
-            <WikiPdfButton id={p.id} title={en?.title ?? p.title} lang={lang} figure={prefs.figure} />
-          </span>
         </p>
         <h1 lang={lang}>{en?.title ?? p.title}</h1>
         <p className="wiki-en">{en ? p.title : p.titleEn}</p>

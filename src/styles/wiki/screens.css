@@ -337,11 +337,6 @@
   }
 }
 
-.wiki-kicker .wiki-icon-link,
-.wiki-meta .wiki-icon-link {
-  margin-left: auto;
-}
-
 /* The topic list opens in place inside the contents, so the contents' own scroll is the only one. */
 .wiki-topic-list {
   display: grid;
@@ -683,13 +678,3 @@ html[data-shelves~="noted"] .wiki-shelf[data-waiting="noted"] {
   }
 }
 
-.wiki-meta__actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: auto;
-}
-
-.wiki-meta .wiki-meta__actions .wiki-icon-link {
-  margin-left: 0;
-}
