@@ -6,7 +6,7 @@
 
 1. **컴퓨터 구조**: 2진수와 2의 보수 → [부동소수점](/wiki/cs/floating-point) → 메모리 계층.
 2. **운영체제**: 프로세스와 스레드 → [경쟁 상태와 락](/wiki/cs/race-condition-lock) → 교착 상태.
-3. **네트워크**: [계층 모델](/wiki/cs/network-layers) → [IP 주소·포트·CIDR](/wiki/cs/ip-port-cidr) → [TCP와 UDP](/wiki/cs/tcp-udp) → [TCP 3-way handshake](/wiki/cs/tcp-handshake) → [HTTP 요청과 상태 코드](/wiki/cs/http) → [HTTPS와 TLS](/wiki/cs/https-tls) → [DNS 조회](/wiki/cs/dns) → [주소창에 URL을 치면 일어나는 일](/wiki/cs/url-to-page). 서버를 어디에 두고 누구를 들일지(보안 그룹, AZ, DNS 레코드)는 [인프라·클라우드](/wiki/infra)에 있어요.
+3. **네트워크**: [계층 모델](/wiki/cs/network-layers) → [IP 주소·포트·CIDR](/wiki/cs/ip-port-cidr) → [TCP와 UDP](/wiki/cs/tcp-udp) → [TCP 3-way handshake](/wiki/cs/tcp-handshake) → [HTTP 요청과 상태 코드](/wiki/cs/http) → [HTTPS와 TLS](/wiki/cs/https-tls) → [터널링](/wiki/cs/tunneling) → [DNS 조회](/wiki/cs/dns) → [주소창에 URL을 치면 일어나는 일](/wiki/cs/url-to-page). 서버를 어디에 두고 누구를 들일지(보안 그룹, AZ, DNS 레코드)는 [인프라·클라우드](/wiki/infra)에 있어요.
 4. **보안·웹**: [해시·암호화·인코딩](/wiki/cs/hash-encrypt-encode) → [공개키 암호와 전자서명](/wiki/cs/public-key-signature) → [인증과 인가](/wiki/cs/authn-authz) → [쿠키·세션·브라우저 저장소](/wiki/cs/cookie-session-storage) → [XSS·CSRF와 같은 출처 정책](/wiki/cs/web-attacks-xss-csrf).
 5. **로그인·결제 만들기**: [액세스 토큰과 리프레시 토큰](/wiki/cs/access-refresh-token) → [JWT](/wiki/cs/jwt) → [OAuth 2.0과 OpenID Connect](/wiki/cs/oauth-oidc) → [로그인은 실제로 어떻게 만들까](/wiki/cs/login-flow) → [멱등성·재시도·웹훅](/wiki/cs/idempotency-webhook) → [결제는 실제로 어떻게 만들까](/wiki/cs/payment-flow).
 6. **캐싱**: [캐시와 CDN](/wiki/cs/cache-cdn) → [캐싱, 어디에 둘까](/wiki/cs/caching-where) → [캐시는 언제까지 유효할까](/wiki/cs/cache-lifetime) → [캐시와 일관성](/wiki/data-db/cache-consistency). 서버 메모리, Redis, 디스크 중 어디에 두고 언제 버릴지를 정하는 법이에요.

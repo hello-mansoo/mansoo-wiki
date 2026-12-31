@@ -17,7 +17,7 @@ Every page has the same parts. **Words and sounds** gives you the words you need
 9. **School, service, and work**: [Talking about college](/wiki/english/school-years) → [Explaining Korean military service](/wiki/english/military-service) → [Joining, changing, and leaving jobs](/wiki/english/joining-and-leaving). Start here if you need to introduce yourself.
 10. **Writing emails**: [Writing an email](/wiki/english/writing-emails) → [Everyday email phrases](/wiki/english/email-phrases).
 11. **Presenting and explaining**: [Giving a presentation](/wiki/english/presenting) → [Explaining technical things](/wiki/english/explaining-tech).
-12. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
+12. **Meetings and discussions**: [Speaking up in meetings](/wiki/english/meetings) → [Giving an opinion and backing it up](/wiki/english/giving-opinions) → [Agreeing](/wiki/english/agreeing) → [Disagreeing kindly](/wiki/english/disagreeing-kindly) → [Moderating 1: opening](/wiki/english/moderating-opening) → [Moderating 2: linking and closing](/wiki/english/moderating-discussion).
 13. **News and drama**: [News English](/wiki/english/news-english) → [Drama English](/wiki/english/drama-english).
 
 ## How to study
