@@ -17,7 +17,7 @@
 9. **학교, 병역, 직장 이야기**: [입학, 전과, 졸업](/wiki/english/school-years) → [병역과 병역특례](/wiki/english/military-service) → [입사, 이직, 퇴사](/wiki/english/joining-and-leaving). 영어 자기소개가 필요하다면 여기부터 봐요.
 10. **이메일 쓸 때**: [처음부터 끝까지 쓰기](/wiki/english/writing-emails) → [자주 쓰는 말](/wiki/english/email-phrases).
 11. **발표하고 설명할 때**: [영어로 발표하기](/wiki/english/presenting) → [기술을 쉽게 설명하기](/wiki/english/explaining-tech).
-12. **회의와 토론**: [회의에서 의견 말하기](/wiki/english/meetings) → [공감하면서 반박하기](/wiki/english/disagreeing-kindly) → [모더레이팅 1: 열기](/wiki/english/moderating-opening) → [모더레이팅 2: 이어 주고 닫기](/wiki/english/moderating-discussion).
+12. **회의와 토론**: [회의에서 의견 말하기](/wiki/english/meetings) → [이유를 붙여 의견 말하기](/wiki/english/giving-opinions) → [동의하기](/wiki/english/agreeing) → [공감하면서 반박하기](/wiki/english/disagreeing-kindly) → [모더레이팅 1: 열기](/wiki/english/moderating-opening) → [모더레이팅 2: 이어 주고 닫기](/wiki/english/moderating-discussion).
 13. **뉴스와 드라마**: [뉴스 표현](/wiki/english/news-english) → [드라마 표현](/wiki/english/drama-english).
 
 ## 공부하는 법

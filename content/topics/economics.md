@@ -6,7 +6,7 @@
 
 1. **기본 원리**: 희소성과 기회비용 → [수요와 공급](/wiki/economics/supply-demand) → 탄력성 → 한계적 사고 → 시장 실패와 외부 효과 → 게임 이론 기초.
 2. **거시 지표**: 국내총생산(GDP), 물가와 인플레이션, 고용 지표, 경상수지, [소비자심리지수](/wiki/economics/consumer-sentiment). 뉴스에 나오는 숫자를 읽는 법이에요. 그 숫자에 주가와 금리가 왜 움직이는지는 [경제 지표 발표와 시장](/wiki/economics/data-releases)에서 봐요.
-3. **돈과 금리**: [복리와 현재가치](/wiki/economics/compound-present-value) → [돈은 어떻게 만들어지나](/wiki/economics/money-creation) → 기준금리와 통화정책 → [금리가 경제에 퍼지는 길](/wiki/economics/transmission) → [채권 가격과 금리](/wiki/economics/bond-price-yield). 이 다섯 개가 토픽의 뼈대예요. 수익률 곡선, 양적 완화와 긴축, 재정정책은 그 뒤에 읽어요.
+3. **돈과 금리, 채권**: [복리와 현재가치](/wiki/economics/compound-present-value) → [돈은 어떻게 만들어지나](/wiki/economics/money-creation) → 기준금리와 통화정책 → [금리가 경제에 퍼지는 길](/wiki/economics/transmission) → [채권 가격과 금리](/wiki/economics/bond-price-yield). 이 다섯 개가 토픽의 뼈대예요. 채권이 처음이라면 [채권의 특징](/wiki/economics/bond-basics)부터 읽고, 회사마다 이자가 다른 까닭은 [신용등급과 가산금리](/wiki/economics/credit-spread)에서 봐요. 수익률 곡선, 양적 완화와 긴축, 재정정책은 그 뒤에 읽어요.
 4. **경제 흐름**: [경기 순환](/wiki/economics/business-cycle) → 선행·동행·후행 지표 → 실질 금리 → 스태그플레이션 → 필립스 곡선 → 부채 사이클.
 5. **사례**: [2008 금융위기](/wiki/economics/case-2008-crisis), 2020 팬데믹 대응, 2022 금리 인상기에 앞의 모델을 대 보고, 어디서 맞고 어디서 빗나갔는지 봐요.
 

@@ -342,6 +342,7 @@
                 "tcp-handshake",
                 "http",
                 "https-tls",
+                "tunneling",
                 "dns",
                 "url-to-page"
               ]
@@ -620,14 +621,16 @@
             },
             {
               "slug": "money-rates",
-              "title": "돈과 금리",
-              "titleEn": "Money and interest rates",
+              "title": "돈과 금리, 채권",
+              "titleEn": "Money, interest rates, and bonds",
               "pages": [
                 "compound-present-value",
                 "money-creation",
                 "policy-rate",
                 "transmission",
+                "bond-basics",
                 "bond-price-yield",
+                "credit-spread",
                 "yield-curve",
                 "qe-qt",
                 "fiscal-policy"
@@ -738,7 +741,8 @@
                 "order-book-spread",
                 "order-types",
                 "trading-sessions",
-                "index-etf"
+                "index-etf",
+                "world-indices"
               ]
             },
             {
@@ -789,6 +793,7 @@
                 "volatility",
                 "max-drawdown",
                 "diversification",
+                "asset-correlations",
                 "rebalancing",
                 "beta-capm",
                 "leveraged-etf-decay"
@@ -1028,6 +1033,16 @@
               ]
             },
             {
+              "slug": "debate",
+              "title": "토론하는 법",
+              "titleEn": "Debate and Discussion",
+              "pages": [
+                "making-a-case",
+                "speaking-in-discussion",
+                "rebuttal"
+              ]
+            },
+            {
               "slug": "knowing",
               "title": "안다는 것",
               "titleEn": "Knowing",
@@ -1199,6 +1214,8 @@
               "titleEn": "Meetings and Discussions",
               "pages": [
                 "meetings",
+                "giving-opinions",
+                "agreeing",
                 "disagreeing-kindly",
                 "moderating-opening",
                 "moderating-discussion"
