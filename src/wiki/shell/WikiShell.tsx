@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CloudOff, Languages, ListTree, Search, Settings2, X } from 'lucide-react';
+import { ChevronLeft, CloudOff, Languages, ListTree, Search, Settings2, X } from 'lucide-react';
 import { AlpacaMark } from '@/alpaca/Alpaca';
 import { bootScript, FONT_EVENT } from '@/lib/bootScript';
 import { useHydrated } from '@/lib/localStore';
@@ -8,6 +8,7 @@ import { SITE } from '@/lib/site';
 import { FloatingToolbar, FloatingToolbarButton } from '@/ui/FloatingToolbar';
 import { UiScaleControl } from '@/ui/UiScaleControl';
 import { startUiScale } from '@/ui/uiScale';
+import { goBack } from '@/ui/goBack';
 import { useModal } from '@/ui/useModal';
 import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
@@ -100,8 +101,14 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   return (
     <ShellContext.Provider value={shell}>
       <header className="site-bar">
+        {/* Away from home the way back stands in the alpaca's place, so that nothing beside it moves */}
+        {pathname === '/' ? null : (
+          <WikiLink className="site-bar__back" href={route.slug ? `/${route.topic}` : '/'} onClick={goBack} aria-label={w.back} title={w.back}>
+            <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
+          </WikiLink>
+        )}
         <WikiLink className="site-bar__home" href="/">
-          <AlpacaMark size={30} />
+          {pathname === '/' ? <AlpacaMark size={30} /> : null}
           <span>{SITE.name}</span>
         </WikiLink>
         <UiScaleControl words={w} />

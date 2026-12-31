@@ -19,10 +19,52 @@
   min-height: var(--ui-touch-target);
   align-items: center;
   gap: 9px;
+  margin-right: auto;
   color: var(--ui-text);
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
+}
+
+/* A round piece of glass, as wide with its margins as the alpaca with its gap. It swells a little under a finger. */
+.site-bar__back {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  margin: 0 6px 0 -3px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-surface) 78%, transparent);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(15, 23, 42, 0.05), var(--ui-shadow-raised);
+  color: var(--ui-text);
+  transition: scale 180ms;
+}
+
+.site-bar__back::after {
+  position: absolute;
+  inset: -5px;
+  content: '';
+}
+
+.site-bar__back:hover {
+  background: var(--ui-surface-soft);
+}
+
+.site-bar__back:active {
+  scale: 1.1;
+}
+
+.site-bar__back svg {
+  margin-left: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bar__back {
+    transition: none;
+  }
 }
 
 /* The page scrolls under the bar, so what used to stick to the top of the screen sticks to the bar. */
