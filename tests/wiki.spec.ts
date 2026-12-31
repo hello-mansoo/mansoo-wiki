@@ -72,6 +72,49 @@ test('home shows the cover and every topic, and a topic opens a page @phone @saf
   await noSideScroll(page);
 });
 
+test('the way back leads to where the reader was, else to the list the page is in @phone @safari', async ({ page }) => {
+  const back = page.getByRole('link', { name: '뒤로 가기' }), name = page.locator('.site-bar__home > span:last-child');
+  await page.goto('/');
+  await expect(back).toHaveCount(0);
+  const { x } = (await name.boundingBox())!;
+  await page.locator('.wiki-topic-card', { hasText: '알고리즘' }).first().click();
+  await expect(page).toHaveURL('/algorithms');
+  const link = page.locator('.wiki-main').getByRole('link', { name: /너비 우선 탐색/ }).last();
+  await link.scrollIntoViewIfNeeded();
+  const place = await page.evaluate(() => window.scrollY);
+  await link.click();
+  await expect(page).toHaveURL('/algorithms/bfs');
+  // The alpaca made room for it, and nothing else moved
+  expect(Math.abs((await name.boundingBox())!.x - x)).toBeLessThanOrEqual(1);
+  // Headings looked up on the way are no pages
+  for (const id of await page.locator('.wiki-body h2[id]').evaluateAll((all) => all.slice(0, 2).map((it) => it.id))) await page.evaluate((to) => void (window.location.hash = to), id);
+  const tells = await page.evaluate(() => 'navigation' in window);
+  await back.click();
+  await expect(page).toHaveURL('/algorithms');
+  if (tells) await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(place - 60);
+  await back.click();
+  await expect(page).toHaveURL('/');
+  // Straight from a search engine or a shared link
+  const fresh = await page.context().newPage();
+  await fresh.goto('/algorithms/bfs');
+  await fresh.getByRole('link', { name: '뒤로 가기' }).click();
+  await expect(fresh).toHaveURL('/algorithms');
+});
+
+test('the back gesture of Android closes the open sheet, not the page @phone', async ({ page }) => {
+  // The browser asks whoever watches; here the test asks in its place
+  await page.addInitScript(() => {
+    const Real = (window as unknown as { CloseWatcher: new () => { requestClose: () => void } }).CloseWatcher;
+    Object.assign(window, { CloseWatcher: class extends Real { constructor() { super(); Object.assign(window, { asked: this }); } } });
+  });
+  await page.goto('/algorithms/bfs');
+  await page.getByRole('button', { name: '메모', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: '메모' })).toBeVisible();
+  await page.evaluate(() => (window as unknown as { asked: { requestClose: () => void } }).asked.requestClose());
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page).toHaveURL('/algorithms/bfs');
+});
+
 test('a page that moved to another topic opens at its new address and keeps the mark', async ({ page }) => {
   const [from, to] = Object.entries(JSON.parse(readFileSync('content/moved.json', 'utf8')) as Record<string, string>)[0];
   await page.goto('/');

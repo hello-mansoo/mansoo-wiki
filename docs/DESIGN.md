@@ -86,6 +86,7 @@ Reuse these before making a new one. They hold no text of their own; the caller 
 | `SettingsSection`, `SettingsGroup`, rows | Anything a reader can change |
 | `SegmentedControl` | Two to four choices, all visible |
 | `FloatingToolbar` | Tools that belong to the current screen |
+| The way back (`src/ui/goBack.ts`) | A round piece of glass in the alpaca's place on every page but the home. Back to where the reader was on this site, over the headings they looked up; for whoever came straight to a page, to its topic |
 | `Dialog` | Something large over the page: search, the offline copy |
 | `Popover` | A small answer next to what was pressed |
 

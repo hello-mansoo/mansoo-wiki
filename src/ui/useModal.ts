@@ -31,7 +31,8 @@ function focusableElementsIn(container: HTMLElement) {
 
 /**
  * While `open`, the panel has the keyboard and the page behind it holds still: focus goes to `first` and comes back to
- * where it was, Tab stays inside, Escape closes. Panels may be stacked; only the top one answers.
+ * where it was, Tab stays inside, Escape closes, and so does the back gesture of Android, which would otherwise leave the
+ * page behind the panel. Panels may be stacked; only the top one answers.
  */
 export function useModal(open: boolean, panelRef: RefObject<HTMLElement | null>, first: RefObject<HTMLElement | null>, onClose: () => void) {
   const onCloseRef = useRef(onClose);
@@ -78,7 +79,12 @@ export function useModal(open: boolean, panelRef: RefObject<HTMLElement | null>,
     }
 
     window.addEventListener('keydown', handleKeyDown);
+    // Chrome 126. A <dialog> has this by itself
+    const { CloseWatcher } = window as { CloseWatcher?: new () => EventTarget & { destroy: () => void } };
+    const watcher = CloseWatcher && new CloseWatcher();
+    watcher?.addEventListener('close', () => onCloseRef.current());
     return () => {
+      watcher?.destroy();
       window.cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', handleKeyDown);
       const index = openPanels.indexOf(panel);
