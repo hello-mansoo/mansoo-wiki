@@ -552,7 +552,16 @@
 }
 
 @container (max-width: 599px) {
-  .wiki-crumbs > span:not(:last-child) {
+  .wiki-crumbs > span:not(:last-child),
+  .wiki-crumbs svg {
+    display: none;
+  }
+}
+
+/* The names of the tools are longer in English and leave room for the topic alone. */
+@container (max-width: 699px) {
+  .wiki-crumbs:lang(en) > span:not(:last-child),
+  .wiki-crumbs:lang(en) svg {
     display: none;
   }
 }
@@ -566,33 +575,59 @@ html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main {
   font-size: 1.18em;
 }
 
-/* The path shares the top line with the floating tools. */
+/* The path shares the top line with the floating tools (ui.css), so it ends before they begin: they are wider with names, and in English. */
 .wiki-crumbs {
   display: flex;
   min-height: 44px;
   margin: -6px 0 6px;
-  padding-right: 210px;
+  padding-right: 244px;
   overflow: hidden;
 }
 
-.wiki-icon-link {
-  display: inline-flex;
-  width: 34px;
-  height: 34px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--ui-muted);
-  text-decoration: none;
+/* "Offline" is written out on a phone too. */
+@container (max-width: 599px) {
+  .wiki:has(.wiki-fab__offline) .wiki-crumbs {
+    padding-right: 300px;
+  }
 }
 
-.wiki-icon-link:hover {
-  background: var(--ui-surface-soft);
-  color: var(--ui-accent-hover);
+/* Short of room, the group in the middle is cut first and the topic last. */
+.wiki-crumbs > span:first-child {
+  flex-shrink: 0;
 }
 
-.wiki-icon-link:focus-visible {
-  outline: 2px solid var(--ui-accent);
+.wiki-crumbs > span:not(:first-child, :last-child) {
+  flex-shrink: 1000;
+}
+
+@container (min-width: 600px) {
+  .wiki-crumbs {
+    padding-right: 380px;
+  }
+
+  .wiki-crumbs:lang(en) {
+    padding-right: 490px;
+  }
+}
+
+@container (min-width: 768px) {
+  .wiki-crumbs {
+    padding-right: 360px;
+  }
+
+  .wiki-crumbs:lang(en) {
+    padding-right: 470px;
+  }
+}
+
+@container (min-width: 1024px) {
+  .wiki-crumbs {
+    padding-right: 324px;
+  }
+
+  .wiki-crumbs:lang(en) {
+    padding-right: 396px;
+  }
 }
 
 /* Counts and progress look like data, never like part of a title. */
@@ -642,20 +677,6 @@ html[data-wiki-font="hand"]:not([data-font-late]) .wiki-main {
   max-width: 1280px;
 }
 
-button.wiki-icon-link {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
-button.wiki-icon-link:disabled {
-  background: transparent;
-  color: var(--ui-faint);
-  cursor: not-allowed;
-}
-
 .wiki-spin {
   animation: wiki-spin 0.9s linear infinite;
 }
@@ -670,11 +691,4 @@ button.wiki-icon-link:disabled {
   .wiki-spin {
     animation: none;
   }
-}
-
-.wiki-pdf__error {
-  flex-basis: 100%;
-  color: var(--ui-danger);
-  font-size: var(--ui-font-caption);
-  text-align: right;
 }

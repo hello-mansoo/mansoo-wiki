@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, CloudOff, Languages, ListTree, Search, Settings2, X } from 'lucide-react';
+import { ChevronLeft, CloudOff, Download, Languages, ListTree, LoaderCircle, Search, Settings2, X } from 'lucide-react';
 import { AlpacaMark } from '@/alpaca/Alpaca';
 import { bootScript, FONT_EVENT } from '@/lib/bootScript';
 import { useHydrated } from '@/lib/localStore';
@@ -13,11 +13,13 @@ import { useModal } from '@/ui/useModal';
 import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
 import { WikiContents } from './WikiContents';
+import { WikiDownloads } from './WikiDownloads';
 import { WikiNewVersion } from './WikiNewVersion';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
 import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchDialog';
 import { WikiSettingsSheet } from './WikiSettingsSheet';
+import { useOfflineCopy } from './useOfflineCopy';
 import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
 import { useWikiWords } from '../reader/wikiWords';
 
@@ -50,6 +52,10 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   const [offlinePanel, setOfflinePanel] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [offlineNews, setOfflineNews] = useState(false);
+  const [downloads, setDownloads] = useState(false);
+  const downloadsRef = useRef<HTMLButtonElement>(null);
+  const copy = useOfflineCopy();
+  const saving = copy.busy.length > 0;
   // The contents drawer belongs to the page it was opened on, so going anywhere closes it.
   const drawer = drawerAt === pathname;
   const closeDrawer = () => setDrawerAt(null);
@@ -115,12 +121,25 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
       </header>
       <main className="wiki" aria-label={SITE.name} lang={view.pageLang}>
         <FloatingToolbar label={w.tools} className="wiki-fab">
-          <FloatingToolbarButton className="wiki-fab__toc" icon={<ListTree size={18} aria-hidden="true" />} label={w.contents} onClick={shell.openContents} aria-haspopup="dialog" aria-expanded={drawer} />
+          <FloatingToolbarButton className="wiki-fab__toc" icon={<ListTree size={18} aria-hidden="true" />} label={w.contents} text={w.contents} onClick={shell.openContents} aria-haspopup="dialog" aria-expanded={drawer} />
           {offline ? (
             <FloatingToolbarButton className="wiki-fab__offline" icon={<CloudOff size={18} aria-hidden="true" />} label={w.offlineReading} onClick={() => setOfflinePanel(true)}>
               <span>{w.offline}</span>
             </FloatingToolbarButton>
-          ) : null}
+          ) : (
+            <FloatingToolbarButton
+              ref={downloadsRef}
+              className="wiki-fab__get"
+              icon={saving ? <LoaderCircle size={18} aria-hidden="true" className="wiki-spin" /> : <Download size={18} aria-hidden="true" />}
+              label={saving ? w.downloads.busy : offlineNews ? w.downloads.titleNews : w.downloads.title}
+              title={w.downloads.title}
+              text={w.downloads.title}
+              dot={offlineNews && !saving}
+              onClick={() => setDownloads(true)}
+              aria-haspopup="dialog"
+              aria-expanded={downloads}
+            />
+          )}
           <FloatingToolbarButton icon={<Search size={18} aria-hidden="true" />} label={w.search} title={w.searchTitle} text={w.search} kbd="⌘K" onClick={() => setSearching(true)} />
           <FloatingToolbarButton
             className="wiki-fab__lang"
@@ -131,7 +150,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
           >
             <span>{english ? 'EN' : '한'}</span>
           </FloatingToolbarButton>
-          <FloatingToolbarButton icon={<Settings2 size={18} aria-hidden="true" />} label={offlineNews ? w.settingsNews : w.settings} title={w.settings} dot={offlineNews} onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" />
+          <FloatingToolbarButton icon={<Settings2 size={18} aria-hidden="true" />} label={w.settings} text={w.sheet.short} onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" />
         </FloatingToolbar>
         <div className="wiki-grid">
           <nav ref={contentsRef} className={`wiki-tree${drawer ? ' wiki-tree--open' : ''}`} aria-label={w.wikiContents} role={drawer ? 'dialog' : undefined} aria-modal={drawer || undefined} tabIndex={drawer ? -1 : undefined}>
@@ -152,15 +171,30 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
         view={view}
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        offlineNews={offlineNews}
         onOffline={() => {
           setSettingsOpen(false);
           setOfflinePanel(true);
         }}
       />
       {searching ? <WikiSearchDialog onClose={() => setSearching(false)} /> : null}
+      <WikiDownloads
+        copy={copy}
+        route={route}
+        open={downloads}
+        anchorRef={downloadsRef}
+        onClose={() => {
+          setDownloads(false);
+          setOfflineNews(false);
+        }}
+        onPick={() => {
+          setDownloads(false);
+          setOfflineNews(false);
+          setOfflinePanel(true);
+        }}
+      />
       {offlinePanel ? (
         <WikiOfflinePanel
+          copy={copy}
           onClose={() => {
             setOfflinePanel(false);
             setOfflineNews(false);

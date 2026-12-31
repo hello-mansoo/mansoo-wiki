@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 
 /**
  * Tools that float at the top right of a screen instead of a second bar:
  * a translucent capsule in a zero-height sticky dock, so it takes no row and stays in reach while scrolling. Icons only on
- * a narrow screen; a short label (and a shortcut) beside the icon when the screen is wide.
+ * a phone; from a tablet on a short label stands beside the icon, and on a wide screen its shortcut too.
  */
 export function FloatingToolbar({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return (
@@ -16,10 +16,12 @@ export function FloatingToolbar({ label, children, className = '' }: { label: st
 }
 
 type ToolButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Where a popover opened by this button stands. */
+  ref?: Ref<HTMLButtonElement>;
   icon: ReactNode;
   /** The accessible name; also the tooltip unless `title` is given. */
   label: string;
-  /** Shown beside the icon on a wide screen. */
+  /** Shown beside the icon from a tablet on. */
   text?: string;
   /** A keyboard shortcut shown on a wide screen, e.g. ⌘K. */
   kbd?: string;

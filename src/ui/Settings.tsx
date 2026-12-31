@@ -34,8 +34,8 @@ export function SettingsRow({ label, children, stack = false }: { label: string;
   );
 }
 
-/** A row that opens something else: icon, name, a one-line hint, an optional dot, and a chevron. */
-export function SettingsLink({ icon, label, hint, dot, dotLabel, onClick }: { icon?: ReactNode; label: string; hint?: string; dot?: boolean; dotLabel?: string; onClick: () => void }) {
+/** A row that opens something else: icon, name, a one-line hint and a chevron. */
+export function SettingsLink({ icon, label, hint, onClick }: { icon?: ReactNode; label: string; hint?: string; onClick: () => void }) {
   return (
     <button type="button" className="ui-settings__link" onClick={onClick}>
       {icon ? <span aria-hidden="true">{icon}</span> : null}
@@ -43,7 +43,6 @@ export function SettingsLink({ icon, label, hint, dot, dotLabel, onClick }: { ic
         <span className="ui-settings__label">{label}</span>
         {hint ? <small>{hint}</small> : null}
       </span>
-      {dot ? <span className="ui-settings__dot" aria-label={dotLabel} /> : null}
       <ChevronRight size={18} aria-hidden="true" className="ui-settings__chev" />
     </button>
   );

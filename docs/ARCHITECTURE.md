@@ -175,7 +175,9 @@ flowchart LR
   idb --> show["The same article view"]
 ```
 
-What a reader keeps is a list of topics plus the pages that differ from their topic (`OfflineChoice` in `model/offlinePlan.ts`). A topic kept as a whole gets its new pages with the next update; a page removed from it stays away until the reader asks for it again. `offlinePlan` turns that choice and the manifest into what to fetch and what to drop, for the whole copy or for one topic or page.
+What a reader keeps is a list of topics plus the pages that differ from their topic (`OfflineChoice` in `model/offlinePlan.ts`). A topic kept as a whole gets its new pages with the next update; a page removed from it stays away until the reader asks for it again. `offlinePlan` turns that choice and the manifest into what to fetch and what to drop, for the whole copy or for one topic or page, and `offlinePart` counts how much of either is here.
+
+The download tool opens `shell/WikiDownloads.tsx`: this page, this topic, the whole wiki, and the page as a PDF. **Pick pages** there, or **Downloaded pages** in the settings, opens `shell/WikiOfflinePanel.tsx` with every topic and page. Both show the same copy, `shell/useOfflineCopy.ts`, which lives in the frame around the page, so a download goes on when the window that began it closes. On an iPhone or iPad the app on the home screen keeps its own storage, apart from Safari, and the download window says so.
 
 ## Privacy and security
 

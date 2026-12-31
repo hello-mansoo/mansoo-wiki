@@ -81,3 +81,18 @@ export function offlinePlan(manifest: OfflineManifest, meta: OfflineMeta, scope:
 }
 
 export const planHasWork = (plan: OfflinePlan) => plan.fetch.length + plan.dropPages.length + plan.dropTopics.length > 0;
+
+/** How much of the wiki, a topic or a page is in this browser: `due` pages are still to come, or have changed since. */
+export function offlinePart(manifest: OfflineManifest, meta: OfflineMeta, scope: OfflineScope) {
+  const part = { pages: 0, have: 0, due: 0, bytes: 0 };
+  for (const [topic, entry] of Object.entries(manifest.topics))
+    for (const [slug, [hash, bytes]] of Object.entries(entry.pages)) {
+      const mine = meta.have.pages[`${topic}/${slug}`];
+      if (!covers(scope, `${topic}/${slug}`)) continue;
+      part.pages += 1;
+      part.bytes += bytes;
+      if (mine) part.have += 1;
+      if (mine !== hash) part.due += 1;
+    }
+  return part;
+}

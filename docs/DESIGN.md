@@ -72,7 +72,7 @@ The wiki reacts to **its own width** (CSS container queries), not the window's.
 | Width | Layout |
 |---|---|
 | under 600 | One column. Tools in a floating bar at the bottom |
-| 600 and up | Topic cards and comparisons side by side |
+| 600 and up | Topic cards and comparisons side by side. The tools at the top carry their names |
 | 1024 and up | The contents stay open on the left |
 | 1360 and up | A third column on the right for the page's own outline |
 
@@ -85,10 +85,10 @@ Reuse these before making a new one. They hold no text of their own; the caller 
 | `Drawer` (sheet) | Settings and short tasks that should not leave the page |
 | `SettingsSection`, `SettingsGroup`, rows | Anything a reader can change |
 | `SegmentedControl` | Two to four choices, all visible |
-| `FloatingToolbar` | Tools that belong to the current screen |
+| `FloatingToolbar` | Tools that belong to the current screen. Give each a short `text`: a bare icon is only for a phone, where there is no room for a name |
 | The way back (`src/ui/goBack.ts`) | A round piece of glass in the alpaca's place on every page but the home. Back to where the reader was on this site, over the headings they looked up; for whoever came straight to a page, to its topic |
-| `Dialog` | Something large over the page: search, the offline copy |
-| `Popover` | A small answer next to what was pressed |
+| `Dialog` | Something large over the page: search, the list of downloaded pages |
+| `Popover` | A small answer next to what was pressed: text size, downloads. On a phone it is a sheet |
 
 ## Figures
 
