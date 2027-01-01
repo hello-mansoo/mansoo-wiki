@@ -765,7 +765,11 @@ test.describe('without a network', () => {
     await (await openDownloads(page)).getByRole('button', { name: /^골라 받기/ }).click();
     const panel = page.locator('.wiki-offline');
     await expect(panel.getByText('아직 받아 둔 문서가 없어요')).toBeVisible();
-    // One topic, and one page of another
+    // One topic, and one page of another, asked for while the topic is still on its way
+    await context.route('**/data/{bundles,topics}/fx.json', async (route) => {
+      await expect(panel.getByRole('button', { name: '깊이 우선 탐색 지우기', exact: true })).toBeVisible();
+      await route.continue();
+    }, { times: 1 });
     await panel.getByRole('button', { name: '환율 받기', exact: true }).click();
     await expect(panel.getByRole('button', { name: '환율 받기', exact: true })).toHaveAttribute('aria-disabled', 'true');
     await panel.getByRole('button', { name: /^알고리즘 \d/ }).click();

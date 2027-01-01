@@ -53,6 +53,11 @@ describe('what the reader keeps', () => {
     expect(choice(meta)).toEqual({ topics: [], except: { 'algo/bfs': true } });
     expect(offlinePlan(manifest, meta).newPages).toBe(1);
   });
+  it('a second one asked for while the first is still on its way does not take its place', () => {
+    expect(choice(after(EMPTY_META, ['econ', true], ['algo/bfs', true]))).toEqual({ topics: ['econ'], except: { 'algo/bfs': true } });
+    expect(choice(after(EMPTY_META, ['algo/bfs', true], ['algo/dfs', true], ['econ/fx', true]))).toEqual({ topics: null, except: {} });
+    expect(choice(after(EMPTY_META, [null, true], ['algo/bfs', true]))).toEqual({ topics: null, except: {} });
+  });
   it('a page left out stays out when the copy updates, and the new pages of its topic still come', () => {
     const meta = after(saved, ['algo/bfs', false]);
     expect(choice(meta)).toEqual({ topics: null, except: { 'algo/bfs': false } });
