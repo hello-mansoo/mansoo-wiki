@@ -54,5 +54,10 @@ it('every page and topic is there in both languages, without a block, a drawing 
   }
   expect(wrong).toEqual([]);
   const guide = readFileSync('public/llms.txt', 'utf8');
-  for (const { slug } of tree.categories.flatMap((c) => c.topics)) for (const lang of ['ko', 'en'] as const) expect(guide).toContain(`${wikiMarkdownPath(slug, lang)})`);
+  // From /llms.txt to its topics, and from a topic to every page of it.
+  for (const lang of ['ko', 'en'] as const) for (const id of ids) {
+    const [topic, page] = id.split('/'), list = page ? file(wikiMarkdownPath(topic, lang)) : guide;
+    if (!list.includes(`${wikiMarkdownPath(id, lang)})`)) wrong.push(`${id} is not listed (${lang})`);
+  }
+  expect(wrong).toEqual([]);
 });

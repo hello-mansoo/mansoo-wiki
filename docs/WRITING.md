@@ -195,3 +195,7 @@ Need an algorithm or a block that is not here? See [how the code grows](ARCHITEC
 > Write a page about how NAT lets a whole home share one address, in the Networks section of Computer Science, in Korean and English, with a step figure. Then run the content build and fix what it reports.
 
 Then read it as a reader would: open it with `npm run dev`, step through every figure, and check each fact against its source. The build finds broken pages, not wrong ones.
+
+## What an assistant gets
+
+The build also writes each page as plain Markdown, with the steps of its figures in words: `public/md/<topic>/<page>.md`, and `.en.md` for English. Read it once before you open a pull request. If a step says only "now the blue one", an assistant cannot tell which one that is, and neither can someone who does not see the colours. Name it.
