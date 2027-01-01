@@ -28,7 +28,7 @@ npm run test:e2e       # real browsers; run it when a screen changes. A pull req
 2. **Korean and English change together**, on screen and in documents.
 3. **Do not rename a key in `src/lib/storageKeys.ts`** or change the shape of what it holds. Readers have notes there.
 4. **Never commit** `.env.local`, `content.private.mjs`, keys or personal details.
-5. **Do not edit build output**: `src/generated/`, `public/data/`, `public/fonts/nanum-*`.
+5. **Do not edit build output**: `src/generated/`, `public/data/`, `public/md/`, `public/llms.txt`, `public/fonts/nanum-*`.
 6. **Work on a branch, and leave `main` to the maintainer.** A merge there goes live by itself. Do not push to it, merge into it or make a release unless the maintainer asked for that. A change to documents alone (`content/`) never raises the version and never gets a release.
 7. **Do not loosen a check to get past it.** No skipped or deleted test, no `-u` for a change you did not mean, no lint comment, no `MAY_USE` entry that points up, no shorter `verify`. If a check is wrong, say so and change it on its own.
 8. **No new package without a reason** that you give in the pull request: what it saves, and what the reader has to download.
@@ -51,7 +51,7 @@ Try them in this order. The first ones need no code.
 1. **A page** → files in `content/` and a line in `catalog.json`.
 2. **A figure on any subject** → `"kind": "frames"` in the page. Most figures here are this kind.
 3. **An algorithm** → one file next to `sketch/graph/bfs.ts` or `sketch/array/binarySearch.ts`, one line in the `index.ts` there, one example in `sketch/registry.test.ts`, its name in `docs/WRITING.md`. `npm test` then writes the drawing's hash to a snapshot file: commit it.
-4. **A block** → a rule in `model/blockRules.ts`, a view in its own file in `blocks/`, one line in `blocks/views.tsx`, its look in `src/styles/wiki/blocks.css`, an example in `blocks/views.test.tsx`, a row in `docs/WRITING.md`.
+4. **A block** → a rule in `model/blockRules.ts`, a view in its own file in `blocks/`, one line in `blocks/views.tsx`, its plain form in `model/wikiMarkdown.ts`, its look in `src/styles/wiki/blocks.css`, an example in `blocks/views.test.tsx`, a row in `docs/WRITING.md`.
 5. **A kind of figure** → a `SketchKind` in `sketch/`, one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in `docs/WRITING.md`.
 6. **A screen or a reading font** → the rows in [How it grows](docs/ARCHITECTURE.md#how-it-grows).
 

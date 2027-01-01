@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WikiBottomBar } from './WikiBottomBar';
-import { WIKI_PAGE_LINK_WORDS, wikiPageSides } from '../model/wikiConnections';
-import { WIKI_LINK_KINDS, wikiHeadings, type WikiLinkKind } from '../model/wikiDomain';
+import { wikiLinkGroups } from '../model/wikiConnections';
+import { wikiHeadings } from '../model/wikiDomain';
 import { dayOf } from '../reader/dates';
 import { rememberRecent } from '../reader/wikiJournal';
 import { WikiLink } from '../parts/WikiLink';
@@ -32,26 +32,6 @@ function useReadToEnd(lang: WikiLang) {
     watch.observe(end);
     return () => watch.disconnect();
   }, [lang]);
-}
-
-type Group = { label: string; kind: WikiLinkKind; items: WikiPageView['outgoing'] };
-
-function linkGroups(view: WikiPageView, lang: WikiLang) {
-  const words = WIKI_PAGE_LINK_WORDS[lang];
-  const groups: Group[] = [];
-  const sides = wikiPageSides(view.page.kind, view.outgoing, view.incoming);
-  for (const kind of WIKI_LINK_KINDS) {
-    const out = sides.outgoing.filter((l) => l.kind === kind);
-    const inc = sides.incoming.filter((l) => l.kind === kind);
-    if (kind === 'contrasts' || kind === 'related') {
-      const items = [...out, ...inc].filter((l, i, all) => all.findIndex((x) => x.page.id === l.page.id) === i);
-      if (items.length) groups.push({ label: words[kind].out, kind, items });
-    } else {
-      if (out.length) groups.push({ label: words[kind].out, kind, items: out });
-      if (inc.length) groups.push({ label: words[kind].in, kind, items: inc });
-    }
-  }
-  return groups;
 }
 
 /** Under the title: a one-tap language switch, and what happens when the English version is missing or older. */
@@ -98,7 +78,7 @@ export function WikiArticle({ view }: { view: WikiPageView }) {
   useReadToEnd(lang);
   const body = en?.body ?? p.body;
   const headings = useMemo(() => wikiHeadings(body), [body]);
-  const groups = useMemo(() => linkGroups(view, lang), [view, lang]);
+  const groups = useMemo(() => wikiLinkGroups(view, lang), [view, lang]);
   const nameOf = (stub: WikiPageStub) => (en && stub.titleEn ? stub.titleEn : stub.title);
   // "Today" is the reader's, not the day the page was built.
   const stale = hydrated && p.reviewAfter && p.reviewAfter < dayOf(new Date());

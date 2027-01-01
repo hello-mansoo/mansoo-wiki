@@ -16,6 +16,8 @@ content.private*
 # Built from content/ by scripts/build-content.mjs
 src/generated/
 public/data/
+public/md/
+public/llms.txt
 # Copied from node_modules by the same script
 public/fonts/*/
 !public/fonts/dejavu/

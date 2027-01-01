@@ -551,6 +551,33 @@ test('a page comes in the language of the cookie, else of the browser, and an En
   expect([direct.status(), direct.headers().location]).toEqual([308, '/cs/process-thread']);
 });
 
+test('who asks for Markdown gets the page as Markdown at the same address, and a browser never does', async ({ page, request }) => {
+  const get = async (path: string, headers: Record<string, string> = {}) => {
+    const answer = await request.get(path, { headers, maxRedirects: 0 });
+    return { status: answer.status(), type: answer.headers()['content-type'].split(';')[0], hidden: answer.headers()['x-robots-tag'], text: await answer.text() };
+  };
+  const [KO, EN] = [/^# 너비 우선 탐색/m, /^# Breadth-first search/m];
+  const plain = { accept: 'text/markdown, text/html, */*' };
+  for (const [path, headers, title] of [
+    ['/algorithms/bfs.md', {}, KO], ['/algorithms/bfs.md', { 'accept-language': 'en' }, KO], ['/algorithms/bfs.en.md', {}, EN],
+    ['/algorithms/bfs', plain, KO], ['/algorithms/bfs', { ...plain, 'accept-language': 'en-US,en;q=0.9' }, EN], ['/algorithms/bfs', { ...plain, cookie: 'wiki-lang=en' }, EN],
+    ['/algorithms.en.md', {}, /^# Algorithms/m], ['/algorithms', plain, /^# 알고리즘/m],
+  ] as const) {
+    const answer = await get(path, { 'accept-language': 'ko', ...headers });
+    expect(answer, `${path} ${JSON.stringify(headers)}`).toMatchObject({ status: 200, type: 'text/markdown' });
+    expect(answer.text).toMatch(title);
+    // Search engines are to show the page, not this
+    if (path.endsWith('.md')) expect(answer.hidden).toBe('noindex');
+  }
+  for (const [path, headers] of [['/llms.txt', {}], ['/', plain]] as const) expect((await get(path, headers)).text).toMatch(/^# Mansoo Wiki\n/);
+  // Who names HTML first gets the page, and what is not there is not there in this form either
+  expect((await get('/algorithms/bfs', { accept: 'text/html,*/*;q=0.8,text/markdown;q=0.5' })).type).toBe('text/html');
+  for (const path of ['/algorithms/nope', '/algorithms/nope.md', '/nope.md']) expect((await get(path, plain)).status, path).toBe(404);
+  await page.goto('/algorithms/bfs');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('link[rel=alternate][type="text/markdown"]')).toHaveAttribute('href', /\/algorithms\/bfs\.md$/);
+});
+
 test('a reading font that comes late is used from the next page on, so no line breaks anew', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('mansoo-wiki.view', JSON.stringify({ lang: 'ko', font: 'serif', figure: 'lecture' })));
   const font = () => page.locator('.wiki-main').evaluate((el) => getComputedStyle(el).fontFamily);

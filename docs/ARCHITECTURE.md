@@ -23,11 +23,12 @@ flowchart TB
   build -.->|a page, figure or link is broken| stop2["Stops, lists every problem"]
   build --> tree["<b>src/generated/</b><br/>page tree, search index"]
   build --> data["<b>public/data/</b><br/>JSON per page and topic"]
+  build --> md["<b>public/md/ · llms.txt</b><br/>plain Markdown, for assistants"]
   tree --> html["<b>next build</b><br/>static HTML for every page"]
   data --> html
 ```
 
-`src/generated/` and `public/data/` are build output. They are not in git; never edit them by hand.
+`src/generated/`, `public/data/`, `public/md/` and `public/llms.txt` are build output. They are not in git; never edit them by hand.
 
 ## What happens on a request
 
@@ -48,6 +49,20 @@ sequenceDiagram
 ```
 
 An address that is not in the page tree is a 404. The PDF function also refuses any unknown page, language, style, query string or respelled address (`%63s` for `cs`) before it starts a browser. So nobody can make it open another site, and each PDF is made once per deployment and region. A firewall rule in Vercel (`Limit the two functions`) also stops an address that calls the PDF and search functions more than 200 times in ten minutes, so one visitor cannot use up the free allowance.
+
+## For assistants
+
+An assistant that opens a page for someone would have to dig the text out of the HTML, and would miss the figures: their steps are worked out in the browser. So the build also writes every topic and page as plain Markdown, where each block is what it says and a figure is a numbered list of its steps (`model/wikiMarkdown.ts`).
+
+| Ask for | Get |
+|---|---|
+| `/algorithms/bfs.md` · `/algorithms/bfs.en.md` | The page in Korean · in English. A topic the same way: `/algorithms.md` |
+| `/algorithms/bfs` with `Accept: text/markdown` | The same file, in the language asked for (cookie, then `Accept-Language`), else in Korean. Browsers name HTML first and get the page |
+| `/llms.txt`, or `/` with that header | What this wiki is, and its topics |
+
+- It is a lookup in `next.config.ts`; no function runs.
+- Search engines are told to show the page and not this form of it (`noindex`), and every page names its Markdown in its head. None of this makes a page rank higher. It is for who is already here.
+- A new block needs its form in `wikiMarkdown.ts`. Without one it does not compile.
 
 ## A page opens finished
 
@@ -121,7 +136,7 @@ Paths are inside `src/wiki/` unless they start with another folder.
 | **A figure on any subject** | `"kind": "frames"` in the page. No code | The content build |
 | **A graph or array algorithm** | One file in `sketch/graph/` or `sketch/array/` that matches `GraphAlgorithm` or `ArrayAlgorithm`, one line in the `index.ts` beside it, one example in `sketch/registry.test.ts`, its name in [Writing](WRITING.md#4-draw-figures). Commit the snapshot file that `npm test` adds to. A graph algorithm is always given a start node | Types, then tests: both languages, wide and narrow, guesses, ids, nothing outside the picture |
 | **A kind of figure** | A `SketchKind` (`check` and `build`) in `sketch/`, its spec type and one line in `sketch/registry.ts`, examples in `sketch/registry.test.ts`, a section in [Writing](WRITING.md#4-draw-figures) | The same |
-| **A block** | Its rule in `model/blockRules.ts`, its view in one file in `blocks/`, one line in `blocks/views.tsx`, its look in `src/styles/wiki/blocks.css`, one example in `blocks/views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
+| **A block** | Its rule in `model/blockRules.ts`, its view in one file in `blocks/`, one line in `blocks/views.tsx`, its plain form in `model/wikiMarkdown.ts`, its look in `src/styles/wiki/blocks.css`, one example in `blocks/views.test.tsx`, one row in [Writing](WRITING.md#3-use-blocks) | Types, then tests: screen, paper, both languages |
 | **A screen** | A component in `screens/`, a factory in `src/app/screens.tsx`, a thin `page.tsx` in `src/app/(ko)/<name>/` and in `src/app/en/<name>/`, `<name>` in `scripts/reserved.mjs`, one line in `screens/fixedScreens.ts` for the offline screen and the site map | Tests: a missing twin, an address a topic could take, a screen that does not open offline |
 | **A reading font** | Its `@fontsource` package, one line in `src/lib/readingFonts.ts`, a rule beside the others in `src/styles/wiki/parts.css`, its name in `reader/wikiWords.ts` | Types and tests. A browser test (`npm run test:e2e`) measures its letters; if one is wider than figures allow for, raise that number in `LETTERS` in `sketch/helpers.ts` |
 | **A shared part** | A component in `src/ui/` that takes its words as props, its look in `src/styles/ui.css` | Lint |

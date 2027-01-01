@@ -5,6 +5,7 @@ import { SiteScripts } from '@/analytics/SiteScripts';
 import { SHARE, SITE } from '@/lib/site';
 import { readPage, readTopic } from '@/wiki/screens/readContent';
 import { topics } from '@/wiki/reader/tree';
+import { wikiMarkdownPath } from '@/wiki/model/wikiMarkdown';
 import { WikiArticle } from '@/wiki/screens/WikiArticle';
 import { WikiHome } from '@/wiki/screens/WikiHome';
 import { WikiSearchPage, WikiSearchWaiting } from '@/wiki/screens/WikiSearchPage';
@@ -23,6 +24,9 @@ export const siteMetadata = (lang: WikiLang): Metadata => {
   return { description, openGraph: { ...SHARE, locale: lang === 'en' ? 'en_US' : 'ko_KR' } };
 };
 
+/** The one address of a topic or a page, and its plain form for assistants (public/md/). */
+const alternates = (id: string, lang: WikiLang) => ({ canonical: `/${id}`, types: { 'text/markdown': wikiMarkdownPath(id, lang) } });
+
 export const siteLayout = (lang: WikiLang) =>
   function SiteLayout({ children }: { children: ReactNode }) {
     return (
@@ -34,7 +38,7 @@ export const siteLayout = (lang: WikiLang) =>
   };
 
 export const homeScreen = () => ({
-  metadata: { alternates: { canonical: '/' } } satisfies Metadata,
+  metadata: { alternates: { canonical: '/', types: { 'text/markdown': '/llms.txt' } } } satisfies Metadata,
   Screen: () => <WikiHome />,
 });
 
@@ -52,7 +56,7 @@ export const topicScreen = (lang: WikiLang) => ({
   async metadata({ params }: TopicProps): Promise<Metadata> {
     const { topic: t } = await readTopic((await params).topic);
     const en = lang === 'en';
-    return { title: (en && t.titleEn) || t.title, description: (en && t.summaryEn) || t.summary, alternates: { canonical: `/${t.slug}` } };
+    return { title: (en && t.titleEn) || t.title, description: (en && t.summaryEn) || t.summary, alternates: alternates(t.slug, lang) };
   },
   Screen: async ({ params }: TopicProps) => <WikiTopic data={await readTopic((await params).topic)} />,
 });
@@ -63,7 +67,7 @@ export const pageScreen = (lang: WikiLang) => ({
     const { topic, slug } = await params;
     const { page, en } = await readPage(topic, slug);
     const { title, summary } = (lang === 'en' && en) || page;
-    return { title, description: summary, alternates: { canonical: `/${page.id}` } };
+    return { title, description: summary, alternates: alternates(page.id, en && lang === 'en' ? 'en' : 'ko') };
   },
   async Screen({ params }: PageProps) {
     const { topic, slug } = await params;

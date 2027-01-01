@@ -3,6 +3,7 @@ import { LANG_COOKIE } from './src/lib/storageKeys';
 import { ONE_FORM } from './scripts/reserved.mjs';
 import { version } from './package.json';
 import moved from './src/generated/moved.json';
+import tree from './src/generated/tree.json';
 
 const dev = process.env.NODE_ENV === 'development';
 const csp = [
@@ -18,6 +19,10 @@ const csp = [
   "form-action 'self'",
   "object-src 'none'",
 ].join('; ');
+
+/** The address of a topic, and of a page in one. Nothing else has a plain Markdown form (public/md/). */
+const TOPIC = `:topic(${tree.categories.flatMap((c) => c.topics.map((t) => t.slug)).join('|')})`;
+const TEXTS = [`/${TOPIC}`, `/${TOPIC}/:slug([a-z0-9-]+)`];
 
 const config: NextConfig = {
   // The browser tests keep their own build (playwright.config.ts)
@@ -44,7 +49,8 @@ const config: NextConfig = {
     },
     { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
     { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-    ...['/print/:path*', '/offline', '/data/:path*'].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })),
+    // The plain form of a page is for who asks for it. Search engines show the page itself
+    ...['/print/:path*', '/offline', '/data/:path*', '/md/:path*', ...TEXTS.flatMap((text) => [`${text}\\.md`, `${text}\\.en\\.md`])].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })),
   ],
   // Each screen is built in Korean and in English (src/app/screens.tsx). A reader who chose English, or whose browser asks
   // for it and who has not chosen, gets the English file at the same address. This is a lookup, no function runs.
@@ -52,12 +58,25 @@ const config: NextConfig = {
     const chosen = [{ type: 'cookie' as const, key: LANG_COOKIE, value: 'en' }];
     const asked = [{ type: 'header' as const, key: 'accept-language', value: '(?![kK][oO]\\b).+' }];
     const notChosen = [{ type: 'cookie' as const, key: LANG_COOKIE }];
+    const readers = [{ has: chosen }, { has: asked, missing: notChosen }];
+    // An assistant that asks for Markdown gets it at the address of the page, in the language it asks for, else in Korean.
+    // Who names HTML first, as every browser does, gets the page
+    const plain = { type: 'header' as const, key: 'accept', value: '(?!.*text/html.*text/markdown).*text/markdown.*' };
+    const file = (text: string) => `/md${text.replace(/\(.*?\)/g, '')}`;
     const screen = `/:path((?!(?:${ONE_FORM.join('|')})(?:/|$)|_|.*\\.).+)`;
     return {
-      beforeFiles: [{ has: chosen }, { has: asked, missing: notChosen }].flatMap((reader) => [
-        { source: '/', destination: '/en', ...reader },
-        { source: screen, destination: '/en/:path', ...reader },
-      ]),
+      beforeFiles: [
+        { source: '/', destination: '/llms.txt', has: [plain] },
+        ...TEXTS.flatMap((text) => [
+          ...['.md', '.en.md'].map((form) => ({ source: text + form.replace(/\./g, '\\.'), destination: file(text) + form })),
+          ...readers.map((reader) => ({ source: text, destination: `${file(text)}.en.md`, ...reader, has: [plain, ...reader.has] })),
+          { source: text, destination: `${file(text)}.md`, has: [plain] },
+        ]),
+        ...readers.flatMap((reader) => [
+          { source: '/', destination: '/en', ...reader },
+          { source: screen, destination: '/en/:path', ...reader },
+        ]),
+      ],
       afterFiles: [],
       fallback: [],
     };
@@ -68,7 +87,7 @@ const config: NextConfig = {
     { source: '/en/:path*', destination: '/:path*', permanent: true },
     { source: '/wiki', destination: '/', permanent: true },
     { source: '/wiki/:path*', destination: '/:path*', permanent: true },
-    ...Object.entries(moved).map(([from, to]) => ({ source: `/${from}`, destination: `/${to}`, permanent: true })),
+    ...Object.entries(moved).flatMap(([from, to]) => ['', '.md', '.en.md'].map((form) => ({ source: `/${from}${form.replace(/\./g, '\\.')}`, destination: `/${to}${form}`, permanent: true }))),
   ],
 };
 export default config;
