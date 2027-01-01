@@ -369,7 +369,7 @@ test('the language tool also shows the page as Markdown, in its place @phone @sa
   for (const [path, plain] of [['/algorithms/bfs', '/algorithms/bfs.md'], ['/algorithms', '/algorithms.md'], ['/', '/llms.txt']]) {
     await page.goto(path);
     const languages = await openLanguages(page), rows = languages.locator('.ui-popover__row');
-    await expect(rows).toHaveText(['한국어', 'English', 'Markdown']);
+    await expect(rows).toHaveText(['한국어', 'English', 'AI (Markdown)']);
     await expect(languages.locator('[aria-current]')).toHaveText('한국어');
     // One column: a button puts what is in it in the middle unless told otherwise, a link does not.
     expect(new Set(await rows.locator('svg').evaluateAll((all) => all.map((it) => Math.round(it.getBoundingClientRect().left)))).size).toBe(1);
@@ -396,7 +396,7 @@ test('the language tool also shows the page as Markdown, in its place @phone @sa
     await expect(shown).toBeVisible();
     await page.reload();
     await expect(shown).toBeVisible();
-    await expect((await openLanguages(page)).locator('[aria-current]')).toHaveText('Markdown');
+    await expect((await openLanguages(page)).locator('[aria-current]')).toHaveText('AI (Markdown)');
     await languages.getByRole('button', { name: '한국어' }).click();
     await expect(shown).toHaveCount(0);
     await expect(own).toBeVisible();

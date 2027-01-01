@@ -40,7 +40,7 @@ export function WikiLanguages({ plain, plainly, open, onClose, anchorRef }: Prop
           <hr />
           <a className="ui-popover__row" href={plain} aria-current={plainly || undefined} onClick={turnPlain}>
             <Check size={18} aria-hidden="true" />
-            {w.markdown}
+            {w.forAI}
           </a>
         </>
       ) : null}

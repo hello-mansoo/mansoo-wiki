@@ -43,7 +43,7 @@ export function Column({ children, rail, wide }: { children: ReactNode; rail?: R
         <div className="wiki-main__inner">
           <Crumbs />
           {text ? (
-            <section className="wiki-plain" aria-label={w.languages.markdown}>
+            <section className="wiki-plain" aria-label={w.languages.forAI}>
               <pre>{text}</pre>
             </section>
           ) : null}
