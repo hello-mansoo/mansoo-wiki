@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // npm run content:build (runs before dev and build)
-// content/ → what the site reads: src/generated/ (tree, search) and public/data/ (one JSON a page, a topic, and the offline copy).
+// content/ → what the site reads: src/generated/ (tree, search), public/data/ (one JSON a page, a topic, and the offline copy)
+// and, for assistants, public/md/ and public/llms.txt (the same pages as plain Markdown).
 // Stops on anything a reader would meet as a broken page: bad front matter, unknown blocks, links to pages that are not there.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fontFolder, READING_FONTS } from '../src/lib/readingFonts.ts';
+import { SITE, siteUrl } from '../src/lib/site.ts';
 import { parseWikiBlocks, parseWikiFrontMatter, parseWikiTranslationFront, splitWikiFile, validateWikiBody, WIKI_SLUG, wikiHeadings, wikiSketchSource } from '../src/wiki/model/wikiDomain.ts';
+import { wikiGuide, wikiMarkdownPath, wikiPageMarkdown, wikiTopicMarkdown } from '../src/wiki/model/wikiMarkdown.ts';
 import { searchDoc } from '../src/wiki/model/wikiSearch.ts';
 import { parseWikiSketch } from '../src/wiki/sketch/index.ts';
 import { RESERVED } from './reserved.mjs';
@@ -182,12 +185,28 @@ const tree = {
   })),
 };
 
-const data = path.join(root, 'public/data');
-rmSync(data, { recursive: true, force: true });
-for (const [name, text] of out) {
-  mkdirSync(path.dirname(path.join(data, name)), { recursive: true });
-  writeFileSync(path.join(data, name), text);
+/** The same pages for assistants. */
+const plain = new Map();
+const made = (name) => JSON.parse(out.get(name));
+const shown = tree.categories.flatMap((c) => c.topics);
+for (const lang of ['ko', 'en']) {
+  for (const p of list) plain.set(wikiMarkdownPath(p.id, lang), wikiPageMarkdown(made(`pages/${p.id}.json`), lang, siteUrl));
+  const summaries = Object.fromEntries(list.map((p) => [p.id, lang === 'en' ? p.en.summary : p.front.summary]));
+  for (const t of shown) plain.set(wikiMarkdownPath(t.slug, lang), wikiTopicMarkdown(t, made(`topics/${t.slug}.json`), summaries, lang, siteUrl));
 }
+
+/** Fills a folder of public/ anew. */
+function fill(folder, files) {
+  const to = path.join(root, 'public', folder);
+  rmSync(to, { recursive: true, force: true });
+  for (const [name, text] of files) {
+    mkdirSync(path.dirname(path.join(to, name)), { recursive: true });
+    writeFileSync(path.join(to, name), text);
+  }
+}
+fill('data', out);
+fill('md', plain);
+writeFileSync(path.join(root, 'public/llms.txt'), wikiGuide(SITE.name, SITE.descriptionEn, shown, siteUrl));
 const generated = path.join(root, 'src/generated');
 mkdirSync(generated, { recursive: true });
 writeFileSync(path.join(generated, 'tree.json'), JSON.stringify(tree));

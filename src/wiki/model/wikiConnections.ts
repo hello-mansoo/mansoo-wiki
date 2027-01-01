@@ -1,6 +1,6 @@
 import type { WikiLang } from '../sketch/index.ts';
-import type { WikiLinkKind } from './wikiDomain.ts';
-import type { WikiTopicLink } from './wikiTypes.ts';
+import { WIKI_LINK_KINDS, type WikiLinkKind } from './wikiDomain.ts';
+import type { WikiLinkView, WikiPageView, WikiTopicLink } from './wikiTypes.ts';
 
 /**
  * How links read on a topic page ("A 먼저 볼 것 B" in small coloured text between two blue titles was hard
@@ -159,6 +159,22 @@ export const WIKI_PAGE_LINK_WORDS: Record<WikiLang, Record<WikiLinkKind, { out: 
     related: { out: 'Same idea, other fields', in: 'Same idea, other fields' },
   },
 };
+
+export type WikiLinkGroup = { label: string; kind: WikiLinkKind; items: WikiLinkView[] };
+/** The links of one page as it lists them: a heading for each kind, and the pages under it. */
+export function wikiLinkGroups(view: Pick<WikiPageView, 'page' | 'outgoing' | 'incoming'>, lang: WikiLang): WikiLinkGroup[] {
+  const words = WIKI_PAGE_LINK_WORDS[lang];
+  const sides = wikiPageSides(view.page.kind, view.outgoing, view.incoming);
+  return WIKI_LINK_KINDS.flatMap((kind) => {
+    const [out, inc] = [sides.outgoing, sides.incoming].map((side) => side.filter((l) => l.kind === kind));
+    // These two read the same from both pages
+    const both = kind === 'contrasts' || kind === 'related';
+    const groups = both
+      ? [{ label: words[kind].out, kind, items: [...out, ...inc].filter((l, i, all) => all.findIndex((x) => x.page.id === l.page.id) === i) }]
+      : [{ label: words[kind].out, kind, items: out }, { label: words[kind].in, kind, items: inc }];
+    return groups.filter(({ items }) => items.length);
+  });
+}
 
 /** The short tag on a pair inside a topic. */
 export const WIKI_PAIR_WORDS: Record<WikiLang, Record<WikiLinkKind, string>> = {
