@@ -88,7 +88,7 @@ Reuse these before making a new one. They hold no text of their own; the caller 
 | `FloatingToolbar` | Tools that belong to the current screen. Give each a short `text`: a bare icon is only for a phone, where there is no room for a name |
 | The way back (`src/ui/goBack.ts`) | A round piece of glass in the alpaca's place on every page but the home. Back to where the reader was on this site, over the headings they looked up; for whoever came straight to a page, to its topic |
 | `Dialog` | Something large over the page: search, the list of downloaded pages |
-| `Popover` | A small answer next to what was pressed: text size, downloads. On a phone it is a sheet |
+| `Popover` | A small answer next to what was pressed: text size, downloads, languages. On a phone it is a sheet. A choice or an action on a line of its own is a `ui-popover__row` |
 
 ## Figures
 
