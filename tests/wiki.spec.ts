@@ -43,6 +43,13 @@ async function openDownloads(page: Page) {
   await expect(downloads).toBeVisible();
   return downloads;
 }
+/** Presses the language tool and returns the small window it opens. */
+async function openLanguages(page: Page) {
+  await page.locator('.wiki-fab__lang').click();
+  const languages = page.locator('.wiki-langs');
+  await expect(languages).toBeVisible();
+  return languages;
+}
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
 // A figure is laid out before anyone knows the reader's font, by the widest letters of them all (LETTERS in sketch/helpers.ts).
@@ -346,14 +353,38 @@ test('the tools carry their names from a tablet on, clear of the path, and the d
   }
 });
 
-test('language: the switch turns the whole wiki, and is remembered', async ({ page }) => {
+test('language: the choice turns the whole wiki, and is remembered', async ({ page }) => {
   await page.goto('/algorithms/bfs');
-  await page.locator('.wiki-fab__lang').click();
+  await (await openLanguages(page)).getByRole('button', { name: 'English' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Breadth-First Search/i);
   await expect(page.locator('html')).not.toHaveAttribute('data-wait-lang');
+});
+
+test('the language tool also opens the page as Markdown, for an assistant @phone @safari', async ({ page, context, request }) => {
+  for (const [path, plain] of [['/algorithms/bfs', '/algorithms/bfs.md'], ['/algorithms', '/algorithms.md'], ['/', '/llms.txt']]) {
+    await page.goto(path);
+    const languages = await openLanguages(page), rows = languages.locator('.ui-popover__row');
+    await expect(rows).toHaveText(['한국어', 'English', 'AI용 (Markdown)']);
+    await expect(languages.locator('[aria-current]')).toHaveText('한국어');
+    // One column: a button puts what is in it in the middle unless told otherwise, a link does not.
+    expect(new Set(await rows.locator('svg').evaluateAll((all) => all.map((it) => Math.round(it.getBoundingClientRect().left)))).size).toBe(1);
+    await noSideScroll(page);
+    const text = await (await request.get(plain)).text();
+    const [opened] = await Promise.all([context.waitForEvent('page'), languages.getByRole('link', { name: 'AI용 (Markdown)' }).click()]);
+    await expect(opened).toHaveURL(plain);
+    expect((await opened.locator('body').innerText()).slice(0, 12)).toBe(text.slice(0, 12));
+    await opened.close();
+    await expect(languages).toHaveCount(0);
+  }
+  // The form follows the language, and a screen that is no page of the wiki has only the languages.
+  await page.goto('/cs/process-thread');
+  await (await openLanguages(page)).getByRole('button', { name: 'English' }).click();
+  await expect((await openLanguages(page)).getByRole('link', { name: 'For AI (Markdown)' })).toHaveAttribute('href', '/cs/process-thread.en.md');
+  await page.goto('/search');
+  await expect((await openLanguages(page)).locator('.ui-popover__row')).toHaveText(['한국어', 'English']);
 });
 
 test.describe('an English browser', () => {

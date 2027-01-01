@@ -53,7 +53,7 @@ flowchart LR
 | **Mark "I get it"** | Leave a line each time; the page tells you if it changed since |
 | **Search** | Titles and full text, in both languages |
 | **Read your way** | Three fonts, two figure styles, text size, Korean or English |
-| **Send your assistant** | Put `.md` behind any address, or start at [`/llms.txt`](https://wiki.teddy-kim.com/llms.txt): the page as plain Markdown, with the steps of its figures in words |
+| **Send your assistant** | The language button opens the page as plain Markdown, with the steps of its figures in words: any address with `.md` behind it. [`/llms.txt`](https://wiki.teddy-kim.com/llms.txt) lists the topics |
 | **Take it with you** | One **Download** button on every page: keep this page, its topic or the whole wiki to read without a network, pick pages one by one, or get the page as an A4 PDF |
 
 ## How it works

@@ -14,13 +14,14 @@ import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
 import { WikiContents } from './WikiContents';
 import { WikiDownloads } from './WikiDownloads';
+import { WikiLanguages } from './WikiLanguages';
 import { WikiNewVersion } from './WikiNewVersion';
 import { WikiOfflinePanel } from './WikiOfflinePanel';
 import { autoUpdateOffline } from '../reader/wikiOffline';
 import { WikiSearchDialog } from './WikiSearchDialog';
 import { WikiSettingsSheet } from './WikiSettingsSheet';
 import { useOfflineCopy } from './useOfflineCopy';
-import { ServedLang, setWikiView, useWikiView, type WikiLang } from '../reader/wikiView';
+import { ServedLang, useWikiView, type WikiLang } from '../reader/wikiView';
 import { useWikiWords } from '../reader/wikiWords';
 
 const ShellContext = createContext<{ openContents: () => void }>({ openContents: () => undefined });
@@ -54,6 +55,8 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   const [offlineNews, setOfflineNews] = useState(false);
   const [downloads, setDownloads] = useState(false);
   const downloadsRef = useRef<HTMLButtonElement>(null);
+  const [languages, setLanguages] = useState(false);
+  const languagesRef = useRef<HTMLButtonElement>(null);
   const copy = useOfflineCopy();
   const saving = copy.busy.length > 0;
   // The contents drawer belongs to the page it was opened on, so going anywhere closes it.
@@ -142,11 +145,14 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
           )}
           <FloatingToolbarButton icon={<Search size={18} aria-hidden="true" />} label={w.search} title={w.searchTitle} text={w.search} kbd="⌘K" onClick={() => setSearching(true)} />
           <FloatingToolbarButton
+            ref={languagesRef}
             className="wiki-fab__lang"
             icon={<Languages size={18} aria-hidden="true" />}
             label={w.langSwitch(english)}
-            title={w.langSwitchTitle(english)}
-            onClick={() => setWikiView({ lang: english ? 'ko' : 'en' })}
+            title={w.languages.title}
+            onClick={() => setLanguages(true)}
+            aria-haspopup="dialog"
+            aria-expanded={languages}
           >
             <span>{english ? 'EN' : '한'}</span>
           </FloatingToolbarButton>
@@ -177,6 +183,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
         }}
       />
       {searching ? <WikiSearchDialog onClose={() => setSearching(false)} /> : null}
+      <WikiLanguages route={route} home={pathname === '/'} offline={offline} open={languages} anchorRef={languagesRef} onClose={() => setLanguages(false)} />
       <WikiDownloads
         copy={copy}
         route={route}
