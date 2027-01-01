@@ -363,26 +363,57 @@ test('language: the choice turns the whole wiki, and is remembered', async ({ pa
   await expect(page.locator('html')).not.toHaveAttribute('data-wait-lang');
 });
 
-test('the language tool also opens the page as Markdown, for an assistant @phone @safari', async ({ page, context, request }) => {
+test('the language tool also shows the page as Markdown, in its place @phone @safari', async ({ page, context, request }) => {
+  const shown = page.locator('.wiki-plain pre'), own = page.locator('.wiki-main__inner > :not(.wiki-plain, .wiki-crumbs)').first();
+  const top = () => page.evaluate(() => window.scrollY);
   for (const [path, plain] of [['/algorithms/bfs', '/algorithms/bfs.md'], ['/algorithms', '/algorithms.md'], ['/', '/llms.txt']]) {
     await page.goto(path);
     const languages = await openLanguages(page), rows = languages.locator('.ui-popover__row');
-    await expect(rows).toHaveText(['한국어', 'English', 'AI용 (Markdown)']);
+    await expect(rows).toHaveText(['한국어', 'English', 'AI (Markdown)']);
     await expect(languages.locator('[aria-current]')).toHaveText('한국어');
     // One column: a button puts what is in it in the middle unless told otherwise, a link does not.
     expect(new Set(await rows.locator('svg').evaluateAll((all) => all.map((it) => Math.round(it.getBoundingClientRect().left)))).size).toBe(1);
-    await noSideScroll(page);
-    const text = await (await request.get(plain)).text();
-    const [opened] = await Promise.all([context.waitForEvent('page'), languages.getByRole('link', { name: 'AI용 (Markdown)' }).click()]);
-    await expect(opened).toHaveURL(plain);
-    expect((await opened.locator('body').innerText()).slice(0, 12)).toBe(text.slice(0, 12));
-    await opened.close();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
+    await page.waitForTimeout(200);
+    const at = await top(), text = await (await request.get(plain)).text();
+    await (await openLanguages(page)).getByRole('link', { name: 'Markdown' }).click();
+    await expect(shown).toBeVisible();
     await expect(languages).toHaveCount(0);
+    expect(await shown.textContent()).toBe(text);
+    await expect(own).toBeHidden();
+    await expect(page).toHaveURL(path);
+    expect(context.pages()).toHaveLength(1);
+    expect(await top()).toBe(0);
+    await noSideScroll(page);
+    // The browser's back leads to the page again, to the place where one was.
+    await page.goBack();
+    await expect(shown).toHaveCount(0);
+    await expect(own).toBeVisible();
+    await expect.poll(async () => Math.abs((await top()) - at)).toBeLessThan(3);
+    // So does the language it is in. A reload keeps the Markdown.
+    await (await openLanguages(page)).getByRole('link', { name: 'Markdown' }).click();
+    await expect(shown).toBeVisible();
+    await page.reload();
+    await expect(shown).toBeVisible();
+    await expect((await openLanguages(page)).locator('[aria-current]')).toHaveText('AI (Markdown)');
+    await languages.getByRole('button', { name: '한국어' }).click();
+    await expect(shown).toHaveCount(0);
+    await expect(own).toBeVisible();
+    await expect(page).toHaveURL(path);
   }
+  // The other language is chosen from there, too.
+  await (await openLanguages(page)).getByRole('link', { name: 'Markdown' }).click();
+  await expect(shown).toBeVisible();
+  await (await openLanguages(page)).getByRole('button', { name: 'English' }).click();
+  await expect(shown).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await (await openLanguages(page)).getByRole('button', { name: '한국어' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   // The form follows the language, and a screen that is no page of the wiki has only the languages.
   await page.goto('/cs/process-thread');
   await (await openLanguages(page)).getByRole('button', { name: 'English' }).click();
-  await expect((await openLanguages(page)).getByRole('link', { name: 'For AI (Markdown)' })).toHaveAttribute('href', '/cs/process-thread.en.md');
+  await expect((await openLanguages(page)).getByRole('link', { name: 'Markdown' })).toHaveAttribute('href', '/cs/process-thread.en.md');
   await page.goto('/search');
   await expect((await openLanguages(page)).locator('.ui-popover__row')).toHaveText(['한국어', 'English']);
 });

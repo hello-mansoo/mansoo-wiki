@@ -12,6 +12,7 @@ import { goBack } from '@/ui/goBack';
 import { useModal } from '@/ui/useModal';
 import { OfflineContext, WikiLink } from '../parts/WikiLink';
 import { routeOf, StandInContext, useAddress } from '../reader/address';
+import { usePlain, usePlainAddress } from '../reader/plainly';
 import { WikiContents } from './WikiContents';
 import { WikiDownloads } from './WikiDownloads';
 import { WikiLanguages } from './WikiLanguages';
@@ -48,6 +49,9 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
   const view = useWikiView();
   const w = useWikiWords();
   const english = view.pageLang === 'en';
+  const plainAddress = usePlainAddress();
+  const plain = offline ? null : plainAddress;
+  const plainly = Boolean(usePlain(plain));
   const [drawerAt, setDrawerAt] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
   const [offlinePanel, setOfflinePanel] = useState(false);
@@ -148,13 +152,13 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
             ref={languagesRef}
             className="wiki-fab__lang"
             icon={<Languages size={18} aria-hidden="true" />}
-            label={w.langSwitch(english)}
+            label={plainly ? w.plainSwitch : w.langSwitch(english)}
             title={w.languages.title}
             onClick={() => setLanguages(true)}
             aria-haspopup="dialog"
             aria-expanded={languages}
           >
-            <span>{english ? 'EN' : '한'}</span>
+            <span>{plainly ? 'MD' : english ? 'EN' : '한'}</span>
           </FloatingToolbarButton>
           <FloatingToolbarButton icon={<Settings2 size={18} aria-hidden="true" />} label={w.settings} text={w.sheet.short} onClick={() => setSettingsOpen(true)} aria-haspopup="dialog" />
         </FloatingToolbar>
@@ -183,7 +187,7 @@ function Frame({ children, offline }: { children: ReactNode; offline: boolean })
         }}
       />
       {searching ? <WikiSearchDialog onClose={() => setSearching(false)} /> : null}
-      <WikiLanguages route={route} home={pathname === '/'} offline={offline} open={languages} anchorRef={languagesRef} onClose={() => setLanguages(false)} />
+      <WikiLanguages plain={plain} plainly={plainly} open={languages} anchorRef={languagesRef} onClose={() => setLanguages(false)} />
       <WikiDownloads
         copy={copy}
         route={route}
