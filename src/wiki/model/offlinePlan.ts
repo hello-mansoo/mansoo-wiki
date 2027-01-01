@@ -6,6 +6,8 @@ export type OfflineChoice = {
   topics: string[] | null;
   /** Pages that differ from their topic, by `topic/slug`: true = kept on its own, false = left out. */
   except: Record<string, boolean>;
+  /** The reader has chosen. Until then "everything" is only where one starts. Copies saved before this was kept do not say. */
+  chosen?: boolean;
 };
 export type OfflineMeta = OfflineChoice & {
   savedAt: string | null;
@@ -39,8 +41,9 @@ export const isKept = (choice: OfflineChoice, id: string) => choice.except[id] ?
  * A topic with all its pages counts as kept whole and one with none as not kept, however the reader got there.
  */
 export function chooseOffline(meta: OfflineMeta, site: Record<string, string[]>, scope: OfflineScope, keep: boolean): OfflineChoice {
-  // "Everything" is where a reader starts. The first single page they ask for means that page and no more.
-  const before: OfflineChoice = keep && !Object.keys(meta.have.pages).length ? { topics: [], except: {} } : meta;
+  // "Everything" is where a reader starts. The first single page they ask for means that page and no more. What they have
+  // chosen counts from that moment on, and not only once it is here: a second download may be asked for before the first has ended.
+  const before: OfflineChoice = keep && !meta.chosen && !Object.keys(meta.have.pages).length ? { topics: [], except: {} } : meta;
   const topics: string[] = [];
   const except: Record<string, boolean> = {};
   for (const [topic, ids] of Object.entries(site)) {
@@ -49,7 +52,7 @@ export function chooseOffline(meta: OfflineMeta, site: Record<string, string[]>,
     if (whole) topics.push(topic);
     for (const id of ids) if (kept.has(id) !== whole) except[id] = !whole;
   }
-  return { topics: topics.length === Object.keys(site).length ? null : topics, except };
+  return { topics: topics.length === Object.keys(site).length ? null : topics, except, chosen: true };
 }
 
 export function offlinePlan(manifest: OfflineManifest, meta: OfflineMeta, scope: OfflineScope = null): OfflinePlan {
