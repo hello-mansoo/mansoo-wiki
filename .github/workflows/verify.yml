@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       documents_only: ${{ steps.files.outputs.documents_only }}
+      tested: ${{ steps.files.outputs.tested }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,10 +40,13 @@ jobs:
           files=$(git diff --name-only --no-renames "$BASE" HEAD)
           echo "$files"
           if [ -n "$files" ] && ! grep -qvE '^(content/|docs/|[^/]+\.md$)' <<< "$files"; then echo "documents_only=true" >> "$GITHUB_OUTPUT"; fi
+          # A merge that leaves `main` with exactly the files of its branch: `browsers` has passed on them in the pull request.
+          # When `main` had something the branch did not, the two were never tested together, and it runs
+          if [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet HEAD^2 HEAD; then echo "tested=true" >> "$GITHUB_OUTPUT"; fi
   # On a Mac, because figures are measured with the fonts readers have and Linux comes without Korean ones.
   browsers:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.documents_only != 'true' }}
+    if: ${{ !cancelled() && needs.changes.outputs.documents_only != 'true' && needs.changes.outputs.tested != 'true' }}
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
