@@ -79,9 +79,19 @@ Prove it; do not assume it.
 - Write in your own words, for someone meeting the idea for the first time.
 - Finish with `npm run content:build`, then look at the page in a browser and step through its figures.
 
+### The form an assistant reads
+
+Every page and topic has a second form, plain Markdown at its address with `.md` behind it, and `/llms.txt` lists the topics. The content build writes all of it from the same files, so never write it by hand. Look at it every time all the same, because a page can be right on the screen and say nothing there:
+
+- Read `public/md/<topic>/<page>.md` and the `.en.md` beside it after every change of a page. What only a colour, a place in the picture or a movement says is missing there: put it into the note of the step or into the text.
+- `summary` is the line that says in the list of a topic what a page is about, and the description of a topic is its line in `/llms.txt`. Change them when the page changes its subject.
+- A new block or kind of figure needs its plain form (`model/wikiMarkdown.ts`). A new kind of address needs its place in `scripts/build-content.mjs`, in `rewrites` of `next.config.ts` and in `/llms.txt`.
+- `npm test` fails for a page that is missing there, a block left as it was, or a link that leads nowhere. It does not see a sentence that makes no sense without its picture. You do.
+
 ## Before you say it is done
 
 - [ ] `npm run verify` passes
 - [ ] A changed screen was looked at on a phone (412), a foldable or tablet (884) and a desktop (1470), in both languages
+- [ ] A page, a block or an address changed? You read what an assistant gets (`public/md/…`, `/llms.txt`) and it says the same, in both languages
 - [ ] The document that describes what you changed is up to date
 - [ ] You say plainly what you checked and what you did not
