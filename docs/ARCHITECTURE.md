@@ -61,6 +61,7 @@ An assistant that opens a page for someone would have to dig the text out of the
 | `/llms.txt`, or `/` with that header | What this wiki is, and its topics |
 
 - It is a lookup in `next.config.ts`; no function runs.
+- The language button fetches the same file and shows it in the place of the page (`reader/plainly.ts`, `parts/Column.tsx`). The address stays that of the page, and a language or the browser's back leads to where the reader was.
 - Search engines are told to show the page and not this form of it (`noindex`), and every page names its Markdown in its head. None of this makes a page rank higher. It is for who is already here.
 - A new block needs its form in `wikiMarkdown.ts`. Without one it does not compile.
 

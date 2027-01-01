@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { routeOf, useAddress } from '../reader/address';
 import { useWikiLabel } from '../reader/labels';
+import { usePlain, usePlainAddress } from '../reader/plainly';
 import { categoryOf, findTopic } from '../reader/tree';
 import { useWikiWords } from '../reader/wikiWords';
-import { WikiLink } from './WikiLink';
+import { OfflineContext, WikiLink } from './WikiLink';
 
 function Crumbs() {
   const w = useWikiWords();
@@ -31,13 +32,21 @@ function Crumbs() {
   );
 }
 
-/** The page column, with the path on top; "wide" pages (home, topic) use the whole width, and only a page has the rail. */
+/** The page column, with the path on top; "wide" pages (home, topic) use the whole width, and only a page has the rail. In the place of the page may stand the same as plain Markdown; the page stays there unseen, as the reader left it. */
 export function Column({ children, rail, wide }: { children: ReactNode; rail?: ReactNode; wide?: boolean }) {
+  const w = useWikiWords();
+  const plain = usePlainAddress();
+  const text = usePlain(useContext(OfflineContext) ? null : plain);
   return (
     <>
-      <article className={`wiki-main${wide ? ' wiki-main--wide' : ''}`}>
+      <article className={`wiki-main${wide ? ' wiki-main--wide' : ''}`} data-plain={text ? '' : undefined}>
         <div className="wiki-main__inner">
           <Crumbs />
+          {text ? (
+            <section className="wiki-plain" aria-label={w.languages.markdown}>
+              <pre>{text}</pre>
+            </section>
+          ) : null}
           {children}
         </div>
       </article>

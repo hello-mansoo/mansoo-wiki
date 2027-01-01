@@ -184,7 +184,7 @@
 .ui-popover__row:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
 .ui-popover__row svg { flex: none; color: var(--ui-muted); }
 .ui-popover__row .lucide-check { color: var(--ui-accent); }
-.ui-popover__row[lang]:not([aria-current]) svg { visibility: hidden; }
+.ui-popover__row:is([lang], [href]):not([aria-current]) svg { visibility: hidden; }
 .ui-popover__row[aria-current] { font-weight: 600; }
 .ui-popover hr { height: 1px; margin: 4px 10px; border: 0; background: var(--ui-border); }
 @media (pointer: coarse) { .ui-popover__row { min-height: 48px; } }
