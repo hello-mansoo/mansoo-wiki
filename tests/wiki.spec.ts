@@ -86,6 +86,22 @@ test('home shows the cover and every topic, and a topic opens a page @phone @saf
   await noSideScroll(page);
 });
 
+test('a link in the text and in the sources is the words as they are, with a line and a sign @phone @safari', async ({ page }) => {
+  await page.goto('/infra/load-balancer');
+  for (const [place, words] of [['.wiki-body', 'li'], ['.wiki-sources', 'li']]) {
+    const link = page.locator(`${place} a`).first();
+    await expect(link.locator('svg')).toHaveCount(1);
+    const [own, around] = await link.evaluate((a, near) => [getComputedStyle(a).color, getComputedStyle(a.closest(near)!).color], words);
+    expect(own).toBe(around);
+  }
+  // A link nobody gave a look to is the blue of the browser.
+  for (const path of ['/infra', '/infra/load-balancer', '/infra/infra-map']) {
+    await page.goto(path);
+    expect(await page.locator('a').evaluateAll((all) => all.filter((a) => getComputedStyle(a).color === 'rgb(0, 0, 238)').map((a) => a.textContent))).toEqual([]);
+  }
+  await noSideScroll(page);
+});
+
 test('the way back leads to where the reader was, else to the list the page is in @phone @safari', async ({ page }) => {
   const back = page.getByRole('link', { name: '뒤로 가기' }), name = page.locator('.site-bar__home > span:last-child');
   await page.goto('/');

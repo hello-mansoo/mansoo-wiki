@@ -45,6 +45,8 @@ Tokens live in `src/styles/tokens.css`. Use the token, not the hex value. The si
 | Accent ground | `--ui-accent-soft` | `#e9f0ff` |
 | Good · careful · wrong | `--ui-success` · `--ui-warning` · `--ui-danger` | `#12805c` · `#a15c00` · `#be123c` |
 
+**A link in the text** keeps the colour of the words around it. A thin line under it and a small sign before it say that it is a link and where it leads: a page here, GitHub, a video, another site. Body text and the list of sources both draw it with `src/wiki/parts/TextLink.tsx`. The résumé on the blog has the same look.
+
 ## Type
 
 - Three weights: 400 for text, 600 for emphasis, 700 for titles.

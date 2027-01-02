@@ -91,6 +91,29 @@
   color: #1f2937;
 }
 
+/* A link in the text: the words as they are, a thin line and a small sign (TextLink.tsx). The sign stands in the space
+   before the first word, so the two never part at the end of a line. */
+.wiki-link {
+  position: relative;
+  padding-left: 1.2em;
+  color: inherit;
+  text-decoration: underline 1px var(--ui-border-strong);
+  text-underline-offset: 4px;
+}
+
+.wiki-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+.wiki-link svg {
+  position: absolute;
+  top: 0.14em;
+  left: 0;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--ui-muted);
+}
+
 .wiki-body code {
   padding: 1px 5px;
   border-radius: 5px;

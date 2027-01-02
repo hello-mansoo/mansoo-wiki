@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import { Children, isValidElement, useMemo, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { MermaidDiagram } from '@/ui/MermaidDiagram';
-import { WikiLink } from './WikiLink';
+import { TextLink } from './TextLink';
 import { BlockPageContext, useBlockPage, type BlockPage } from '../blocks/block';
 import { blockRule } from '../model/blockRules';
 import { BLOCK_VIEWS } from '../blocks/views';
@@ -36,15 +36,7 @@ function textOf(node: ReactNode): string {
 const components: Components = {
   // Same id as wikiHeadings(), so the "이 페이지" list can jump here. A repeated heading shares the first one's id.
   h2: ({ children }) => <h2 id={wikiHeadingId(textOf(children).replace(/[*_`]/g, ''))}>{children}</h2>,
-  a: ({ href, children }) => {
-    if (href?.startsWith('/')) return <WikiLink href={href}>{children}</WikiLink>;
-    const external = Boolean(href && /^https?:/.test(href));
-    return (
-      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
-        {children}
-      </a>
-    );
-  },
+  a: ({ href, children }) => <TextLink href={href}>{children}</TextLink>,
   // eslint-disable-next-line @next/next/no-img-element -- pictures in a page body have no known size
   img: ({ alt, src }) => <img alt={alt ?? ''} src={src} loading="lazy" referrerPolicy="no-referrer" />,
   table: ({ children }) => (
