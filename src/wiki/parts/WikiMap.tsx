@@ -50,6 +50,14 @@ const KIND_STYLE: Record<WikiLinkKind, { stroke: string; dash?: string }> = {
   related: { stroke: 'var(--ui-success)', dash: '1 6' },
 };
 
+/** As much of a name as a box holds: 14 Korean letters, or 20 Latin ones (measured on every name here). */
+function fitting(name: string) {
+  const letters = Array.from(name);
+  let room = 14;
+  const end = letters.findIndex((letter) => (room -= letter > '\u1100' ? 1 : 0.68) < 0);
+  return end < 0 ? name : `${letters.slice(0, end - 1).join('').trimEnd()}…`;
+}
+
 export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[]; links: Link[]; lang: WikiLang }) {
   const links = useMemo(() => wikiReadableLinks(stored), [stored]);
   const words = useWikiWords();
@@ -118,7 +126,7 @@ export function WikiMap({ pages, links: stored, lang }: { pages: WikiPageStub[];
               <g key={p.id} className={`wiki-map__node wiki-map__node--${p.kind}`} transform={`translate(${at.x},${at.y})`} onClick={() => navigate(`/${p.id}`)}>
                 <rect width={W} height={H} rx="9" />
                 <text x={W / 2} y={H / 2 + 5} textAnchor="middle">
-                  {p.title.length > 14 ? `${p.title.slice(0, 13)}…` : p.title}
+                  {fitting(p.title)}
                 </text>
                 <title>{p.title}</title>
               </g>
