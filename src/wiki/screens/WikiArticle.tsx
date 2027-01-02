@@ -6,6 +6,7 @@ import { wikiLinkGroups } from '../model/wikiConnections';
 import { wikiHeadings } from '../model/wikiDomain';
 import { dayOf } from '../reader/dates';
 import { rememberRecent } from '../reader/wikiJournal';
+import { TextLink } from '../parts/TextLink';
 import { WikiLink } from '../parts/WikiLink';
 import { WikiLinkRow } from '../parts/WikiLinkRows';
 import { WikiMarkdown } from '../parts/WikiMarkdown';
@@ -207,13 +208,7 @@ export function WikiSources({ sources, lang, print }: { sources: WikiPageView['s
       <ol>
         {sources.map((s, i) => (
           <li key={i}>
-            {s.url && !print ? (
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.title}
-              </a>
-            ) : (
-              s.title
-            )}
+            {s.url && !print ? <TextLink href={s.url}>{s.title}</TextLink> : s.title}
             {s.publisher ? <span className="wiki-muted"> · {s.publisher}</span> : null}
             {s.accessed ? <span className="wiki-muted"> · {w.checked(s.accessed)}</span> : null}
             {s.url && print ? <span className="wiki-print__url">{s.url}</span> : null}
