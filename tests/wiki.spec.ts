@@ -236,6 +236,12 @@ test('the contents drawer of a phone has the keyboard until it closes @phone', a
   await expect(contents.locator('.wiki-tree__close')).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   expect(await contents.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  // The list of topics inside it closes first, alone.
+  await contents.locator('.wiki-tree__switch').click();
+  await expect(contents.locator('.wiki-topic-list')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(contents.locator('.wiki-topic-list')).toHaveCount(0);
+  await expect(contents).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(contents).toHaveCount(0);
   await expect(open).toBeFocused();

@@ -30,11 +30,27 @@ export function WikiContents({ route }: { route: WikiRoute }) {
   const [picking, setPicking] = useState(false);
   const current = findTopic(route.topic);
   const category = current ? categoryOf(current) : null;
-  const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setPicking(false);
+  // Closes the list alone: on a phone the contents around it are a window of their own.
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !picking) return;
+    event.preventDefault();
+    setPicking(false);
+  };
   return (
     <>
       {/* The topic picker: the current topic as a title that opens the list of every topic, in place. */}
-      <button type="button" className="wiki-tree__switch" aria-expanded={picking} aria-controls="wiki-topic-list" onClick={() => setPicking(!picking)} onKeyDown={closeOnEscape}>
+      <button
+        type="button"
+        className="wiki-tree__switch"
+        aria-expanded={picking}
+        aria-controls="wiki-topic-list"
+        onClick={(event) => {
+          // Safari gives a pressed button no focus, and then Escape would not reach it.
+          event.currentTarget.focus();
+          setPicking(!picking);
+        }}
+        onKeyDown={closeOnEscape}
+      >
         <span className="wiki-tree__switchlabel">
           <small>{category ? L(category.title, category.titleEn) : w.topic}</small>
           <strong>{current ? L(current.title, current.titleEn) : w.pickTopic}</strong>
