@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { WikiLink } from './WikiLink';
 import { WIKI_CROSS_WORDS, wikiCrossGroups, type WikiCrossGroup } from '../model/wikiConnections';
 import type { WikiTopicLink } from '../model/wikiTypes';
@@ -59,6 +59,7 @@ function CrossGroup({ group, lang, topicTitle }: { group: WikiCrossGroup; lang: 
       {more > 0 ? (
         <button type="button" className="wiki-conn__more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
           {all ? w.less : w.more(more)}
+          <ChevronDown size={16} aria-hidden="true" />
         </button>
       ) : null}
     </div>

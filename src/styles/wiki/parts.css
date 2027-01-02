@@ -315,16 +315,27 @@
 }
 
 .wiki-conn__more {
+  display: inline-flex;
   min-height: 40px;
+  align-items: center;
+  gap: 4px;
   margin-top: 6px;
   padding: 0 12px;
   border: 0;
   border-radius: var(--ui-radius-control);
   background: transparent;
-  color: var(--ui-accent-hover);
+  color: var(--ui-text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+.wiki-conn__more svg {
+  color: var(--ui-muted);
+}
+
+.wiki-conn__more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }
 
 .wiki-conn__more:hover {
